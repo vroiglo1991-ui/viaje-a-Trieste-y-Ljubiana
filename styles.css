@@ -121,6 +121,30 @@ input:focus-visible,
   flex-wrap: wrap;
   gap: 8px;
 }
+.hs-maps-header-btn {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 800;
+  border: 2px solid var(--emerald);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: #E6F8EE;
+  color: #045930;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.14s ease;
+}
+.hs-maps-header-btn:hover { transform: translateY(-1px); }
+.hs-maps-header-btn.active {
+  background: var(--emerald);
+  color: #FFFFFF;
+}
+
 .hs-font-btn {
   font-family: var(--font-body);
   font-size: 0.86rem;
@@ -818,6 +842,7 @@ input:focus-visible,
 .hs-action-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
 .hs-action-btn:active { transform: scale(0.97); }
 .bg-flame-btn { background: var(--flame); color: #FFF; }
+.bg-citymapper-btn { background: #007A33; color: #FFF; }
 .bg-emerald-btn { background: var(--emerald); color: #FFF; }
 .bg-yellow-btn { background: var(--yellow); color: var(--ink); }
 .bg-dark-btn { background: var(--ink); color: #FFF; }
@@ -1439,6 +1464,109 @@ input:focus-visible,
 }
 
 /* =========================================================
+   SECCIÓN MAPS: VOLVER AL HOTEL, DÓNDE ESTOY, DESTINOS Y MODO TAXISTA
+   ========================================================= */
+.maps-hero-block {
+  background: linear-gradient(135deg, #0D3B2E 0%, #046235 100%);
+  color: #FFFFFF;
+}
+.maps-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.maps-quick-card {
+  background: #FFFFFF;
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.maps-quick-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+  margin: 4px 0 4px;
+  line-height: 1.2;
+}
+.maps-big-link {
+  width: 100%;
+  min-height: 50px;
+  font-size: 0.96rem;
+}
+.maps-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.maps-btn-row .hs-action-btn {
+  flex: 1 1 160px;
+  min-height: 48px;
+}
+.maps-dest-card {
+  background: var(--offwhite);
+  border: 2px solid rgba(23, 23, 29, 0.1);
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.maps-dest-addr {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.maps-coverage-note {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+/* Modo taxista: texto gigante en idioma local */
+.taxi-card {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.taxi-hotel-name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 900;
+  margin: 4px 0 2px;
+  line-height: 1.15;
+}
+.taxi-big-address {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--ink);
+  background: #FFF8D6;
+  border: 2px solid #D97706;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.taxi-local-phrase {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #045930;
+  margin: 0;
+}
+
+/* =========================================================
    AYUDA: EMERGENCIAS, TRADUCTOR, MAPA CON CARGA, ASISTENTE
    ========================================================= */
 .hs-selected-place {
@@ -1873,7 +2001,8 @@ html.large-text .hs-nav-btn {
   .route-uniform-grid,
   .day-money-grid,
   .tonolo-grid,
-  .mood-action-grid {
+  .mood-action-grid,
+  .maps-quick-grid {
     grid-template-columns: 1fr;
   }
   .family-cast-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1887,7 +2016,7 @@ html.large-text .hs-nav-btn {
   .family-cast-grid { grid-template-columns: 1fr; }
   .parallax-band { flex-direction: column; padding: 28px 18px; }
   .parents-logo-svg { width: 80px; height: 40px; }
-  .hs-font-btn, .hs-sound-btn { padding: 8px 11px; font-size: 0.8rem; }
+  .hs-font-btn, .hs-sound-btn, .hs-maps-header-btn { padding: 8px 11px; font-size: 0.8rem; }
   .big-maps-btn, .hoy-arrived-btn { width: 100%; }
   .hs-detail-row { flex-direction: column; gap: 2px; }
   .hs-detail-row strong { text-align: left; }

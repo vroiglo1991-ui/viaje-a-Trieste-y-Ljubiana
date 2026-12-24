@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentFoodFilter = 'all';
   let cafeOnlyMode = false;
   let currentTicketFilter = 'Todos';
+  let currentMapsCityFilter = 'all';
   let currentMapProvider = 'google';
   let currentPlace = TRIP_DATA.places[0];
   let currentLang = 'it';
@@ -262,10 +263,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const cityNames = { trieste: 'Trieste', liubliana: 'Liubliana', bled: 'Lago Bled', venecia: 'Venecia' };
 
     if (inTrip) {
-      badgeEl.textContent = 'Hoy · En marcha';
+      badgeEl.textContent = 'Hoy / Ahora · En marcha';
       badgeEl.classList.add('is-today');
     } else {
-      badgeEl.textContent = 'Próximo paso';
+      badgeEl.textContent = 'Hoy / Ahora · Próximo paso';
       badgeEl.classList.remove('is-today');
     }
 
@@ -287,6 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
     nowStepIdx = Math.min(TRIP_DATA.nowSteps.length, nowStepIdx + 1);
     localStorage.setItem(NOW_STEP_KEY, String(nowStepIdx));
     renderHoyAhora();
+    renderMapsSection();
     triggerCharPeek();
   });
 
@@ -295,6 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
     nowStepIdx = Math.max(0, nowStepIdx - 1);
     localStorage.setItem(NOW_STEP_KEY, String(nowStepIdx));
     renderHoyAhora();
+    renderMapsSection();
   });
 
   document.getElementById('btnResetNow').addEventListener('click', () => {
@@ -302,6 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
     nowStepIdx = 0;
     localStorage.setItem(NOW_STEP_KEY, '0');
     renderHoyAhora();
+    renderMapsSection();
     showSingleNotice('Itinerario reiniciado al primer paso del Día 1.', 2600);
   });
 
@@ -338,7 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showSingleNotice('☕ Mostrando cafeterías y pastelerías de vuestra ciudad actual', 3200);
       } else if (action === 'lost') {
         openPlaceInMap(step.placeId);
-        showSingleNotice('🧭 Ubicación de hoy lista en Ayuda y Google Maps', 3200);
+        showSingleNotice('🧭 Ubicación de hoy abierta en Maps', 3200);
       }
     });
   });
@@ -508,7 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
     SoundFX.page();
     hideSingleNotice(true);
     hideCharPeek();
-    document.querySelectorAll('.hs-nav-btn').forEach(b => {
+    document.querySelectorAll('.hs-nav-btn, #headerMapsBtn').forEach(b => {
       const active = b.dataset.tab === tabId;
       b.classList.toggle('active', active);
       if (active) b.setAttribute('aria-current', 'page');
@@ -532,7 +536,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(updateParallax, 80);
   }
 
-  document.querySelectorAll('.hs-nav-btn').forEach(btn => {
+  document.querySelectorAll('.hs-nav-btn, #headerMapsBtn').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
   document.querySelectorAll('[data-goto]').forEach(el => {
@@ -598,7 +602,7 @@ document.addEventListener('DOMContentLoaded', () => {
       renderMapPlaces();
       updateMapFrame();
     }
-    switchTab('mapas', 'helpMapSection');
+    switchTab('maps', 'helpMapSection');
   }
 
   function renderDestFilters() {
@@ -714,7 +718,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <p style="margin:0 0 16px; font-size:0.92rem;"><strong>Nota:</strong> ${t.note}</p>
       <div style="display:flex; flex-wrap:wrap; gap:10px;">
         <a href="${t.reviewsUrl}" target="_blank" rel="noopener" class="hs-action-btn bg-flame-btn">⭐ Abrir Tonolo en Google Maps ↗</a>
-        <button type="button" class="hs-action-btn bg-dark-btn btn-tonolo-map">🗺️ Ver en el mapa de Ayuda</button>
+        <button type="button" class="hs-action-btn bg-dark-btn btn-tonolo-map">🗺️ Ver en Maps</button>
       </div>
     `;
   }
@@ -1066,8 +1070,129 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================
-  // TAB 6: AYUDA (1. EMERGENCIAS → 2. TRADUCTOR → 3. MAPA → 4. ASISTENTE)
+  // SECCIÓN MAPS (VOLVER AL HOTEL, DESTINOS, TAXISTA Y MAPA INCRUSTADO)
   // =========================================================
+  function buildGoogleMapsUrl(destinationText) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destinationText)}`;
+  }
+
+  function buildCitymapperUrl(lat, lon, name, address) {
+    return `https://citymapper.com/directions?endcoord=${encodeURIComponent(`${lat},${lon}`)}&endname=${encodeURIComponent(name)}&endaddress=${encodeURIComponent(address)}`;
+  }
+
+  function renderMapsSection() {
+    // 1. Tarjeta «Volver al hotel» de la ciudad actual
+    const step = getActiveStep();
+    const hotelCard = document.getElementById('mapsBackToHotelCard');
+    let targetPlace;
+    let kickerText;
+    let titleText;
+    let descText;
+
+    if (step.cityKey === 'trieste') {
+      targetPlace = TRIP_DATA.places.find(p => p.id === 'forvm');
+      kickerText = 'Hotel de hoy · Trieste';
+      titleText = '🏨 Volver al hotel en Trieste';
+      descText = `${targetPlace.name} · ${targetPlace.address}`;
+    } else if (step.cityKey === 'liubliana' || step.cityKey === 'bled') {
+      targetPlace = TRIP_DATA.places.find(p => p.id === 'occidental');
+      kickerText = step.cityKey === 'bled' ? 'Hotel de esta noche · Liubliana' : 'Hotel de hoy · Liubliana';
+      titleText = '🏨 Volver al hotel en Liubliana';
+      descText = `${targetPlace.name} · ${targetPlace.address}`;
+    } else {
+      targetPlace = TRIP_DATA.places.find(p => p.id === 'piazzale');
+      kickerText = 'Punto base de hoy · Venecia (Día 4)';
+      titleText = '🧳 Volver a Piazzale Roma (Maletas y bus ATVO)';
+      descText = 'Piazzale Roma, 30135 Venezia (consignas y bus ATVO de 45 min a Treviso)';
+    }
+
+    const gUrl = buildGoogleMapsUrl(`${targetPlace.name}, ${targetPlace.address}`);
+    const cmUrl = targetPlace.citymapper
+      ? buildCitymapperUrl(targetPlace.lat, targetPlace.lon, targetPlace.name, targetPlace.address)
+      : null;
+
+    hotelCard.innerHTML = `
+      <div>
+        <span class="hs-eyebrow-accent">${kickerText}</span>
+        <h3 class="maps-quick-title">${titleText}</h3>
+        <p class="hs-text-muted" style="margin:4px 0 12px;">${descText}</p>
+      </div>
+      <div class="maps-btn-row">
+        <a href="${gUrl}" target="_blank" rel="noopener" class="hs-action-btn bg-flame-btn">🗺️ Google Maps ↗</a>
+        ${cmUrl ? `<a href="${cmUrl}" target="_blank" rel="noopener" class="hs-action-btn bg-citymapper-btn">🟢 Citymapper ↗</a>` : ''}
+      </div>
+      ${!cmUrl ? `<p class="maps-coverage-note">Citymapper no cubre esta ciudad; usad Google Maps.</p>` : ''}
+    `;
+
+    // 2. Filtros y destinos del viaje por día/ciudad
+    const cityFilters = [
+      { id: 'all', label: `Todos (${TRIP_DATA.places.length})` },
+      { id: 'trieste', label: 'Día 1 · Trieste' },
+      { id: 'liubliana', label: 'Día 2 · Liubliana' },
+      { id: 'bled', label: 'Día 3 · Lago Bled' },
+      { id: 'venecia', label: 'Día 4 · Venecia (con Citymapper)' }
+    ];
+    const filterBar = document.getElementById('mapsCityFilterBar');
+    filterBar.innerHTML = cityFilters.map(f =>
+      `<button class="hs-filter-pill ${f.id === currentMapsCityFilter ? 'active' : ''}" data-mcf="${f.id}">${f.label}</button>`
+    ).join('');
+    filterBar.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        SoundFX.click();
+        currentMapsCityFilter = b.dataset.mcf;
+        renderMapsSection();
+      });
+    });
+
+    const filteredPlaces = currentMapsCityFilter === 'all'
+      ? TRIP_DATA.places
+      : TRIP_DATA.places.filter(p => p.cityKey === currentMapsCityFilter);
+
+    const destGrid = document.getElementById('mapsDestinationsGrid');
+    destGrid.innerHTML = filteredPlaces.map(p => {
+      const destGoogle = buildGoogleMapsUrl(`${p.name}, ${p.address}`);
+      const destCm = p.citymapper ? buildCitymapperUrl(p.lat, p.lon, p.name, p.address) : null;
+      return `
+        <article class="maps-dest-card">
+          <div>
+            <span class="hs-eyebrow-accent">${p.cityLabel}</span>
+            <h3 style="font-family:var(--font-display); font-size:1.22rem; margin:4px 0 4px;">${p.name}</h3>
+            <p class="maps-dest-addr">📍 ${p.address}</p>
+            ${!destCm ? `<p class="maps-coverage-note">Solo Google Maps (Citymapper no cubre esta zona)</p>` : ''}
+          </div>
+          <div class="maps-btn-row">
+            <a href="${destGoogle}" target="_blank" rel="noopener" class="hs-action-btn bg-flame-btn">🗺️ Google Maps ↗</a>
+            ${destCm ? `<a href="${destCm}" target="_blank" rel="noopener" class="hs-action-btn bg-citymapper-btn">🟢 Citymapper ↗</a>` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    // 3. Direcciones de cada hotel en texto grande e idioma local (Modo taxista)
+    const taxiGrid = document.getElementById('mapsTaxiHotelsGrid');
+    taxiGrid.innerHTML = TRIP_DATA.taxiHotels.map(h => {
+      const hGoogle = buildGoogleMapsUrl(`${h.hotelName}, ${h.localAddress}`);
+      return `
+        <article class="taxi-card">
+          <div>
+            <span class="hs-eyebrow-accent">${h.langTag}</span>
+            <h3 class="taxi-hotel-name">${h.hotelName}</h3>
+          </div>
+          <div class="taxi-big-address">${h.localAddress}</div>
+          <p class="taxi-local-phrase">🚕 ${h.taxiPhrase}</p>
+          <div class="maps-btn-row">
+            <a href="${hGoogle}" target="_blank" rel="noopener" class="hs-action-btn bg-flame-btn">🗺️ Google Maps ↗</a>
+            <button type="button" class="hs-action-btn bg-soft-btn taxi-copy-btn" data-copy="${h.localAddress}">📋 Copiar dirección</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    taxiGrid.querySelectorAll('.taxi-copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copy));
+    });
+  }
+
   const mapFrame = document.getElementById('embeddedMapFrame');
   const mapOverlay = document.getElementById('mapLoadingOverlay');
   let mapFallbackTimer = null;
@@ -1081,8 +1206,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('placeTitle').textContent = currentPlace.name;
     document.getElementById('placeAddr').textContent = currentPlace.address;
     document.getElementById('mapLoadingAddr').textContent = `${currentPlace.name} · ${currentPlace.address}`;
-    document.getElementById('externalGoogleLink').href =
-      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(currentPlace.address)}`;
+    document.getElementById('externalGoogleLink').href = buildGoogleMapsUrl(`${currentPlace.name}, ${currentPlace.address}`);
+
+    const cmLink = document.getElementById('externalCitymapperLink');
+    if (currentPlace.citymapper) {
+      cmLink.hidden = false;
+      cmLink.href = buildCitymapperUrl(currentPlace.lat, currentPlace.lon, currentPlace.name, currentPlace.address);
+    } else {
+      cmLink.hidden = true;
+      cmLink.removeAttribute('href');
+    }
 
     mapOverlay.classList.remove('hidden');
     clearTimeout(mapFallbackTimer);
@@ -1271,10 +1404,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return '<strong>🌸 Homenaje a Rosa · Pasticceria Tonolo (4.8★):</strong><br>• <strong>Dirección:</strong> Calle S. Pantalon 3764, Dorsoduro (a 10 min andando desde Piazzale Roma).<br>• <strong>Qué pedir:</strong> Espresso o cappuccino con <em>fritole</em> venecianas, milhojas de crema o <em>bignè</em>.';
     }
     if (q.includes('reloj') || q.includes('plan b') || q.includes('dia 4') || q.includes('venecia') || q.includes('treviso') || q.includes('consigna')) {
-      return '<strong>⏰ Día 4 (Liubliana → Venecia → Treviso):</strong><br>• FlixBus Liubliana → Venecia Piazzale Roma (<strong>2 h 45 min</strong>, hora de salida pendiente de confirmar).<br>• Consignas en Piazzale Roma → <strong>Tonolo</strong> y Gran Canal.<br>• Bus directo ATVO a Treviso: duración <strong>45 min</strong> (hora exacta del bus pendiente de confirmar). Vuelo FR 7267 sale a las <strong>21:15</strong>.<br>• <strong>Plan B:</strong> Si perdéis el ATVO, siguiente ATVO, tren desde Santa Lucia a Treviso Centrale + taxi, o taxi directo.';
+      return '<strong>⏰ Día 4 (Liubliana → Venecia → Treviso):</strong><br>• FlixBus Liubliana → Venecia Piazzale Roma (<strong>2 h 45 min</strong>, hora de salida pendiente de confirmar).<br>• Consignas en Piazzale Roma → <strong>Tonolo</strong> y Gran Canal.<br>• Bus directo ATVO a Treviso: <strong>17:30–18:15 (45 min)</strong>. Vuelo FR 7267 sale a las <strong>21:15</strong>.<br>• <strong>Plan B:</strong> Si perdéis el ATVO, siguiente ATVO, tren desde Santa Lucia a Treviso Centrale + taxi, o taxi directo.';
     }
     if (q.includes('bled')) {
-      return '<strong>🏞️ Día 3 · Lago Bled:</strong> Autobús directo desde la estación central de Liubliana (<strong>50 min</strong>, horario exacto pendiente de confirmar) o excursión guiada en Civitatis (pestaña <strong>Billetes</strong>). Parada dulce en <strong>Kavarna Park (4.5★)</strong>.';
+      return '<strong>🏞️ Día 3 · Lago Bled:</strong> Autobús directo desde la estación central de Liubliana: <strong>1 h con margen (50 min de trayecto)</strong> (horario exacto pendiente de confirmar), o excursión guiada en Civitatis (pestaña <strong>Billetes</strong>). Parada dulce en <strong>Kavarna Park (4.5★)</strong>.';
     }
     if (q.includes('vuelo') || q.includes('avion') || q.includes('asiento') || q.includes('localizador')) {
       return '<strong>✈️ Vuelos (Reserva confirmada):</strong><br>• <strong>Ida (Lun 11 ene):</strong> Valencia 09:20 → Trieste 11:35 (FR 617).<br>• <strong>Regreso (Jue 14 ene):</strong> Venecia-Treviso 21:15 → Valencia 23:25 (FR 7267).<br>Por privacidad, localizadores y asientos van en vuestra <strong>carpeta privada / papel</strong>.';
@@ -1285,7 +1418,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (q.includes('liubliana') && (q.includes('hotel') || q.includes('occidental') || q.includes('barcelo'))) {
       return '<strong>🏨 Hotel Liubliana (Occidental Ljubljana 4★ · Slovenska cesta 16):</strong><br>• Reserva confirmada para 2 noches (12 al 14 enero).<br>• Llevad la <strong>misma tarjeta física</strong> usada en la reserva y el código en la app de Barceló o en papel.';
     }
-    return '¡Preguntadme lo que necesitéis! Puedo ayudaros con <strong>Trieste → Liubliana (FlixBus 1 h 20)</strong>, <strong>Lago Bled (50 min)</strong>, <strong>Pasticceria Tonolo</strong>, el <strong>Día 4 y su Plan B</strong> o los <strong>hoteles</strong>.';
+    return '¡Preguntadme lo que necesitéis! Puedo ayudaros con <strong>Trieste → Liubliana (FlixBus 1 h 20)</strong>, <strong>Lago Bled (1 h con margen, 50 min de trayecto)</strong>, <strong>Pasticceria Tonolo</strong>, el <strong>Día 4 (ATVO 17:30–18:15, 45 min)</strong> o los <strong>hoteles</strong>.';
   }
 
   function appendChat(text, isUser) {
@@ -1370,6 +1503,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderTimeline();
   renderTicketsSection();
   renderVouchers();
+  renderMapsSection();
   renderMapPlaces();
   updateMapFrame();
   renderPhrases();

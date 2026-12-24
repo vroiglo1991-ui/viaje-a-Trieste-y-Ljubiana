@@ -1,4 +1,4 @@
-const CACHE_NAME = 'viaje-rosa-javier-v1';
+const CACHE_NAME = 'viaje-rosa-javier-v2';
 
 const PRECACHE_ASSETS = [
   './',

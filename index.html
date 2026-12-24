@@ -66,6 +66,9 @@
       </button>
 
       <div class="hs-header-right">
+        <button class="hs-maps-header-btn" id="headerMapsBtn" data-tab="maps" aria-label="Abrir Maps">
+          🗺️ Maps
+        </button>
         <button class="hs-font-btn" id="fontToggleBtn" aria-pressed="false" title="Activar o desactivar letra grande">
           Letra grande A+
         </button>
@@ -124,7 +127,7 @@
       <article class="hs-block hoy-ahora-card" id="hoyAhoraBlock" aria-live="polite">
         <div class="hoy-top-row">
           <div>
-            <span class="hoy-badge" id="hoyModeBadge">Próximo paso</span>
+            <span class="hoy-badge" id="hoyModeBadge">Hoy / Ahora · Próximo paso</span>
             <h2 class="hs-title-dark" id="hoyDayHeading" style="margin:6px 0 2px;">Día 1 · Lun 11 ene 2027</h2>
           </div>
           <span class="hoy-progress-pill" id="hoyProgressPill">Paso 1 de 8</span>
@@ -170,7 +173,7 @@
           </button>
           <button type="button" class="mood-real-btn mood-lost" data-mood-action="lost">
             <span class="mood-emoji" aria-hidden="true">🧭</span>
-            <span><strong>Me he perdido</strong><small>Abrir Ayuda y mapa de hoy</small></span>
+            <span><strong>Me he perdido</strong><small>Abrir Maps con el punto de hoy</small></span>
           </button>
         </div>
       </article>
@@ -401,7 +404,97 @@
     </section>
 
     <!-- =========================================================
-         TAB 6: AYUDA (ORDEN EXACTO: 1. EMERGENCIAS → 2. TRADUCTOR → 3. MAPA → 4. ASISTENTE)
+         TAB 6 (NUEVA): MAPS (ACCESIBLE EN 1 TOQUE DESDE EL HEADER)
+         ========================================================= -->
+    <section id="tab-maps" class="tab-panel" aria-label="Maps y direcciones">
+
+      <!-- ACCIONES RÁPIDAS: VOLVER AL HOTEL + DÓNDE ESTOY (SIEMPRE VISIBLES SIN ESPERAR AL MAPA) -->
+      <article class="hs-block maps-hero-block">
+        <span class="hs-eyebrow-light">Navegación rápida para Rosa y Javier</span>
+        <h2 class="hs-title-light" style="margin-bottom:6px;">Maps · Google Maps y Citymapper</h2>
+        <p style="margin:0 0 18px; color:rgba(255,255,255,0.92);">Tocad cualquier botón grande para abrir directamente la ruta con el destino ya escrito:</p>
+
+        <div class="maps-quick-grid">
+          <div class="maps-quick-card" id="mapsBackToHotelCard"></div>
+
+          <div class="maps-quick-card maps-where-card">
+            <div>
+              <span class="hs-eyebrow-accent">Ubicación actual</span>
+              <h3 class="maps-quick-title">📍 ¿Dónde estoy ahora?</h3>
+              <p class="hs-text-muted" style="margin:4px 0 14px;">Abre Google Maps centrado en vuestro punto exacto para ver las calles de alrededor.</p>
+            </div>
+            <a href="https://www.google.com/maps/@?api=1&amp;map_action=map" target="_blank" rel="noopener" class="hs-action-btn bg-flame-btn maps-big-link">
+              📍 Abrir «Dónde estoy» en Google Maps ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- DESTINOS DEL VIAJE POR DÍA / CIUDAD (GOOGLE MAPS + CITYMAPPER DONDE HAY COBERTURA) -->
+      <article class="hs-block bg-white-card">
+        <div class="hs-section-top">
+          <div>
+            <span class="hs-eyebrow-accent">Todos los puntos clave del viaje</span>
+            <h2 class="hs-title-dark">Destinos por día y ciudad</h2>
+            <p class="hs-text-muted"><strong>Google Maps</strong> funciona en las 4 ciudades. <strong>Citymapper</strong> está disponible en <strong>Venecia</strong> (Trieste, Liubliana y Bled no tienen cobertura en Citymapper, por eso allí solo mostramos Google Maps).</p>
+          </div>
+        </div>
+
+        <div class="hs-pills-wrap" id="mapsCityFilterBar" style="margin: 12px 0 18px;"></div>
+        <div class="hs-cards-2col" id="mapsDestinationsGrid"></div>
+      </article>
+
+      <!-- MODO TAXISTA: DIRECCIONES DE HOTELES EN TEXTO GRANDE Y EN IDIOMA LOCAL -->
+      <article class="hs-block bg-mango">
+        <span class="hs-eyebrow-dark">Para enseñar la pantalla al taxista</span>
+        <h2 class="hs-title-dark" style="margin-bottom:14px;">Direcciones de los hoteles en idioma local</h2>
+        <div class="hs-cards-2col" id="mapsTaxiHotelsGrid"></div>
+      </article>
+
+      <!-- MAPA INCRUSTADO (LA INFO Y BOTONES SE VEN SIEMPRE ANTES DE QUE CARGUE) -->
+      <article class="hs-block bg-white-card" id="helpMapSection">
+        <div class="hs-section-top">
+          <div>
+            <span class="hs-eyebrow-accent">Vista previa en pantalla</span>
+            <h2 class="hs-title-dark">Mapa incrustado</h2>
+          </div>
+          <div class="hs-pills-wrap">
+            <button class="hs-filter-pill active" id="btnProviderGoogle">Google Maps</button>
+            <button class="hs-filter-pill" id="btnProviderCity">CityMaps</button>
+          </div>
+        </div>
+
+        <div class="hs-pills-wrap" id="mapPlacesContainer" style="margin: 14px 0;"></div>
+
+        <div class="hs-selected-place">
+          <div class="selected-place-info">
+            <strong id="placeTitle">Hotel Trieste · FORVM bijoux ROOMS</strong>
+            <span id="placeAddr" class="place-address-text">Via Valdirivo 30, 34132 Trieste, Italia</span>
+          </div>
+          <div class="selected-place-actions">
+            <button type="button" id="copyPlaceAddrBtn" class="hs-action-btn bg-soft-btn">📋 Copiar dirección</button>
+            <a id="externalGoogleLink" href="#" target="_blank" rel="noopener" class="hs-action-btn bg-flame-btn big-maps-btn">
+              🗺️ Google Maps ↗
+            </a>
+            <a id="externalCitymapperLink" href="#" target="_blank" rel="noopener" class="hs-action-btn bg-citymapper-btn big-maps-btn" hidden>
+              🟢 Citymapper ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="hs-map-frame">
+          <div class="map-loading-overlay" id="mapLoadingOverlay" aria-live="polite">
+            <div class="map-spinner" aria-hidden="true"></div>
+            <strong>Cargando mapa…</strong>
+            <p id="mapLoadingAddr">Via Valdirivo 30, 34132 Trieste, Italia</p>
+          </div>
+          <iframe id="embeddedMapFrame" title="Mapa integrado del viaje" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         TAB 7: AYUDA (SOLO 1. EMERGENCIAS → 2. TRADUCTOR → 3. ASISTENTE)
          ========================================================= -->
     <section id="tab-mapas" class="tab-panel" aria-label="Ayuda">
 
@@ -437,47 +530,9 @@
         <div class="hs-cards-2col" id="phrasesContainer"></div>
       </article>
 
-      <!-- 3. MAPA (CON «CARGANDO MAPA…», DIRECCIÓN EN TEXTO Y BOTÓN GRANDE A GOOGLE MAPS) -->
-      <article class="hs-block bg-white-card" id="helpMapSection">
-        <div class="hs-section-top">
-          <div>
-            <span class="hs-eyebrow-accent">3 · Ubicaciones del viaje</span>
-            <h2 class="hs-title-dark">Mapa y direcciones</h2>
-          </div>
-          <div class="hs-pills-wrap">
-            <button class="hs-filter-pill active" id="btnProviderGoogle">Google Maps</button>
-            <button class="hs-filter-pill" id="btnProviderCity">CityMaps</button>
-          </div>
-        </div>
-
-        <div class="hs-pills-wrap" id="mapPlacesContainer" style="margin: 14px 0;"></div>
-
-        <div class="hs-selected-place">
-          <div class="selected-place-info">
-            <strong id="placeTitle">Día 1 · Hotel Trieste</strong>
-            <span id="placeAddr" class="place-address-text">30 Via Valdirivo, 34132 Trieste, Italia</span>
-          </div>
-          <div class="selected-place-actions">
-            <button type="button" id="copyPlaceAddrBtn" class="hs-action-btn bg-soft-btn">📋 Copiar dirección</button>
-            <a id="externalGoogleLink" href="#" target="_blank" rel="noopener" class="hs-action-btn bg-flame-btn big-maps-btn">
-              🗺️ Abrir en Google Maps ↗
-            </a>
-          </div>
-        </div>
-
-        <div class="hs-map-frame">
-          <div class="map-loading-overlay" id="mapLoadingOverlay" aria-live="polite">
-            <div class="map-spinner" aria-hidden="true"></div>
-            <strong>Cargando mapa…</strong>
-            <p id="mapLoadingAddr">30 Via Valdirivo, 34132 Trieste, Italia</p>
-          </div>
-          <iframe id="embeddedMapFrame" title="Mapa integrado del viaje" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-      </article>
-
-      <!-- 4. ASISTENTE -->
+      <!-- 3. ASISTENTE -->
       <article class="hs-block bg-emerald">
-        <span class="hs-eyebrow-light">4 · Conserje personal 24 h</span>
+        <span class="hs-eyebrow-light">3 · Conserje personal 24 h</span>
         <h2 class="hs-title-light">Asistente del viaje</h2>
 
         <div class="suntera-pills-grid" id="chatQuickChips" style="justify-content:flex-start; margin: 14px 0;">
@@ -490,7 +545,7 @@
 
         <div class="hs-chat-messages" id="chatMessages">
           <div class="hs-msg hs-msg-bot">
-            <strong>¡Hola Rosa y Javier!</strong> Preguntadme cualquier duda sobre Trieste, FlixBus a Liubliana (1 h 20), Lago Bled (50 min), Tonolo o el Día 4 en Venecia.
+            <strong>¡Hola Rosa y Javier!</strong> Preguntadme cualquier duda sobre Trieste, FlixBus a Liubliana (1 h 20), Lago Bled (1 h con margen, 50 min de trayecto), Tonolo o el Día 4 en Venecia.
           </div>
         </div>
 
@@ -582,7 +637,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/><line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 2"/></svg>
       <span>Billetes</span>
     </button>
-    <button class="hs-nav-btn" data-tab="mapas" aria-label="Ayuda, emergencias, traductor y mapa">
+    <button class="hs-nav-btn" data-tab="mapas" aria-label="Ayuda: emergencias, traductor y asistente">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg>
       <span>Ayuda</span>
     </button>

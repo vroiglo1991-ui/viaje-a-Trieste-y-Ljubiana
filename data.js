@@ -52,9 +52,9 @@ const TRIP_DATA = {
       dayLabel: 'Día 3 · Mié 13 ene 2027',
       cityKey: 'bled',
       placeId: 'bled',
-      title: 'Excursión al Lago Bled (bus directo 50 min)',
-      timeHint: 'Hora salida bus: pendiente de confirmar · Duración: 50 min',
-      detail: 'Autobús directo desde la estación central de Liubliana o excursión guiada. Paseo llano junto al lago, barca Pletna opcional y tarta Kremšnita en Kavarna Park. Noche en Liubliana.'
+      title: 'Excursión al Lago Bled (1 h con margen · 50 min de trayecto)',
+      timeHint: 'Hora salida bus: pendiente de confirmar · 1 h con margen (50 min de trayecto)',
+      detail: 'Autobús directo desde la estación central de Liubliana o excursión guiada (1 h con margen, 50 min de trayecto). Paseo llano junto al lago, barca Pletna opcional y tarta Kremšnita en Kavarna Park. Noche en Liubliana.'
     },
     {
       id: 's6',
@@ -86,8 +86,8 @@ const TRIP_DATA = {
       cityKey: 'venecia',
       placeId: 'tsf',
       title: 'Recoger maletas, bus ATVO a Treviso (45 min) y vuelo 21:15',
-      timeHint: 'Hora exacta bus ATVO: pendiente de confirmar · Vuelo 21:15 → 23:25',
-      detail: 'Recoged maletas en Piazzale Roma y tomad el bus directo ATVO (45 min) al aeropuerto de Treviso (TSF). Vuelo FR 7267 a Valencia a las 21:15 (llegada 23:25).'
+      timeHint: 'Bus ATVO 17:30–18:15 (45 min) · Vuelo 21:15 → 23:25',
+      detail: 'Recoged maletas en Piazzale Roma y tomad el bus directo ATVO 17:30–18:15 (45 min) al aeropuerto de Treviso (TSF). Vuelo FR 7267 a Valencia a las 21:15 (llegada 23:25).'
     }
   ],
 
@@ -139,8 +139,8 @@ const TRIP_DATA = {
       stampText: 'Magia en Lago Bled',
       place: 'Lago Bled (desde Liubliana)',
       title: 'Excursión al Lago Bled y los Alpes nevados',
-      summary: 'A 50 minutos de Liubliana: lago glaciar con isla en el centro, barcas tradicionales Pletna, castillo medieval en la roca y Alpes nevados.',
-      traslado: 'Autobús directo desde la estación central de Liubliana (AP Ljubljana) hasta Lago Bled (duración unificada: 50 min; horario exacto: pendiente de confirmar) o excursión organizada con Civitatis.',
+      summary: 'A 1 h con margen (50 min de trayecto) de Liubliana: lago glaciar con isla en el centro, barcas tradicionales Pletna, castillo medieval en la roca y Alpes nevados.',
+      traslado: 'Autobús directo desde la estación central de Liubliana (AP Ljubljana) hasta Lago Bled: 1 h con margen (50 min de trayecto) · horario exacto: pendiente de confirmar, o excursión organizada con Civitatis.',
       maletas: 'Sin maletas: dormís la segunda noche en Occidental Ljubljana 4★, así que solo lleváis mochila pequeña o bolso de mano.',
       comida: 'Parada obligatoria: tarta Kremšnita original en Kavarna Park (cristalera calefactada frente al lago). Para comer sentados: Oštarija Peglez’n o Old Cellar Bled.',
       descanso: 'Paseo completamente llano por la orilla del lago y descanso calentito dentro de Kavarna Park mirando la isla. Vuelta tranquila a Liubliana a media tarde.',
@@ -159,11 +159,11 @@ const TRIP_DATA = {
       place: 'Liubliana → Venecia → Treviso → Valencia',
       title: 'Día 4 con reloj: Venecia, Tonolo y regreso por Treviso',
       summary: 'Día completo en Venecia tranquila de enero, con Homenaje a Rosa en Pasticceria Tonolo, paseo por el Gran Canal y bus directo ATVO (45 min) al aeropuerto de Treviso.',
-      traslado: '1) FlixBus Liubliana → Venecia Piazzale Roma (duración: 2 h 45 min; hora exacta: pendiente de confirmar). 2) Vaporetto Línea 1 por el Gran Canal. 3) Bus directo ATVO Piazzale Roma → Aeropuerto Treviso (duración unificada: 45 min; hora exacta del bus: pendiente de confirmar). 4) Vuelo FR 7267 a las 21:15 (llegada Valencia 23:25).',
+      traslado: '1) FlixBus Liubliana → Venecia Piazzale Roma (duración: 2 h 45 min; hora exacta: pendiente de confirmar). 2) Vaporetto Línea 1 por el Gran Canal. 3) Bus directo ATVO Piazzale Roma → Aeropuerto Treviso: 17:30–18:15 (45 min). 4) Vuelo FR 7267 a las 21:15 (llegada Valencia 23:25).',
       maletas: 'Check-out en Liubliana hasta las 12:00. Al bajar del bus en Venecia (Piazzale Roma), dejad el equipaje en las consignas vigiladas (Kipoint / Stow Your Bags) para pasear libres.',
       comida: 'Homenaje a Rosa en Pasticceria Tonolo (★ 4.8, a 10 min de Piazzale Roma). Tapitas «cicchetti» en Cantina Do Spade u Osteria Al Squero, o comida sentados en Trattoria Al Gazzettino.',
       descanso: 'Recorred el Gran Canal sentados en el barco Vaporetto Línea 1 (sin caminar de más) y haced pausa calentita en Tonolo o Caffè del Doge antes de recoger las maletas.',
-      horaLimite: 'Hora exacta del bus de salida en Liubliana y del bus ATVO en Piazzale Roma: pendiente de confirmar. Referencia fija: vuelo FR 7267 sale a las 21:15 desde Treviso (trayecto ATVO: 45 min; estad en Piazzale Roma con amplio margen para recoger maletas).',
+      horaLimite: 'Bus ATVO Piazzale Roma → Aeropuerto Treviso: 17:30–18:15 (45 min). Estad en Piazzale Roma antes de las 17:15 para recoger maletas con calma. Vuelo FR 7267: 21:15.',
       planB: 'Si perdéis el bus de la mañana en Liubliana: siguiente FlixBus o transfer compartido GoOpti directo al aeropuerto de Treviso. Si perdéis el ATVO en Venecia: (1) siguiente ATVO desde Piazzale Roma, (2) tren desde Venezia Santa Lucia (5 min cruzando el puente) a Treviso Centrale + taxi corto al aeropuerto, o (3) taxi oficial directo desde Piazzale Roma a Treviso.',
       paid: 'Vuelo regreso Venecia-Treviso → Valencia (FR 7267, prioridad + 2 piezas de mano, reserva confirmada).',
       payThere: 'Bus Liubliana → Venecia, consigna de maletas en Piazzale Roma, Vaporetto, comidas/Tonolo y bus ATVO Venecia → Treviso (importes pendientes de confirmar).',
@@ -218,9 +218,9 @@ const TRIP_DATA = {
       highlight: 'normal'
     },
     {
-      time: 'Hora exacta bus ATVO: pendiente de confirmar · 45 min',
+      time: '17:30–18:15 · Bus ATVO (45 min)',
       label: 'Recoger maletas en Piazzale Roma y bus ATVO a Treviso',
-      detail: 'Volved con amplio margen a Piazzale Roma, recoged las maletas y subid al bus directo ATVO (duración unificada: 45 min) hasta el aeropuerto de Treviso (TSF).',
+      detail: 'Volved con calma a Piazzale Roma antes de las 17:15, recoged las maletas y subid al bus directo ATVO 17:30–18:15 (45 min) hasta el aeropuerto de Treviso (TSF).',
       highlight: 'critical'
     },
     {
@@ -270,10 +270,10 @@ const TRIP_DATA = {
       category: 'Transporte',
       dayTag: 'Día 3 · Liubliana ↔ Lago Bled',
       title: 'Autobús Liubliana – Lago Bled (AP Ljubljana)',
-      duration: 'Duración: 50 min · Horario exacto: pendiente de confirmar',
+      duration: 'Duración: 1 h con margen (50 min de trayecto) · Horario exacto: pendiente de confirmar',
       status: 'Por pagar',
       statusType: 'pending',
-      desc: 'Autobuses regulares directos desde la estación central de Liubliana hasta el Lago Bled.',
+      desc: 'Autobuses regulares directos desde la estación central de Liubliana hasta el Lago Bled (1 h con margen, 50 min de trayecto).',
       url: 'https://www.ap-ljubljana.si/en/',
       btnLabel: 'Ver horarios en AP Ljubljana ↗'
     },
@@ -292,10 +292,10 @@ const TRIP_DATA = {
       category: 'Transporte',
       dayTag: 'Día 4 · Venecia → Aeropuerto Treviso',
       title: 'ATVO Venecia (Piazzale Roma) → Treviso (TSF)',
-      duration: 'Duración: 45 min · Hora bus Día 4: pendiente de confirmar',
+      duration: 'Duración: 45 min · Referencia Día 4: 17:30–18:15',
       status: 'Por pagar',
       statusType: 'pending',
-      desc: 'Autobús directo oficial desde Piazzale Roma hasta la puerta de la terminal del aeropuerto de Treviso.',
+      desc: 'Autobús directo oficial desde Piazzale Roma hasta la puerta de la terminal del aeropuerto de Treviso (45 min).',
       url: 'https://www.atvo.it/en',
       btnLabel: 'Ver horarios en ATVO ↗'
     },
@@ -396,10 +396,10 @@ const TRIP_DATA = {
       city: 'Isla de Bled y Castillo Alpino',
       kicker: 'La joya de los Alpes Julianos',
       title: 'Una isla de cuento en aguas esmeralda y cumbres nevadas',
-      desc: 'El tercer día hacéis una escapada facilísima desde Liubliana (50 min) al Lago Bled. Podéis pasear en llano por la orilla, cruzar a la isla en una barca tradicional techada ("Pletna") y admirar el castillo en la roca.',
-      sticker: 'A 50 min de Liubliana',
+      desc: 'El tercer día hacéis una escapada facilísima desde Liubliana (1 h con margen, 50 min de trayecto) al Lago Bled. Podéis pasear en llano por la orilla, cruzar a la isla en una barca tradicional techada ("Pletna") y admirar el castillo en la roca.',
+      sticker: '1 h con margen (50 min)',
       image: 'assets/lago-bled.jpg',
-      walkTime: '50 min desde Liubliana (bus directo o tour)',
+      walkTime: '1 h con margen (50 min de trayecto desde Liubliana)',
       bestMoment: 'De 10:00 a 16:00 para aprovechar toda la luz invernal sobre los Alpes.',
       audioguide: 'Bienvenidos al Lago Bled, el paisaje más fotografiado de Eslovenia. Sus barcas de madera llamadas Pletna son conducidas de pie por remeros cuyo oficio pasa de padres a hijos desde el siglo dieciocho. En la isla hay una iglesia barroca con una campana de los deseos que la tradición manda hacer sonar.',
       tips: 'Justo frente al paseo del lago está Kavarna Park, donde en 1953 se creó la auténtica tarta Kremšnita de Bled.',
@@ -740,15 +740,38 @@ const TRIP_DATA = {
   ],
 
   places: [
-    { id: 'forvm', name: 'Día 1 · Hotel Trieste', address: '30 Via Valdirivo, 34132 Trieste, Italia', lat: 45.6545, lon: 13.7738, query: 'FORVM+bijoux+ROOMS+Via+Valdirivo+30+Trieste' },
-    { id: 'piazza', name: 'Día 1 · Piazza Unità', address: 'Piazza Unità d’Italia, Trieste, Italia', lat: 45.6496, lon: 13.7681, query: 'Piazza+Unita+d+Italia+Trieste' },
-    { id: 'occidental', name: 'Día 2 · Hotel Liubliana', address: 'Slovenska cesta 16, 1000 Ljubljana, Eslovenia', lat: 46.0504, lon: 14.5042, query: 'Occidental+Ljubljana+Slovenska+cesta+16' },
-    { id: 'dragon', name: 'Día 2 · Puente Dragones', address: 'Zmajski most, 1000 Ljubljana, Eslovenia', lat: 46.0521, lon: 14.5105, query: 'Dragon+Bridge+Ljubljana' },
-    { id: 'bled', name: 'Día 3 · Lago Bled', address: 'Cesta svobode 15, 4260 Bled, Eslovenia', lat: 46.3636, lon: 14.1086, query: 'Lake+Bled+Slovenia' },
-    { id: 'piazzale', name: 'Día 4 · Piazzale Roma (Maletas/Bus)', address: 'Piazzale Roma, 30135 Venezia, Italia', lat: 45.4385, lon: 12.3185, query: 'Piazzale+Roma+Venezia' },
-    { id: 'tonolo', name: 'Día 4 · Pasticceria Tonolo', address: 'Calle S. Pantalon 3764, Dorsoduro, 30123 Venezia, Italia', lat: 45.4366, lon: 12.3248, query: 'Pasticceria+Tonolo+Venezia' },
-    { id: 'venecia', name: 'Día 4 · Venecia (Rialto)', address: 'Ponte di Rialto, 30125 Venezia, Italia', lat: 45.4380, lon: 12.3359, query: 'Ponte+di+Rialto+Venezia' },
-    { id: 'tsf', name: 'Día 4 · Aeropuerto Treviso (TSF)', address: 'Via Noalese 63E, 31100 Treviso, Italia', lat: 45.6509, lon: 12.1978, query: 'Treviso+Airport+TSF' }
+    { id: 'forvm', cityKey: 'trieste', cityLabel: 'Día 1 · Trieste', isHotel: true, citymapper: false, name: 'Hotel Trieste · FORVM bijoux ROOMS', address: 'Via Valdirivo 30, 34132 Trieste, Italia', lat: 45.6545, lon: 13.7738, query: 'FORVM+bijoux+ROOMS+Via+Valdirivo+30+Trieste' },
+    { id: 'piazza', cityKey: 'trieste', cityLabel: 'Día 1 · Trieste', isHotel: false, citymapper: false, name: 'Piazza Unità d’Italia', address: 'Piazza Unità d’Italia, 34121 Trieste, Italia', lat: 45.6496, lon: 13.7681, query: 'Piazza+Unita+d+Italia+Trieste' },
+    { id: 'occidental', cityKey: 'liubliana', cityLabel: 'Día 2 · Liubliana', isHotel: true, citymapper: false, name: 'Hotel Liubliana · Occidental Ljubljana', address: 'Slovenska cesta 16, 1000 Ljubljana, Slovenija', lat: 46.0504, lon: 14.5042, query: 'Occidental+Ljubljana+Slovenska+cesta+16' },
+    { id: 'dragon', cityKey: 'liubliana', cityLabel: 'Día 2 · Liubliana', isHotel: false, citymapper: false, name: 'Puente de los Dragones (Zmajski most)', address: 'Zmajski most, 1000 Ljubljana, Slovenija', lat: 46.0521, lon: 14.5105, query: 'Dragon+Bridge+Ljubljana' },
+    { id: 'bled', cityKey: 'bled', cityLabel: 'Día 3 · Lago Bled', isHotel: false, citymapper: false, name: 'Lago Bled (Paseo y Kavarna Park)', address: 'Cesta svobode 15, 4260 Bled, Slovenija', lat: 46.3636, lon: 14.1086, query: 'Lake+Bled+Slovenia' },
+    { id: 'piazzale', cityKey: 'venecia', cityLabel: 'Día 4 · Venecia', isHotel: false, citymapper: true, name: 'Venecia · Piazzale Roma (Maletas y bus ATVO)', address: 'Piazzale Roma, 30135 Venezia, Italia', lat: 45.4385, lon: 12.3185, query: 'Piazzale+Roma+Venezia' },
+    { id: 'tonolo', cityKey: 'venecia', cityLabel: 'Día 4 · Venecia', isHotel: false, citymapper: true, name: 'Venecia · Pasticceria Tonolo (Homenaje a Rosa)', address: 'Calle S. Pantalon 3764, Dorsoduro, 30123 Venezia, Italia', lat: 45.4366, lon: 12.3248, query: 'Pasticceria+Tonolo+Venezia' },
+    { id: 'venecia', cityKey: 'venecia', cityLabel: 'Día 4 · Venecia', isHotel: false, citymapper: true, name: 'Venecia · Puente de Rialto', address: 'Ponte di Rialto, 30125 Venezia, Italia', lat: 45.4380, lon: 12.3359, query: 'Ponte+di+Rialto+Venezia' },
+    { id: 'tsf', cityKey: 'venecia', cityLabel: 'Día 4 · Venecia', isHotel: false, citymapper: true, name: 'Aeropuerto de Venecia-Treviso (TSF)', address: 'Via Noalese 63E, 31100 Treviso, Italia', lat: 45.6509, lon: 12.1978, query: 'Treviso+Airport+TSF' }
+  ],
+
+  taxiHotels: [
+    {
+      cityKey: 'trieste',
+      langTag: '🇮🇹 Italiano · Noche 1 (Trieste)',
+      hotelName: 'FORVM bijoux ROOMS',
+      localAddress: 'Via Valdirivo, 30 · 34132 Trieste, Italia',
+      taxiPhrase: '«Per favore, ci porti a questo indirizzo»',
+      lat: 45.6545,
+      lon: 13.7738,
+      citymapper: false
+    },
+    {
+      cityKey: 'liubliana',
+      langTag: '🇸🇮 Esloveno · Noches 2 y 3 (Liubliana)',
+      hotelName: 'Occidental Ljubljana (Barceló)',
+      localAddress: 'Slovenska cesta 16 · 1000 Ljubljana, Slovenija',
+      taxiPhrase: '«Prosim, peljite nas na ta naslov»',
+      lat: 46.0504,
+      lon: 14.5042,
+      citymapper: false
+    }
   ],
 
   phrases: {
