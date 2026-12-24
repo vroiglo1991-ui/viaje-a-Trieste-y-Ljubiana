@@ -1570,15 +1570,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Fila limpia de muñequitos con Papá Noel en el centro (cero etiquetas ni textos extra)
-    const lineup = document.getElementById('xmasCastLineup');
-    if (lineup) {
-      const order = ['inma', 'jorge', 'victor', 'rosa', 'santa', 'javier', 'ana', 'valeria', 'macarena'];
-      lineup.innerHTML = order.map(id =>
-        `<div class="${id === 'santa' ? 'xmas-santa-center' : ''}">${getCharacterSVG(id)}</div>`
-      ).join('');
-    }
-
     document.body.classList.add('splash-open');
     requestAnimationFrame(() => openBtn.focus());
 
