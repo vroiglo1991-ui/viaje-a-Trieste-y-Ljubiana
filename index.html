@@ -66,12 +66,19 @@
       </button>
 
       <div class="hs-header-right">
-        <button class="hs-maps-header-btn" id="headerMapsBtn" data-tab="maps" aria-label="Abrir Maps">
+        <button class="hs-maps-header-btn" id="headerMapsBtn" data-tab="maps" aria-label="Abrir apartado Maps">
           🗺️ Maps
         </button>
-        <button class="hs-font-btn" id="fontToggleBtn" aria-pressed="false" title="Activar o desactivar letra grande">
-          Letra grande A+
-        </button>
+        <div class="hs-fixed-maps-pair" aria-label="Accesos directos a Citymapper y Google Maps">
+          <a class="hs-fixed-map-btn btn-fixed-cm" id="headerCitymapperLink" href="https://citymapper.com/webapp" target="_blank" rel="noopener" aria-label="Abrir Citymapper">
+            <span aria-hidden="true">🟢</span>
+            <span>Citymapper</span>
+          </a>
+          <a class="hs-fixed-map-btn btn-fixed-gm" id="headerGoogleMapsLink" href="https://www.google.com/maps/@?api=1&amp;map_action=map" target="_blank" rel="noopener" aria-label="Abrir Google Maps">
+            <span aria-hidden="true">📍</span>
+            <span>Google Maps</span>
+          </a>
+        </div>
         <button class="hs-sound-btn" id="soundToggleBtn" aria-pressed="true" aria-label="Sonido activado tras el primer toque">
           🔊 Sonido
         </button>

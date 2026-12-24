@@ -1,12 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
   const STAMPS_KEY = 'viaje_regalo_stamps_v5';
   const FAV_FOOD_KEY = 'viaje_regalo_fav_food_v1';
-  const LARGE_TEXT_KEY = 'viaje_large_text_v1';
   const NOW_STEP_KEY = 'viaje_now_step_v1';
 
   let stampedIds = new Set(JSON.parse(localStorage.getItem(STAMPS_KEY) || '[]'));
   let favFoodNames = new Set(JSON.parse(localStorage.getItem(FAV_FOOD_KEY) || '[]'));
 
+  let activeTabId = 'revista';
   let currentDestFilter = 'all';
   let currentFoodFilter = 'all';
   let cafeOnlyMode = false;
@@ -103,26 +103,69 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================
-  // BOTÓN LETRA GRANDE A+ (CON PERSISTENCIA)
+  // BOTONES FIJOS DE CABECERA: CITYMAPPER Y GOOGLE MAPS (CONTEXTUALES)
   // =========================================================
-  const fontBtn = document.getElementById('fontToggleBtn');
-  function applyLargeText(enabled) {
-    document.documentElement.classList.toggle('large-text', enabled);
-    fontBtn.classList.toggle('active', enabled);
-    fontBtn.setAttribute('aria-pressed', String(enabled));
-    fontBtn.textContent = enabled ? 'Letra A+ activa' : 'Letra grande A+';
+  const headerCmLink = document.getElementById('headerCitymapperLink');
+  const headerGmLink = document.getElementById('headerGoogleMapsLink');
+
+  function getContextualPlace() {
+    const cityDefaultPlaceId = {
+      trieste: 'forvm',
+      liubliana: 'occidental',
+      bled: 'bled',
+      venecia: 'piazzale'
+    };
+
+    if (activeTabId === 'maps') {
+      return currentPlace;
+    }
+    if (activeTabId === 'comer' && cityDefaultPlaceId[currentFoodFilter]) {
+      const id = currentFoodFilter === 'venecia' ? 'tonolo' : cityDefaultPlaceId[currentFoodFilter];
+      return TRIP_DATA.places.find(p => p.id === id) || null;
+    }
+    if (activeTabId === 'ruta') {
+      const step = getActiveStep();
+      return TRIP_DATA.places.find(p => p.id === step.placeId) || null;
+    }
+    if (activeTabId === 'billetes') {
+      const step = getActiveStep();
+      const hotelId = step.cityKey === 'trieste' ? 'forvm' : (step.cityKey === 'venecia' ? 'tsf' : 'occidental');
+      return TRIP_DATA.places.find(p => p.id === hotelId) || null;
+    }
+    if (activeTabId === 'revista' && cityDefaultPlaceId[currentDestFilter]) {
+      return TRIP_DATA.places.find(p => p.id === cityDefaultPlaceId[currentDestFilter]) || null;
+    }
+    return null;
   }
 
-  let isLargeText = localStorage.getItem(LARGE_TEXT_KEY) === 'true';
-  applyLargeText(isLargeText);
+  function updateHeaderMapLinks() {
+    if (!headerCmLink || !headerGmLink) return;
+    const place = getContextualPlace();
 
-  fontBtn.addEventListener('click', () => {
-    SoundFX.click();
-    isLargeText = !isLargeText;
-    localStorage.setItem(LARGE_TEXT_KEY, String(isLargeText));
-    applyLargeText(isLargeText);
-    showSingleNotice(isLargeText ? 'Letra grande A+ activada' : 'Tamaño de letra estándar (18 px)', 2600);
-  });
+    if (place) {
+      headerGmLink.href = buildGoogleMapsUrl(`${place.name}, ${place.address}`);
+      headerGmLink.title = `Abrir Google Maps: ${place.name}`;
+      headerGmLink.setAttribute('aria-label', `Abrir Google Maps con destino ${place.name}`);
+
+      if (place.citymapper) {
+        headerCmLink.href = buildCitymapperUrl(place.lat, place.lon, place.name, place.address);
+        headerCmLink.title = `Abrir Citymapper: ${place.name}`;
+        headerCmLink.setAttribute('aria-label', `Abrir Citymapper con destino ${place.name}`);
+      } else {
+        headerCmLink.href = 'https://citymapper.com/webapp';
+        headerCmLink.title = 'Abrir Citymapper en tu ubicación actual';
+        headerCmLink.setAttribute('aria-label', 'Abrir Citymapper en tu ubicación actual');
+      }
+    } else {
+      headerGmLink.href = 'https://www.google.com/maps/@?api=1&map_action=map';
+      headerGmLink.title = 'Abrir Google Maps en tu ubicación actual';
+      headerGmLink.setAttribute('aria-label', 'Abrir Google Maps en tu ubicación actual');
+
+      headerCmLink.href = 'https://citymapper.com/webapp';
+      headerCmLink.title = 'Abrir Citymapper en tu ubicación actual';
+      headerCmLink.setAttribute('aria-label', 'Abrir Citymapper en tu ubicación actual');
+    }
+  }
 
   // =========================================================
   // FASE 5 (11): SONIDO CLARO (NUNCA SILENCIADO SIN AVISAR)
@@ -289,6 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem(NOW_STEP_KEY, String(nowStepIdx));
     renderHoyAhora();
     renderMapsSection();
+    updateHeaderMapLinks();
     triggerCharPeek();
   });
 
@@ -298,6 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem(NOW_STEP_KEY, String(nowStepIdx));
     renderHoyAhora();
     renderMapsSection();
+    updateHeaderMapLinks();
   });
 
   document.getElementById('btnResetNow').addEventListener('click', () => {
@@ -306,6 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem(NOW_STEP_KEY, '0');
     renderHoyAhora();
     renderMapsSection();
+    updateHeaderMapLinks();
     showSingleNotice('Itinerario reiniciado al primer paso del Día 1.', 2600);
   });
 
@@ -509,6 +555,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', () => requestAnimationFrame(updateParallax), { passive: true });
 
   function switchTab(tabId, scrollTargetId = null) {
+    activeTabId = tabId;
     SoundFX.page();
     hideSingleNotice(true);
     hideCharPeek();
@@ -519,6 +566,7 @@ document.addEventListener('DOMContentLoaded', () => {
       else b.removeAttribute('aria-current');
     });
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
+    updateHeaderMapLinks();
 
     if (scrollTargetId) {
       setTimeout(() => {
@@ -623,6 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentDestFilter = b.dataset.df;
         renderDestFilters();
         renderArticles();
+        updateHeaderMapLinks();
       });
     });
   }
@@ -984,6 +1033,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentFoodFilter = b.dataset.ff;
         cafeOnlyMode = false;
         renderFoodSection();
+        updateHeaderMapLinks();
       });
     });
 
@@ -1216,6 +1266,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cmLink.hidden = true;
       cmLink.removeAttribute('href');
     }
+    updateHeaderMapLinks();
 
     mapOverlay.classList.remove('hidden');
     clearTimeout(mapFallbackTimer);
@@ -1508,6 +1559,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateMapFrame();
   renderPhrases();
   renderEmergencies();
+  updateHeaderMapLinks();
   updateParallax();
   updateOfflineIndicator(false);
 });
