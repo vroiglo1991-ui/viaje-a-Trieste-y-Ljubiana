@@ -1,41 +1,173 @@
 const TRIP_DATA = {
-  // RESUMEN DE LOS 4 DÍAS (CON ESTADO CLARO: YA PAGADO / PAGAR ALLÍ / LLEVAR)
+  // PASOS ORDENADOS PARA EL MODO «HOY / AHORA» (FASE 2)
+  nowSteps: [
+    {
+      id: 's1',
+      dayIndex: 1,
+      dateISO: '2027-01-11',
+      dayLabel: 'Día 1 · Lun 11 ene 2027',
+      cityKey: 'trieste',
+      placeId: 'forvm',
+      title: 'Vuelo Valencia (09:20) → Trieste (11:35)',
+      timeHint: '09:20 – 11:35 · Vuelo FR 617 (Reserva confirmada)',
+      detail: 'Llegada al aeropuerto de Trieste (TRS) y tren directo a Trieste Centrale (~30 min). Desde la estación, 5 min andando en llano hasta FORVM bijoux ROOMS.'
+    },
+    {
+      id: 's2',
+      dayIndex: 1,
+      dateISO: '2027-01-11',
+      dayLabel: 'Día 1 · Lun 11 ene 2027',
+      cityKey: 'trieste',
+      placeId: 'piazza',
+      title: 'Check-in en Trieste y paseo por Canal Grande y Piazza Unità',
+      timeHint: 'Check-in 14:00 – 21:00',
+      detail: 'Entrad pulsando el botón exterior del portero (hay 7 escalones antes del ascensor; solo tarjeta en recepción). Café en Caffè San Marco y atardecer frente al mar.'
+    },
+    {
+      id: 's3',
+      dayIndex: 2,
+      dateISO: '2027-01-12',
+      dayLabel: 'Día 2 · Mar 12 ene 2027',
+      cityKey: 'liubliana',
+      placeId: 'occidental',
+      title: 'FlixBus Trieste → Liubliana (1 h 20, recomendado)',
+      timeHint: 'Check-out antes de las 11:00 · Hora bus: pendiente de confirmar',
+      detail: 'Recomendado FlixBus (1 h 20). Evitad el tren 09:03–12:00 (lento, no recomendado). Check-in en Occidental Ljubljana 4★ (14:00–15:00) con la tarjeta física de la reserva.'
+    },
+    {
+      id: 's4',
+      dayIndex: 2,
+      dateISO: '2027-01-12',
+      dayLabel: 'Día 2 · Mar 12 ene 2027',
+      cityKey: 'liubliana',
+      placeId: 'dragon',
+      title: 'Centro peatonal de Liubliana: Puentes, Dragones y Castillo',
+      timeHint: 'Tarde tranquila por el centro peatonal',
+      detail: 'Puente Triple, río Ljubliana, Puente de los Dragones y funicular al Castillo. Merienda en Cacao y cena a 2 min del hotel en Slovenska Hiša - Figovec.'
+    },
+    {
+      id: 's5',
+      dayIndex: 3,
+      dateISO: '2027-01-13',
+      dayLabel: 'Día 3 · Mié 13 ene 2027',
+      cityKey: 'bled',
+      placeId: 'bled',
+      title: 'Excursión al Lago Bled (bus directo 50 min)',
+      timeHint: 'Hora salida bus: pendiente de confirmar · Duración: 50 min',
+      detail: 'Autobús directo desde la estación central de Liubliana o excursión guiada. Paseo llano junto al lago, barca Pletna opcional y tarta Kremšnita en Kavarna Park. Noche en Liubliana.'
+    },
+    {
+      id: 's6',
+      dayIndex: 4,
+      dateISO: '2027-01-14',
+      dayLabel: 'Día 4 · Jue 14 ene 2027',
+      cityKey: 'venecia',
+      placeId: 'piazzale',
+      title: 'Bus Liubliana → Venecia (2 h 45 min) y consigna en Piazzale Roma',
+      timeHint: 'Check-out hasta 12:00 · Hora bus: pendiente de confirmar',
+      detail: 'Trayecto en FlixBus (2 h 45 min) hasta Piazzale Roma. Dejad las maletas en las consignas vigiladas (Kipoint / Stow Your Bags) justo al bajar.'
+    },
+    {
+      id: 's7',
+      dayIndex: 4,
+      dateISO: '2027-01-14',
+      dayLabel: 'Día 4 · Jue 14 ene 2027',
+      cityKey: 'venecia',
+      placeId: 'tonolo',
+      title: 'Homenaje a Rosa en Pasticceria Tonolo y Gran Canal',
+      timeHint: 'A 10 min andando de Piazzale Roma',
+      detail: 'Parada especial en Pasticceria Tonolo (Calle S. Pantalon 3764, ★ 4.8). Después, Vaporetto Línea 1 por el Gran Canal hacia Rialto, San Marcos y cicchetti.'
+    },
+    {
+      id: 's8',
+      dayIndex: 4,
+      dateISO: '2027-01-14',
+      dayLabel: 'Día 4 · Jue 14 ene 2027',
+      cityKey: 'venecia',
+      placeId: 'tsf',
+      title: 'Recoger maletas, bus ATVO a Treviso (45 min) y vuelo 21:15',
+      timeHint: 'Hora exacta bus ATVO: pendiente de confirmar · Vuelo 21:15 → 23:25',
+      detail: 'Recoged maletas en Piazzale Roma y tomad el bus directo ATVO (45 min) al aeropuerto de Treviso (TSF). Vuelo FR 7267 a Valencia a las 21:15 (llegada 23:25).'
+    }
+  ],
+
+  // RESUMEN DE LOS 4 DÍAS (CON BLOQUES UNIFORMES PARA RUTA: FASE 3)
   daysOverview: [
     {
+      id: 'd1',
+      dayIndex: 1,
       dayKey: 'trieste',
       dayNum: 'Día 1 · Lun 11 ene',
+      stampText: 'Hola Trieste',
       place: 'Trieste (Italia)',
-      summary: 'Antiguo gran puerto del Imperio Austrohúngaro frente al Adriático: elegante, completamente llano, sin agobios turísticos y capital histórica del café en Italia.',
-      paid: 'Vuelo ida Valencia–Trieste (prioridad + 2 maletas de mano cada uno) y 1 noche en FORVM bijoux ROOMS.',
-      payThere: 'Tren aeropuerto → Trieste Centrale (~5 €/pers.), cafés, comidas y tasa turística del hotel (solo tarjeta).',
-      carry: 'DNI o Pasaporte, Tarjeta Sanitaria Europea, tarjeta bancaria física y vuestra carpeta privada con los billetes.'
+      title: 'Vuelo a Trieste y paseo llano frente al Adriático',
+      summary: 'Antiguo gran puerto del Imperio Austrohúngaro: elegante, completamente llano, sin agobios turísticos y capital histórica del café en Italia.',
+      traslado: 'Vuelo FR 617 Valencia (09:20) → Trieste (11:35). Desde la terminal del aeropuerto, tren directo a Trieste Centrale (~30 min) y paseo llano de 5 min hasta FORVM bijoux ROOMS.',
+      maletas: 'Embarque Prioritario + 2 piezas de mano por persona incluidas. Si llegáis antes del check-in (14:00), consultad en recepción para dejarlas o tomad café cerca. Atención: hay 7 escalones antes del ascensor.',
+      comida: 'Café «Capo in B» y strudel en Caffè San Marco (7 min del hotel) o Caffè degli Specchi en Piazza Unità. Para comer/cenar: Buffet da Pepi, Hostaria Malcanton o Buffet da Siora Rosa.',
+      descanso: 'Hotel FORVM bijoux ROOMS (Via Valdirivo 30, a 3 min del Canal Grande). Tarde tranquila en llano; si refresca, descanso en la habitación o en un salón histórico calefactado.',
+      horaLimite: 'Check-in en FORVM bijoux ROOMS: de 14:00 a 21:00 (aviso automático hasta las 23:00).',
+      planB: 'Si el tren del aeropuerto se retrasa o llueve, tomad el siguiente tren regional o autobús directo del aeropuerto hasta Trieste Centrale (salidas frecuentes); el hotel está a solo 5 min de la estación.',
+      paid: 'Vuelo ida Valencia–Trieste (prioridad + 2 piezas de mano) y 1 noche en FORVM bijoux ROOMS (reserva confirmada).',
+      payThere: 'Tren aeropuerto → Trieste Centrale, cafés/comidas y tasa turística del hotel (solo tarjeta; importes pendientes de confirmar).',
+      carry: 'DNI o Pasaporte, Tarjeta Sanitaria Europea física, tarjeta bancaria física (no aceptan efectivo en recepción) y carpeta privada con billetes.'
     },
     {
+      id: 'd2',
+      dayIndex: 2,
       dayKey: 'liubliana',
       dayNum: 'Día 2 · Mar 12 ene',
-      place: 'Liubliana (Eslovenia)',
-      summary: 'Una de las capitales más cómodas y seguras de Europa: centro 100% peatonal junto a un río esmeralda, puentes modernistas, cafés calentitos y castillo con funicular de cristal.',
-      paid: 'Noche en Occidental Ljubljana 4★ (cadena Barceló).',
-      payThere: 'Autobús Trieste → Liubliana (~10–15 €/pers.), funicular del Castillo (opcional), comidas y tasa turística.',
-      carry: 'DNI o Pasaporte (cruce a Eslovenia), la misma tarjeta física usada en la reserva del hotel, abrigo y calzado cómodo.'
+      stampText: 'Capital del Dragón',
+      place: 'Trieste → Liubliana (Eslovenia)',
+      title: 'Salto en FlixBus (1 h 20) y casco peatonal de Liubliana',
+      summary: 'Capital cómoda, segura y 100% peatonal junto a un río esmeralda, puentes modernistas, cafés climatizados y castillo con funicular de cristal.',
+      traslado: 'Recomendado: FlixBus directo Trieste → Liubliana (duración: 1 h 20; hora exacta de salida: pendiente de confirmar). Nota: el tren directo tarda de 09:03 a 12:00 (lento, no recomendado).',
+      maletas: 'Check-out en Trieste antes de las 11:00 y traslado con maletas en la bodega de FlixBus hasta la estación central de Liubliana. Desde allí a Occidental Ljubljana (Slovenska cesta 16).',
+      comida: 'Desayuno en cafetería histórica de Trieste antes de salir. En Liubliana: merienda en Cacao (junto al Puente Triple) y cena a 2 min del hotel en Slovenska Hiša - Figovec, Julija o Gostilna Sokol.',
+      descanso: 'Occidental Ljubljana 4★ (Barceló), moderno y silencioso en el centro. Las cafeterías junto al río tienen terrazas acristaladas con estufas para descansar en cualquier momento.',
+      horaLimite: 'Check-out en Trieste: 07:00 – 11:00. Check-in en Occidental Ljubljana: a partir de las 14:00 – 15:00. Hora exacta del FlixBus: pendiente de confirmar.',
+      planB: 'Si perdéis el FlixBus elegido, comprobad el siguiente autobús directo desde la misma estación de Trieste o un traslado compartido GoOpti; solo usad el tren (09:03–12:00) si no hubiera alternativa por carretera.',
+      paid: 'Noche en Occidental Ljubljana 4★ (Barceló, reserva confirmada).',
+      payThere: 'Billete FlixBus Trieste → Liubliana, funicular al Castillo (opcional), comidas y tasa turística (importes pendientes de confirmar).',
+      carry: 'DNI o Pasaporte (cruce de frontera Italia → Eslovenia), la misma tarjeta física usada en la reserva de Barceló, abrigo y calzado cómodo.'
     },
     {
+      id: 'd3',
+      dayIndex: 3,
       dayKey: 'bled',
       dayNum: 'Día 3 · Mié 13 ene',
-      place: 'Lago Bled (Alpes Eslovenos)',
-      summary: 'A 50 minutos de Liubliana: lago glaciar con isla en el centro, barcas de madera Pletna, castillo sobre la roca y los Alpes nevados detrás.',
-      paid: 'Segunda noche en Occidental Ljubljana 4★.',
-      payThere: 'Bus ida y vuelta Liubliana ↔ Bled (~12 €/pers.) o excursión guiada, barca Pletna (opcional), comidas y tarta Kremšnita.',
-      carry: 'Abrigo térmico, guantes, gorro, calzado aislado de la humedad, tarjeta bancaria y algo de efectivo.'
+      stampText: 'Magia en Lago Bled',
+      place: 'Lago Bled (desde Liubliana)',
+      title: 'Excursión al Lago Bled y los Alpes nevados',
+      summary: 'A 50 minutos de Liubliana: lago glaciar con isla en el centro, barcas tradicionales Pletna, castillo medieval en la roca y Alpes nevados.',
+      traslado: 'Autobús directo desde la estación central de Liubliana (AP Ljubljana) hasta Lago Bled (duración unificada: 50 min; horario exacto: pendiente de confirmar) o excursión organizada con Civitatis.',
+      maletas: 'Sin maletas: dormís la segunda noche en Occidental Ljubljana 4★, así que solo lleváis mochila pequeña o bolso de mano.',
+      comida: 'Parada obligatoria: tarta Kremšnita original en Kavarna Park (cristalera calefactada frente al lago). Para comer sentados: Oštarija Peglez’n o Old Cellar Bled.',
+      descanso: 'Paseo completamente llano por la orilla del lago y descanso calentito dentro de Kavarna Park mirando la isla. Vuelta tranquila a Liubliana a media tarde.',
+      horaLimite: 'Aprovechad la luz de invierno (10:00 – 16:00). Hora exacta del último autobús de regreso desde Bled a Liubliana: pendiente de confirmar (revisad el panel al llegar a la parada de Bled).',
+      planB: 'Si hace mal tiempo (nieve intensa o niebla cerrada) o preferís no madrugar, podéis quedaros en Liubliana (Mercado Central, Castillo con funicular, cafés junto al río) o reservar la excursión guiada en español.',
+      paid: 'Segunda noche en Occidental Ljubljana 4★ (reserva confirmada).',
+      payThere: 'Autobús ida/vuelta Liubliana ↔ Bled o excursión Civitatis, barca Pletna (opcional) y comidas/Kremšnita (importes pendientes de confirmar).',
+      carry: 'Abrigo térmico, guantes, gorro, calzado que aísle del frío y humedad, DNI, Tarjeta Sanitaria Europea y tarjeta bancaria.'
     },
     {
+      id: 'd4',
+      dayIndex: 4,
       dayKey: 'venecia',
       dayNum: 'Día 4 · Jue 14 ene',
-      place: 'Venecia y vuelo por Treviso',
-      summary: 'Día completo en Venecia tranquila de enero, con Homenaje a Rosa en Pasticceria Tonolo, paseo por el Gran Canal y bus directo de 45 min al aeropuerto de Treviso.',
-      paid: 'Vuelo regreso Venecia-Treviso → Valencia (prioridad + 2 maletas de mano cada uno).',
-      payThere: 'Bus Liubliana → Venecia (si se compra aparte), consigna de maletas (~7–10 €/maleta), Vaporetto nº 1 (~9,50 €/viaje), comidas/Tonolo y bus ATVO a Treviso (~12 €/pers.).',
-      carry: 'DNI o Pasaporte, tarjeta bancaria, billete de regreso en papel/privado (revisar nota del apellido de Javier) y móvil cargado.'
+      stampText: 'Venecia y regreso',
+      place: 'Liubliana → Venecia → Treviso → Valencia',
+      title: 'Día 4 con reloj: Venecia, Tonolo y regreso por Treviso',
+      summary: 'Día completo en Venecia tranquila de enero, con Homenaje a Rosa en Pasticceria Tonolo, paseo por el Gran Canal y bus directo ATVO (45 min) al aeropuerto de Treviso.',
+      traslado: '1) FlixBus Liubliana → Venecia Piazzale Roma (duración: 2 h 45 min; hora exacta: pendiente de confirmar). 2) Vaporetto Línea 1 por el Gran Canal. 3) Bus directo ATVO Piazzale Roma → Aeropuerto Treviso (duración unificada: 45 min; hora exacta del bus: pendiente de confirmar). 4) Vuelo FR 7267 a las 21:15 (llegada Valencia 23:25).',
+      maletas: 'Check-out en Liubliana hasta las 12:00. Al bajar del bus en Venecia (Piazzale Roma), dejad el equipaje en las consignas vigiladas (Kipoint / Stow Your Bags) para pasear libres.',
+      comida: 'Homenaje a Rosa en Pasticceria Tonolo (★ 4.8, a 10 min de Piazzale Roma). Tapitas «cicchetti» en Cantina Do Spade u Osteria Al Squero, o comida sentados en Trattoria Al Gazzettino.',
+      descanso: 'Recorred el Gran Canal sentados en el barco Vaporetto Línea 1 (sin caminar de más) y haced pausa calentita en Tonolo o Caffè del Doge antes de recoger las maletas.',
+      horaLimite: 'Hora exacta del bus de salida en Liubliana y del bus ATVO en Piazzale Roma: pendiente de confirmar. Referencia fija: vuelo FR 7267 sale a las 21:15 desde Treviso (trayecto ATVO: 45 min; estad en Piazzale Roma con amplio margen para recoger maletas).',
+      planB: 'Si perdéis el bus de la mañana en Liubliana: siguiente FlixBus o transfer compartido GoOpti directo al aeropuerto de Treviso. Si perdéis el ATVO en Venecia: (1) siguiente ATVO desde Piazzale Roma, (2) tren desde Venezia Santa Lucia (5 min cruzando el puente) a Treviso Centrale + taxi corto al aeropuerto, o (3) taxi oficial directo desde Piazzale Roma a Treviso.',
+      paid: 'Vuelo regreso Venecia-Treviso → Valencia (FR 7267, prioridad + 2 piezas de mano, reserva confirmada).',
+      payThere: 'Bus Liubliana → Venecia, consigna de maletas en Piazzale Roma, Vaporetto, comidas/Tonolo y bus ATVO Venecia → Treviso (importes pendientes de confirmar).',
+      carry: 'DNI o Pasaporte, tarjeta bancaria, billete de vuelta en papel/carpeta privada (revisar nota del segundo apellido de Javier) y móvil con batería.'
     }
   ],
 
@@ -44,63 +176,57 @@ const TRIP_DATA = {
     badge: 'Parada especial del Día 4',
     title: 'Homenaje a Rosa · Pasticceria Tonolo',
     rating: '★ 4.8 · +4.900 reseñas en Google',
-    intro: 'Si hay una parada pensada especialmente para Rosa, es esta pastelería artesanal de 1886 en el barrio tranquilo de Dorsoduro: la mejor valorada de toda Venecia por los propios venecianos.',
-    whatToOrder: 'Un espresso o cappuccino acompañado de fritole venecianas recién hechas (enero es plena temporada), milhojas de crema (millefoglie) o bignè de crema y pistacho.',
-    address: 'Calle S. Pantalon, 3764, Dorsoduro, 30123 Venezia (a solo 10 min andando desde Piazzale Roma)',
-    recommendedTime: '12:20 – 13:15 (nada más dejar las maletas en Piazzale Roma) o a las 16:30 de merienda tranquila antes de recoger el equipaje.',
-    note: 'Consejo: es una barra veneciana clásica con muchísimo encanto; el jueves 14 de enero abre con normalidad (solo cierran los lunes).',
+    intro: 'La pastelería mejor valorada de toda Venecia por los propios venecianos (desde 1886), en el barrio tranquilo de Dorsoduro: parada dedicada a Rosa.',
+    whatToOrder: 'Un espresso o cappuccino acompañado de fritole venecianas recién hechas (enero es temporada), milhojas de crema (millefoglie) o bignè.',
+    address: 'Calle S. Pantalon, 3764, Dorsoduro, 30123 Venezia (a 10 min andando desde Piazzale Roma)',
+    recommendedTime: 'Justo después de dejar las maletas en Piazzale Roma o de merienda tranquila antes de recogerlas (hora exacta sujeta al bus elegido: pendiente de confirmar).',
+    note: 'El jueves 14 de enero abre con normalidad (solo cierran los lunes).',
     reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Pasticceria+Tonolo+Calle+San+Pantalon+3764+Venezia',
     mapPlaceId: 'tonolo'
   },
 
-  // DÍA 4 CON RELOJ: LÍNEA DE TIEMPO ÚNICA + PLAN B
+  // DÍA 4 CON RELOJ: LÍNEA DE TIEMPO ÚNICA (SIN HORARIOS INVENTADOS) + PLAN B
   day4Timeline: [
     {
-      time: '08:00 – 08:30',
-      label: 'Salir del hotel en Liubliana',
-      detail: 'Desayuno tranquilo, check-out en Occidental Ljubljana y paseo de 10 min (o taxi de 5 min) hasta la estación central de autobuses.',
+      time: 'Mañana (check-out hasta 12:00)',
+      label: 'Salir del hotel Occidental Ljubljana',
+      detail: 'Desayuno tranquilo, check-out y camino hacia la estación central de autobuses de Liubliana.',
       highlight: 'normal'
     },
     {
-      time: '09:00 – 11:45',
+      time: 'Hora salida: pendiente de confirmar · 2 h 45 min',
       label: 'Autobús Liubliana → Venecia (Piazzale Roma)',
-      detail: 'Trayecto directo de unas 2 h 45 min (FlixBus o GoOpti). Os deja justo en Piazzale Roma, la puerta de entrada a Venecia.',
+      detail: 'Trayecto directo en FlixBus (2 h 45 min) hasta Piazzale Roma.',
       highlight: 'normal'
     },
     {
-      time: '12:00',
+      time: 'Al llegar a Piazzale Roma',
       label: 'Dejar las maletas en consigna',
-      detail: 'En el mismo Piazzale Roma (Kipoint o Stow Your Bags). Así paseáis por Venecia sin cargar peso.',
+      detail: 'Consignas vigiladas en el mismo Piazzale Roma (Kipoint / Stow Your Bags) para pasear sin peso.',
       highlight: 'normal'
     },
     {
-      time: '12:20 – 13:15',
+      time: 'Parada especial · A 10 min de Piazzale Roma',
       label: 'Homenaje a Rosa en Pasticceria Tonolo',
-      detail: 'A 10 min andando desde Piazzale Roma (Calle S. Pantalon, 3764). Café, fritole venecianas y milhojas en la pastelería 4.8★.',
+      detail: 'Calle S. Pantalon, 3764 (Dorsoduro). Café, fritole venecianas y milhojas en la pastelería ★ 4.8.',
       highlight: 'special'
     },
     {
-      time: '13:30 – 17:00',
+      time: 'Mediodía / Tarde',
       label: 'Gran Canal, Rialto, San Marcos y cicchetti',
-      detail: 'Subid al barco Vaporetto Línea 1 por todo el Gran Canal. Paseo sin prisas y tapitas en Cantina Do Spade u Osteria Al Squero.',
+      detail: 'Barco Vaporetto Línea 1 por todo el Gran Canal, paseo por Rialto y San Marcos, y tapitas en Cantina Do Spade u Osteria Al Squero.',
       highlight: 'normal'
     },
     {
-      time: '17:30 · Hora límite',
-      label: 'Volver a Piazzale Roma y recoger maletas',
-      detail: 'Regresad con calma a Piazzale Roma antes de las 17:30 para recoger las maletas y situaros en la dársena del bus al aeropuerto.',
+      time: 'Hora exacta bus ATVO: pendiente de confirmar · 45 min',
+      label: 'Recoger maletas en Piazzale Roma y bus ATVO a Treviso',
+      detail: 'Volved con amplio margen a Piazzale Roma, recoged las maletas y subid al bus directo ATVO (duración unificada: 45 min) hasta el aeropuerto de Treviso (TSF).',
       highlight: 'critical'
     },
     {
-      time: '18:00 · Último bus cómodo',
-      label: 'Autobús directo ATVO hacia Treviso (TSF)',
-      detail: 'Sale desde Piazzale Roma y tarda 45–50 min (llegada ~18:50 al aeropuerto). Margen máximo absoluto de salida: 18:30.',
-      highlight: 'critical'
-    },
-    {
-      time: '21:15 · Vuelo',
-      label: 'Vuelo Venecia-Treviso (TSF) → Valencia',
-      detail: 'Vuelo FR7267 con Embarque Prioritario y 2 piezas de mano. Aterrizaje en Valencia a las 23:25.',
+      time: '21:15 · Vuelo confirmado',
+      label: 'Vuelo Venecia-Treviso (TSF) → Valencia (23:25)',
+      detail: 'Vuelo FR 7267 con Embarque Prioritario y 2 piezas de mano. Llegada a Valencia a las 23:25.',
       highlight: 'flight'
     }
   ],
@@ -108,11 +234,92 @@ const TRIP_DATA = {
   day4PlanB: [
     {
       title: 'Si perdéis el bus de la mañana (Liubliana → Venecia)',
-      text: 'No pasa nada: consultad el siguiente FlixBus en la misma estación o reservad un traslado puerta a puerta con GoOpti. Si se hace tarde, GoOpti os puede llevar directamente desde Liubliana hasta el aeropuerto de Treviso sin necesidad de entrar en Venecia.'
+      text: 'Consultad el siguiente FlixBus en la estación o un traslado puerta a puerta con GoOpti. Si se hace tarde, GoOpti puede llevaros directamente desde Liubliana al aeropuerto de Treviso sin entrar en Venecia.'
     },
     {
       title: 'Si perdéis el bus ATVO en Venecia (hacia el aeropuerto de Treviso)',
-      text: 'Tenéis 3 salidas rápidas: (1) Siguiente bus ATVO o Barzi desde el mismo Piazzale Roma (salen cada 30–40 min). (2) Tren desde la estación Venezia Santa Lucia (a 5 min cruzando el puente) hasta Treviso Centrale (~30 min, salen cada 15–20 min) y allí taxi de 10 min al aeropuerto. (3) Taxi oficial directo desde Piazzale Roma al aeropuerto de Treviso (~35–40 min, unos 75–90 €): la opción salvavidas si vais justos de tiempo.'
+      text: 'Tres alternativas: (1) Siguiente bus ATVO desde Piazzale Roma. (2) Tren desde Venezia Santa Lucia (a 5 min cruzando el puente) hasta Treviso Centrale + taxi corto al aeropuerto. (3) Taxi oficial directo desde Piazzale Roma al aeropuerto de Treviso (tarifa pendiente de confirmar).'
+    }
+  ],
+
+  // FASE 4: SECCIÓN BILLETES Y TOURS
+  ticketsAndTours: [
+    {
+      category: 'Transporte',
+      dayTag: 'Día 2 · Trieste → Liubliana',
+      title: 'FlixBus Trieste – Liubliana (Recomendado)',
+      duration: 'Duración: 1 h 20 · Horario exacto: pendiente de confirmar',
+      status: 'Por pagar',
+      statusType: 'pending',
+      desc: 'Opción recomendada por rapidez y comodidad directa de estación a estación.',
+      url: 'https://www.flixbus.es/rutas/trieste-liubliana',
+      btnLabel: 'Ver horarios en FlixBus ↗'
+    },
+    {
+      category: 'Transporte',
+      dayTag: 'Día 2 · Trieste → Liubliana',
+      title: 'Tren Trieste – Liubliana (09:03–12:00 · No recomendado)',
+      duration: 'Horario: 09:03 – 12:00 (casi 3 h, lento)',
+      status: 'Por pagar · No recomendado',
+      statusType: 'warning',
+      desc: 'El tren directo tarda de 09:03 a 12:00 y es mucho más lento que FlixBus (1 h 20). Solo como referencia.',
+      url: 'https://potniski.sz.si/en/',
+      btnLabel: 'Consultar trenes (SŽ) ↗'
+    },
+    {
+      category: 'Transporte',
+      dayTag: 'Día 3 · Liubliana ↔ Lago Bled',
+      title: 'Autobús Liubliana – Lago Bled (AP Ljubljana)',
+      duration: 'Duración: 50 min · Horario exacto: pendiente de confirmar',
+      status: 'Por pagar',
+      statusType: 'pending',
+      desc: 'Autobuses regulares directos desde la estación central de Liubliana hasta el Lago Bled.',
+      url: 'https://www.ap-ljubljana.si/en/',
+      btnLabel: 'Ver horarios en AP Ljubljana ↗'
+    },
+    {
+      category: 'Transporte',
+      dayTag: 'Día 4 · Liubliana → Venecia',
+      title: 'Bus Liubliana – Venecia (FlixBus)',
+      duration: 'Duración: 2 h 45 min · Horario exacto: pendiente de confirmar',
+      status: 'Por pagar',
+      statusType: 'pending',
+      desc: 'Autobús directo hasta Venecia Piazzale Roma (donde están las consignas de maletas).',
+      url: 'https://www.flixbus.es/rutas/liubliana-venecia',
+      btnLabel: 'Ver horarios en FlixBus ↗'
+    },
+    {
+      category: 'Transporte',
+      dayTag: 'Día 4 · Venecia → Aeropuerto Treviso',
+      title: 'ATVO Venecia (Piazzale Roma) → Treviso (TSF)',
+      duration: 'Duración: 45 min · Hora bus Día 4: pendiente de confirmar',
+      status: 'Por pagar',
+      statusType: 'pending',
+      desc: 'Autobús directo oficial desde Piazzale Roma hasta la puerta de la terminal del aeropuerto de Treviso.',
+      url: 'https://www.atvo.it/en',
+      btnLabel: 'Ver horarios en ATVO ↗'
+    },
+    {
+      category: 'Tours',
+      dayTag: 'Día 2 · Liubliana',
+      title: 'Civitatis · Free tour de Liubliana en español',
+      duration: 'Paseo llano guiado · Horario: pendiente de confirmar',
+      status: 'Por pagar (reserva / propina allí)',
+      statusType: 'pending',
+      desc: 'Recorrido a pie en español por el Puente Triple, Mercado Central y Puente de los Dragones.',
+      url: 'https://www.civitatis.com/es/liubliana/free-tour-liubliana/',
+      btnLabel: 'Ver free tour en Civitatis ↗'
+    },
+    {
+      category: 'Tours',
+      dayTag: 'Día 3 · Lago Bled',
+      title: 'Civitatis · Excursión al Lago Bled desde Liubliana',
+      duration: 'Excursión guiada en español · Horario: pendiente de confirmar',
+      status: 'Por pagar',
+      statusType: 'pending',
+      desc: 'Alternativa muy cómoda si preferís ir y volver en excursión organizada en español sin mirar horarios de autobús.',
+      url: 'https://www.civitatis.com/es/liubliana/excursion-bled/',
+      btnLabel: 'Ver excursión en Civitatis ↗'
     }
   ],
 
@@ -190,7 +397,7 @@ const TRIP_DATA = {
       kicker: 'La joya de los Alpes Julianos',
       title: 'Una isla de cuento en aguas esmeralda y cumbres nevadas',
       desc: 'El tercer día hacéis una escapada facilísima desde Liubliana (50 min) al Lago Bled. Podéis pasear en llano por la orilla, cruzar a la isla en una barca tradicional techada ("Pletna") y admirar el castillo en la roca.',
-      sticker: 'Excursión estrella del Día 3',
+      sticker: 'A 50 min de Liubliana',
       image: 'assets/lago-bled.jpg',
       walkTime: '50 min desde Liubliana (bus directo o tour)',
       bestMoment: 'De 10:00 a 16:00 para aprovechar toda la luz invernal sobre los Alpes.',
@@ -206,21 +413,22 @@ const TRIP_DATA = {
       kicker: 'Broche de oro antes de volar',
       title: 'Un día en Venecia sin multitudes y tapeo de "cicchetti"',
       desc: 'En enero Venecia recupera su encanto tranquilo. Al llegar a Piazzale Roma, dejáis el equipaje en consigna, disfrutáis del Homenaje a Rosa en Tonolo y subís al Vaporetto nº 1 por el Gran Canal.',
-      sticker: 'Bus directo a Treviso en 45 min',
+      sticker: 'Bus ATVO a Treviso en 45 min',
       image: 'assets/venecia-canal.jpg',
       walkTime: 'Consigna en Piazzale Roma + Vaporetto Línea 1',
-      bestMoment: 'Mediodía por Tonolo, Rialto y San Marcos; a las 17:30 volver a Piazzale Roma.',
+      bestMoment: 'Mediodía por Tonolo, Rialto y San Marcos; vuelta a Piazzale Roma con margen para el bus ATVO (45 min).',
       audioguide: 'Terminar el viaje paseando por Venecia en enero es un privilegio: sin calor y con mucha menos gente. La mejor forma de disfrutarla sin cansarse es subir al barco Vaporetto línea uno en Piazzale Roma, que recorre despacio todo el Gran Canal como un crucero frente a decenas de palacios góticos hasta San Marcos.',
-      tips: 'Desde Piazzale Roma salen los autobuses directos ATVO cada 30–40 minutos hacia el Aeropuerto de Treviso (TSF).',
+      tips: 'Desde Piazzale Roma salen los autobuses directos ATVO (45 min) hacia el Aeropuerto de Treviso (TSF).',
       mapPlaceId: 'venecia'
     }
   ],
 
-  // BARES, CAFETERÍAS Y RESTAURANTES CON MEJORES RESEÑAS
+  // BARES, CAFETERÍAS Y RESTAURANTES CON MEJORES RESEÑAS (CON FLAG isCafe PARA «QUIERO UN CAFÉ»)
   gastronomy: [
     // --- DÍA 1: TRIESTE ---
     {
       city: 'trieste',
+      isCafe: true,
       dayLabel: 'Día 1 · Trieste',
       type: 'Cafetería Histórica (1914)',
       name: 'Caffè San Marco',
@@ -233,6 +441,7 @@ const TRIP_DATA = {
     },
     {
       city: 'trieste',
+      isCafe: true,
       dayLabel: 'Día 1 · Trieste',
       type: 'Salón Imperial frente al mar',
       name: 'Caffè degli Specchi',
@@ -245,6 +454,7 @@ const TRIP_DATA = {
     },
     {
       city: 'trieste',
+      isCafe: false,
       dayLabel: 'Día 1 · Trieste',
       type: 'Restaurante Tradicional (1897)',
       name: 'Buffet da Pepi',
@@ -257,6 +467,7 @@ const TRIP_DATA = {
     },
     {
       city: 'trieste',
+      isCafe: false,
       dayLabel: 'Día 1 · Trieste',
       type: 'Trattoria Marinera Acogedora',
       name: 'Hostaria Malcanton',
@@ -269,6 +480,7 @@ const TRIP_DATA = {
     },
     {
       city: 'trieste',
+      isCafe: false,
       dayLabel: 'Día 1 · Trieste',
       type: 'Cocina Casera Triestina',
       name: 'Buffet da Siora Rosa',
@@ -283,6 +495,7 @@ const TRIP_DATA = {
     // --- DÍA 2: LIUBLIANA ---
     {
       city: 'liubliana',
+      isCafe: false,
       dayLabel: 'Día 2 · Liubliana',
       type: 'Restaurante Esloveno Céntrico',
       name: 'Slovenska Hiša - Figovec',
@@ -295,6 +508,7 @@ const TRIP_DATA = {
     },
     {
       city: 'liubliana',
+      isCafe: false,
       dayLabel: 'Día 2 · Liubliana',
       type: 'Bistró con Encanto en el Casco Antiguo',
       name: 'Julija Restaurant',
@@ -307,6 +521,7 @@ const TRIP_DATA = {
     },
     {
       city: 'liubliana',
+      isCafe: true,
       dayLabel: 'Día 2 · Liubliana',
       type: 'Pastelería y Café junto al Río',
       name: 'Cacao Ljubljana',
@@ -319,6 +534,7 @@ const TRIP_DATA = {
     },
     {
       city: 'liubliana',
+      isCafe: false,
       dayLabel: 'Día 2 · Liubliana',
       type: 'Taberna Histórica Eslovena',
       name: 'Gostilna Sokol',
@@ -333,6 +549,7 @@ const TRIP_DATA = {
     // --- DÍA 3: LAGO BLED ---
     {
       city: 'bled',
+      isCafe: true,
       dayLabel: 'Día 3 · Lago Bled',
       type: 'Cafetería Panorámica (Cuna de la Kremšnita)',
       name: 'Kavarna Park',
@@ -345,6 +562,7 @@ const TRIP_DATA = {
     },
     {
       city: 'bled',
+      isCafe: false,
       dayLabel: 'Día 3 · Lago Bled',
       type: 'Restaurante Familiar Alpino',
       name: 'Oštarija Peglez’n',
@@ -357,6 +575,7 @@ const TRIP_DATA = {
     },
     {
       city: 'bled',
+      isCafe: false,
       dayLabel: 'Día 3 · Lago Bled',
       type: 'Cocina Eslovena con Encanto',
       name: 'Old Cellar Bled (Stara Klet)',
@@ -371,6 +590,7 @@ const TRIP_DATA = {
     // --- DÍA 4: VENECIA ---
     {
       city: 'venecia',
+      isCafe: true,
       dayLabel: 'Día 4 · Venecia',
       type: 'Homenaje a Rosa · Pastelería 1886',
       name: 'Pasticceria Tonolo',
@@ -378,12 +598,13 @@ const TRIP_DATA = {
       reviewsCount: '+4.900 reseñas',
       distance: 'Calle S. Pantalon 3764 · A 10 min de Piazzale Roma',
       mustOrder: 'Espresso o cappuccino con fritole venecianas, milhojas de crema o bignè.',
-      whyMomLovesIt: 'La pastelería mejor valorada de toda Venecia (4.8★): merece parada propia a las 12:20 nada más dejar las maletas o a las 16:30 de merienda.',
+      whyMomLovesIt: 'La pastelería mejor valorada de toda Venecia (4.8★): merece parada propia tras dejar las maletas o de merienda.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Pasticceria+Tonolo+Calle+San+Pantalon+3764+Venezia',
       isTribute: true
     },
     {
       city: 'venecia',
+      isCafe: false,
       dayLabel: 'Día 4 · Venecia',
       type: 'Bar Histórico de Tapas ("Bacaro" desde 1448)',
       name: 'Cantina Do Spade',
@@ -396,6 +617,7 @@ const TRIP_DATA = {
     },
     {
       city: 'venecia',
+      isCafe: false,
       dayLabel: 'Día 4 · Venecia',
       type: 'Bacaro frente al Taller de Góndolas',
       name: 'Osteria Al Squero',
@@ -408,6 +630,7 @@ const TRIP_DATA = {
     },
     {
       city: 'venecia',
+      isCafe: false,
       dayLabel: 'Día 4 · Venecia',
       type: 'Trattoria Veneciana Clásica (Sentados)',
       name: 'Trattoria Al Gazzettino',
@@ -420,6 +643,7 @@ const TRIP_DATA = {
     },
     {
       city: 'venecia',
+      isCafe: true,
       dayLabel: 'Día 4 · Venecia',
       type: 'Tostador Artesanal de Café',
       name: 'Caffè del Doge',
@@ -470,7 +694,7 @@ const TRIP_DATA = {
     }
   ],
 
-  // ALOJAMIENTOS (PRIVACIDAD PROTEGIDA: SIN LOCALIZADORES NI PIN PÚBLICOS)
+  // ALOJAMIENTOS (PRIVACIDAD PROTEGIDA)
   hotels: [
     {
       id: 'trieste',
@@ -515,61 +739,6 @@ const TRIP_DATA = {
     }
   ],
 
-  // ITINERARIO DE LOS 4 DÍAS (CON ESTADO YA PAGADO / PAGAR ALLÍ / LLEVAR EN CADA DÍA)
-  mainMissions: [
-    {
-      id: 'm1',
-      dayKey: 'trieste',
-      day: 'Día 1 · Lunes 11 ene (Mañana)',
-      stampText: 'Hola Trieste',
-      title: 'Vuelo a Trieste y llegada al Borgo Teresiano',
-      desc: 'Salida de Valencia a las 09:20 (vuelo FR 617) y aterrizaje en Trieste a las 11:35. Tren directo desde la terminal del aeropuerto hasta Trieste Centrale (~30 min) y paseo de 5 min hasta FORVM bijoux ROOMS.',
-      tip: 'Si llegáis antes de las 14:00, podéis comer en Buffet da Pepi o tomar un "Capo in B" en Caffè San Marco.',
-      showDaySummary: true
-    },
-    {
-      id: 'm2',
-      dayKey: 'trieste',
-      day: 'Día 1 · Lunes 11 ene (Tarde)',
-      stampText: 'Tarde Adriática',
-      title: 'Canal Grande, Piazza Unità d’Italia y Molo Audace',
-      desc: 'Check-in en FORVM bijoux ROOMS (pulsando el botón exterior del portero). Paseo llano por el Canal Grande, estatua de James Joyce, atardecer frente al mar en Piazza Unità y cena en Hostaria Malcanton o Siora Rosa.',
-      tip: 'Llevad tarjeta para el registro municipal del hotel (no aceptan efectivo) y tened en cuenta los 7 escalones antes del ascensor.',
-      showDaySummary: false
-    },
-    {
-      id: 'm3',
-      dayKey: 'liubliana',
-      day: 'Día 2 · Martes 12 ene',
-      stampText: 'Capital del Dragón',
-      title: 'Salto a Liubliana: Puentes, Dragones y Castillo',
-      desc: 'Desayuno en una cafetería histórica de Trieste, salida antes de las 11:00 y autobús directo a Liubliana (~1 h 30 m). Check-in en Occidental Ljubljana y paseo peatonal por el Puente Triple, Puente de los Dragones, funicular al Castillo y merienda en Cacao.',
-      tip: 'Para cenar sin alejaros nada del hotel, Slovenska Hiša - Figovec está a solo 2 minutos andando.',
-      showDaySummary: true
-    },
-    {
-      id: 'm4',
-      dayKey: 'bled',
-      day: 'Día 3 · Miércoles 13 ene',
-      stampText: 'Magia en Lago Bled',
-      title: 'Excursión al Lago Bled y los Alpes',
-      desc: 'Autobús directo desde la estación central de Liubliana (o excursión guiada) hasta el Lago Bled (~50 min). Paseo junto al agua esmeralda, barca Pletna a la isla, vistas del Castillo y tarta Kremšnita original en Kavarna Park. Regreso a dormir a Liubliana.',
-      tip: 'Para comer junto al lago con trato familiar y excelentes reseñas: Oštarija Peglez’n o Old Cellar Bled.',
-      showDaySummary: true
-    },
-    {
-      id: 'm5',
-      dayKey: 'venecia',
-      day: 'Día 4 · Jueves 14 ene (Día completo)',
-      stampText: 'Venecia y regreso',
-      title: 'Día 4 con reloj: Venecia, Tonolo y vuelta por Treviso',
-      desc: 'Es el día con más conexiones, así que aquí debajo tenéis los horarios paso a paso, el Homenaje a Rosa en Tonolo y un Plan B por si perdéis algún autobús.',
-      tip: 'Seguid el reloj de abajo sin agobios: llegando a Piazzale Roma a las 17:30 tendréis margen de sobra para recoger maletas y subir al bus de las 18:00.',
-      showDaySummary: true,
-      isDay4Special: true
-    }
-  ],
-
   places: [
     { id: 'forvm', name: 'Día 1 · Hotel Trieste', address: '30 Via Valdirivo, 34132 Trieste, Italia', lat: 45.6545, lon: 13.7738, query: 'FORVM+bijoux+ROOMS+Via+Valdirivo+30+Trieste' },
     { id: 'piazza', name: 'Día 1 · Piazza Unità', address: 'Piazza Unità d’Italia, Trieste, Italia', lat: 45.6496, lon: 13.7681, query: 'Piazza+Unita+d+Italia+Trieste' },
@@ -605,19 +774,12 @@ const TRIP_DATA = {
     ]
   },
 
-  civitatis: [
-    { city: 'Día 1 · Trieste', title: 'Free Tour y Visitas en Trieste', desc: 'Historia austrohúngara, Piazza Unità d’Italia, el Teatro Romano y el Canal Grande en español.', url: 'https://www.civitatis.com/es/trieste/' },
-    { city: 'Día 2 · Liubliana', title: 'Free Tour por Liubliana en Español', desc: 'Paseo llano y ameno por el Puente Triple, el Mercado Central y el Puente de los Dragones.', url: 'https://www.civitatis.com/es/liubliana/' },
-    { city: 'Día 3 · Lago Bled', title: 'Excursión al Lago Bled desde Liubliana', desc: 'Ideal para el Día 3 si preferís que os lleven y os traigan en español sin mirar horarios de autobús.', url: 'https://www.civitatis.com/es/liubliana/excursion-lago-bled/' },
-    { city: 'Día 4 · Venecia', title: 'Paseos y Actividades en Venecia', desc: 'Tours por San Marcos y Rialto, paseo en góndola o traslado directo al aeropuerto de Treviso.', url: 'https://www.civitatis.com/es/venecia/' }
-  ],
-
   emergencies: [
     { ribbon: 'Urgencias 112', number: '112', title: 'Emergencias Unión Europea', desc: 'Teléfono único gratuito para ambulancia, policía o bomberos en Italia y Eslovenia.', tel: '112' },
     { ribbon: 'Hotel Trieste', number: '+39 040 372 0893', title: 'Recepción FORVM bijoux ROOMS', desc: 'Contacto directo del alojamiento del Día 1 en Trieste (Via Valdirivo 30).', tel: '+390403720893' },
     { ribbon: 'Consulado Italia', number: '+39 06 684 0401', title: 'Embajada de España en Italia', desc: 'Asistencia consular en Trieste (Día 1) y Venecia / Treviso (Día 4).', tel: '+39066840401' },
     { ribbon: 'Embajada Eslovenia', number: '+386 1 420 2330', title: 'Embajada de España en Liubliana', desc: 'Trnovski pristan 24, Liubliana. Asistencia consular para los Días 2 y 3.', tel: '+38614202330' },
     { ribbon: 'Asistencia médica', number: 'TSE física', title: 'Tarjeta Sanitaria Europea', desc: 'Llevad la TSE física en la cartera para atención médica pública inmediata en ambos países.', tel: '' },
-    { ribbon: 'Consigna Venecia', number: 'Piazzale Roma', title: 'Guardar maletas el Día 4', desc: 'En Piazzale Roma (donde os deja el bus de Liubliana y de donde sale el bus ATVO a Treviso) hay consignas vigiladas (Kipoint / Stow Your Bags).', tel: '' }
+    { ribbon: 'Consigna Venecia', number: 'Piazzale Roma', title: 'Guardar maletas el Día 4', desc: 'En Piazzale Roma (donde os deja el bus de Liubliana y de donde sale el bus ATVO de 45 min a Treviso) hay consignas vigiladas (Kipoint / Stow Your Bags).', tel: '' }
   ]
 };

@@ -1,14 +1,37 @@
-// Motor de sonido editorial interactivo (paso de página, sello de tinta, clic táctil)
+// Motor de sonido editorial interactivo (se activa automáticamente tras el primer toque del usuario)
 const SoundFX = (() => {
   let ctx = null;
   let enabled = localStorage.getItem('viaje_sound_on') !== 'false';
+  let unlocked = false;
+
+  function unlock() {
+    if (!enabled) return;
+    try {
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) ctx = new AudioCtx();
+      }
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      unlocked = true;
+    } catch (_) {}
+  }
+
+  // Desbloqueo limpio en el primer toque del usuario para que nunca arranque silenciado sin avisar
+  if (typeof window !== 'undefined') {
+    const firstTouchUnlock = () => {
+      if (enabled) unlock();
+      window.removeEventListener('pointerdown', firstTouchUnlock);
+      window.removeEventListener('keydown', firstTouchUnlock);
+    };
+    window.addEventListener('pointerdown', firstTouchUnlock, { passive: true });
+    window.addEventListener('keydown', firstTouchUnlock, { passive: true });
+  }
 
   function getCtx() {
-    if (!ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx) ctx = new AudioCtx();
-    }
-    if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (!ctx) unlock();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
     return ctx;
   }
 
@@ -32,7 +55,6 @@ const SoundFX = (() => {
     osc.stop(c.currentTime + delay + duration);
   }
 
-  // Sonido de golpe de sello de caucho sobre papel
   function stampThud() {
     if (!enabled) return;
     tone(150, 0.09, 'triangle', 0.11, 0, 58);
@@ -42,10 +64,15 @@ const SoundFX = (() => {
 
   return {
     isEnabled: () => enabled,
+    isUnlocked: () => unlocked,
+    unlock,
     toggle() {
       enabled = !enabled;
       localStorage.setItem('viaje_sound_on', String(enabled));
-      if (enabled) this.click();
+      if (enabled) {
+        unlock();
+        this.click();
+      }
       return enabled;
     },
     click() {

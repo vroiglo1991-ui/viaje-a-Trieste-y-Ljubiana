@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E1B3A" />
+  <meta name="description" content="Guía de viaje de Rosa y Javier (11–14 enero 2027): Trieste, Liubliana, Lago Bled y Venecia." />
   <title>Rosa y Javier · Trieste, Liubliana, Bled y Venecia</title>
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -66,7 +69,9 @@
         <button class="hs-font-btn" id="fontToggleBtn" aria-pressed="false" title="Activar o desactivar letra grande">
           Letra grande A+
         </button>
-        <button class="hs-circle-btn" id="soundToggleBtn" aria-label="Activar o desactivar sonidos" title="Sonido">🔊</button>
+        <button class="hs-sound-btn" id="soundToggleBtn" aria-pressed="true" aria-label="Sonido activado tras el primer toque">
+          🔊 Sonido
+        </button>
       </div>
     </div>
   </header>
@@ -74,34 +79,21 @@
   <main class="hs-container">
 
     <!-- =========================================================
-         TAB 1: INICIO (PORTADA CLARA + LA FAMILIA + 4 DÍAS + LUGARES)
+         TAB 1: INICIO (FASE 1 + FASE 2 HOY/AHORA + FASE 5 ÁNIMO Y FAMILIA)
          ========================================================= -->
-    <section id="tab-revista" class="tab-panel active">
+    <section id="tab-revista" class="tab-panel active" aria-label="Inicio">
 
-      <!-- PRIMERA PANTALLA CLARA: EL VIAJE ARRIBA CON 3 BOTONES GRANDES -->
+      <!-- PRIMERA PANTALLA: ORDEN COMER (IZQ) · RUTA (CENTRO) · VUELOS/HOTEL (DER) -->
       <article class="hs-block hero-trip-card">
-        <span class="hero-trip-kicker">Viaje regalo de toda la familia</span>
+        <div class="hero-top-pills">
+          <span class="hero-trip-kicker">Viaje regalo de toda la familia</span>
+          <span class="offline-ready-pill" id="offlineStatusPill" hidden>✓ Disponible sin conexión</span>
+        </div>
         <h1 class="hero-trip-title">Rosa y Javier · 11–14 enero 2027</h1>
         <p class="hero-trip-route">Trieste → Liubliana → Bled → Venecia</p>
-        <p class="hero-trip-desc">Cuatro días tranquilos por Italia y Eslovenia, con todo organizado paso a paso. Elegid por dónde empezar:</p>
+        <p class="hero-trip-desc">Cuatro días tranquilos por Italia y Eslovenia, con todo organizado paso a paso:</p>
 
         <div class="hero-3buttons-grid">
-          <button class="hero-big-btn btn-hero-ruta" data-goto="ruta">
-            <span class="hero-btn-icon" aria-hidden="true">🗺️</span>
-            <span class="hero-btn-text">
-              <strong>Ruta</strong>
-              <small>Los 4 días y reloj del Día 4</small>
-            </span>
-          </button>
-
-          <button class="hero-big-btn btn-hero-vuelos" data-goto="billetes">
-            <span class="hero-btn-icon" aria-hidden="true">✈️</span>
-            <span class="hero-btn-text">
-              <strong>Vuelos / Hotel</strong>
-              <small>Horarios, hoteles y accesos</small>
-            </span>
-          </button>
-
           <button class="hero-big-btn btn-hero-comer" data-goto="comer">
             <span class="hero-btn-icon" aria-hidden="true">⭐</span>
             <span class="hero-btn-text">
@@ -109,10 +101,81 @@
               <small>Cafés, Tonolo y reseñas</small>
             </span>
           </button>
+
+          <button class="hero-big-btn btn-hero-ruta" data-goto="ruta">
+            <span class="hero-btn-icon" aria-hidden="true">🗺️</span>
+            <span class="hero-btn-text">
+              <strong>Ruta</strong>
+              <small>Los 4 días y Plan B</small>
+            </span>
+          </button>
+
+          <button class="hero-big-btn btn-hero-vuelos" data-goto="billetes">
+            <span class="hero-btn-icon" aria-hidden="true">✈️</span>
+            <span class="hero-btn-text">
+              <strong>Vuelos / Hotel</strong>
+              <small>Horarios y accesos</small>
+            </span>
+          </button>
         </div>
       </article>
 
-      <!-- PROTAGONISTAS: MAMÁ ROSA Y PAPÁ JAVIER (BOCADILLO FIJO + TOCAR SOLO PARA VOZ) -->
+      <!-- FASE 2: MODO «HOY / AHORA» -->
+      <article class="hs-block hoy-ahora-card" id="hoyAhoraBlock" aria-live="polite">
+        <div class="hoy-top-row">
+          <div>
+            <span class="hoy-badge" id="hoyModeBadge">Próximo paso</span>
+            <h2 class="hs-title-dark" id="hoyDayHeading" style="margin:6px 0 2px;">Día 1 · Lun 11 ene 2027</h2>
+          </div>
+          <span class="hoy-progress-pill" id="hoyProgressPill">Paso 1 de 8</span>
+        </div>
+
+        <div class="hoy-step-box">
+          <span class="hoy-time-hint" id="hoyTimeHint">09:20 – 11:35</span>
+          <h3 class="hoy-step-title" id="hoyStepTitle">Vuelo Valencia (09:20) → Trieste (11:35)</h3>
+          <p class="hoy-step-detail" id="hoyStepDetail"></p>
+        </div>
+
+        <div class="hoy-actions-row">
+          <button type="button" class="hs-action-btn bg-emerald-btn hoy-arrived-btn" id="btnArrivedNow">
+            ✓ Ya hemos llegado
+          </button>
+          <button type="button" class="hs-action-btn bg-soft-btn" id="btnPrevNow" aria-label="Volver al paso anterior">
+            ↩ Paso anterior
+          </button>
+          <button type="button" class="hs-action-btn bg-soft-btn" id="btnResetNow" hidden>
+            ↺ Empezar desde el Día 1
+          </button>
+        </div>
+      </article>
+
+      <!-- FASE 5 (10): BOTONES DE ÁNIMO CON ACCIÓN REAL -->
+      <article class="hs-block bg-white-card" id="moodActionBlock">
+        <span class="hs-eyebrow-accent">Accesos rápidos según cómo os encontréis</span>
+        <h2 class="hs-title-dark" style="margin-bottom:6px;">¿Qué necesitáis ahora mismo?</h2>
+        <p class="hs-text-muted" id="moodContextHint" style="margin-bottom:14px;">Cada botón os lleva directo a la ayuda útil para vuestra etapa actual:</p>
+
+        <div class="mood-action-grid">
+          <button type="button" class="mood-real-btn mood-tired" data-mood-action="tired">
+            <span class="mood-emoji" aria-hidden="true">🛋️</span>
+            <span><strong>Estoy cansado/a</strong><small>Ver descanso y Plan B de hoy</small></span>
+          </button>
+          <button type="button" class="mood-real-btn mood-hungry" data-mood-action="hungry">
+            <span class="mood-emoji" aria-hidden="true">🍽️</span>
+            <span><strong>Tengo hambre</strong><small>Comer en la ciudad de hoy</small></span>
+          </button>
+          <button type="button" class="mood-real-btn mood-coffee" data-mood-action="coffee">
+            <span class="mood-emoji" aria-hidden="true">☕</span>
+            <span><strong>Quiero un café</strong><small>Cafeterías y pastelerías de hoy</small></span>
+          </button>
+          <button type="button" class="mood-real-btn mood-lost" data-mood-action="lost">
+            <span class="mood-emoji" aria-hidden="true">🧭</span>
+            <span><strong>Me he perdido</strong><small>Abrir Ayuda y mapa de hoy</small></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- PROTAGONISTAS: MAMÁ ROSA Y PAPÁ JAVIER -->
       <div class="suntera-duo-hero">
         <article class="suntera-phone-card bg-soft-pink" id="momCard" role="button" tabindex="0" aria-label="Tocar para escuchar a Mamá Rosa">
           <div class="card-top-bar">
@@ -137,13 +200,13 @@
         </article>
       </div>
 
-      <!-- LA FAMILIA: CUERPO COMPLETO (TUTÚ DE VALERIA, PELO RUBIO DE VÍCTOR) + BOCADILLO FIJO -->
+      <!-- LA FAMILIA: CUERPO COMPLETO (TUTÚ DE VALERIA, PELO RUBIO DE VÍCTOR) + FRASES FIJAS -->
       <article class="hs-block bg-white-card">
         <div class="hs-section-top" style="margin-bottom:14px;">
           <div>
             <span class="hs-eyebrow-accent">Vuestro club de fans</span>
             <h2 class="hs-title-dark" style="margin-bottom:6px;">¡Toda la tropa os manda de viaje!</h2>
-            <p class="hs-text-muted">Tocad sobre cualquiera de nosotros para escuchar nuestra voz:</p>
+            <p class="hs-text-muted">Tocad sobre cualquiera para escuchar su frase:</p>
           </div>
         </div>
         <div class="family-cast-grid" id="familyCastGrid"></div>
@@ -158,12 +221,12 @@
 
       <!-- FRASE PARALLAX CON INMA Y JORGE -->
       <section class="parallax-band pband-lilac" data-parallax-band>
-        <div class="p-float p-peek-character" data-speed="-0.16" id="parallaxInmaSlot" data-voice="Hola papás, soy Inma. Cero prisas y a disfrutar cada paseo y cada cafetería." data-label="Inma: ¡Cero prisas, papás! A disfrutar cada paseo."></div>
-        <div class="parallax-quote-wrap" data-speed="0.08">
+        <div class="p-float p-peek-character" data-speed="-0.14" id="parallaxInmaSlot" role="button" tabindex="0" aria-label="Escuchar a Inma" data-char-id="inma"></div>
+        <div class="parallax-quote-wrap" data-speed="0.06">
           <span class="p-kicker">Un regalo de toda la familia</span>
           <h2 class="p-quote">“Los mejores regalos no se envuelven: se pasean juntos sin mirar el reloj.”</h2>
         </div>
-        <div class="p-float p-peek-character" data-speed="0.16" id="parallaxJorgeSlot" data-voice="Hola, soy Jorge. Brindad a nuestra salud frente al mar Adriático." data-label="Jorge: ¡Brindad a nuestra salud frente al Adriático!"></div>
+        <div class="p-float p-peek-character" data-speed="0.14" id="parallaxJorgeSlot" role="button" tabindex="0" aria-label="Escuchar a Jorge" data-char-id="jorge"></div>
       </section>
 
       <!-- FILTRO POR DÍA + LAS 6 TARJETAS FOTOGRÁFICAS -->
@@ -197,22 +260,22 @@
     </section>
 
     <!-- =========================================================
-         TAB 2: RUTA (4 DÍAS + PAGADO/POR PAGAR + DÍA 4 CON RELOJ + PLAN B + TONOLO)
+         TAB 2: RUTA (FASE 3: 4 DÍAS UNIFORMES + TONOLO + DÍA 4 CON RELOJ)
          ========================================================= -->
-    <section id="tab-ruta" class="tab-panel">
+    <section id="tab-ruta" class="tab-panel" aria-label="Ruta de 4 días">
       <article class="parents-host-banner bg-emerald">
         <div style="display:flex; gap:10px; align-items:center;">
-          <div class="host-duo-clickable" id="routeVictorSlot" data-voice="Hola papás, soy Víctor. Id marcando cada etapa completada que os seguimos desde casa." data-label="Víctor: ¡Id marcando las etapas completadas!"></div>
-          <div class="host-duo-clickable" id="routeJorgeSlot" data-voice="Soy Jorge. Etapa superada, brindis merecido." data-label="Jorge: ¡Etapa superada, brindis merecido!"></div>
+          <div class="host-duo-clickable" id="routeVictorSlot" role="button" tabindex="0" aria-label="Escuchar a Víctor" data-char-id="victor"></div>
+          <div class="host-duo-clickable" id="routeJorgeSlot" role="button" tabindex="0" aria-label="Escuchar a Jorge" data-char-id="jorge"></div>
         </div>
         <div class="host-banner-copy">
-          <span class="hs-eyebrow-light">Hoja de ruta día a día</span>
+          <span class="hs-eyebrow-light">Hoja de ruta uniforme día a día</span>
           <h2 class="hs-title-light" style="margin-bottom:6px;">Vuestros 4 días paso a paso</h2>
-          <p id="routeHostMsg" style="margin:0;">En cada día veréis claro qué está ya pagado, qué se paga allí y qué llevar a mano.</p>
+          <p id="routeHostMsg" style="margin:0;">Cada día incluye los mismos bloques claros: traslado, maletas, comida, descanso, hora límite, Plan B y pagado/por pagar.</p>
         </div>
         <div class="hs-counter-badge">
-          <strong id="stampsCount">0 / 5</strong>
-          <span>etapas</span>
+          <strong id="stampsCount">0 / 4</strong>
+          <span>días</span>
         </div>
       </article>
 
@@ -228,16 +291,16 @@
     </section>
 
     <!-- =========================================================
-         TAB 3: VUELOS / HOTEL (PRIVACIDAD PROTEGIDA + CLARIDAD DE PAGOS)
+         TAB 3: VUELOS / HOTEL (PRIVACIDAD PROTEGIDA)
          ========================================================= -->
-    <section id="tab-billetes" class="tab-panel">
+    <section id="tab-billetes" class="tab-panel" aria-label="Vuelos y Hoteles">
       <article class="hs-block bg-lilac-card">
         <div class="vouchers-parents-interactive">
           <div style="max-width:560px;">
             <span class="hs-eyebrow-dark">Reservas confirmadas</span>
             <h2 class="hs-title-dark">Vuestros vuelos y hoteles</h2>
             <p class="hs-text-dark">
-              <strong>Vuelos y alojamientos están pagados y confirmados.</strong> Los traslados locales (tren, buses, vaporetto), consigna y comidas se pagan sobre la marcha (detallado día a día en <em>Ruta</em>).
+              <strong>Vuelos y alojamientos están pagados y confirmados.</strong> Los autobuses, trenes locales, consigna, tours y comidas están detallados en <em>Ruta</em> y en la pestaña <em>Billetes</em>.
             </p>
           </div>
 
@@ -279,15 +342,15 @@
     </section>
 
     <!-- =========================================================
-         TAB 4: COMER (TONOLO DESTACADO + RESEÑAS PARA ROSA)
+         TAB 4: COMER (BLOQUE TONOLO + FILTRO CAFÉS + RESEÑAS)
          ========================================================= -->
-    <section id="tab-comer" class="tab-panel">
+    <section id="tab-comer" class="tab-panel" aria-label="Comer y cafeterías">
       <article class="hs-block bg-soft-pink">
         <div class="hs-section-top">
           <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
             <div style="display:flex; gap:8px;">
-              <div class="host-duo-clickable" id="foodRosaSlot" data-voice="Soy Rosa. Guardad con corazón los sitios que más nos gusten al mirar sus reseñas." data-label="Rosa: ¡Guardad con corazón los que más nos gusten!"></div>
-              <div class="host-duo-clickable" id="foodInmaSlot" data-voice="Soy Inma. El Caffè San Marco y Pasticceria Tonolo tienen unas opiniones increíbles." data-label="Inma: ¡Caffè San Marco y Tonolo tienen reseñazas!"></div>
+              <div class="host-duo-clickable" id="foodRosaSlot" role="button" tabindex="0" aria-label="Escuchar a Rosa" data-char-id="rosa"></div>
+              <div class="host-duo-clickable" id="foodInmaSlot" role="button" tabindex="0" aria-label="Escuchar a Inma" data-char-id="inma"></div>
             </div>
             <div style="max-width:560px;">
               <span class="hs-eyebrow-dark">Selección con mejores reseñas</span>
@@ -302,7 +365,11 @@
           </div>
         </div>
 
-        <div class="hs-pills-wrap" id="foodFilterBar" style="margin: 16px 0 20px;"></div>
+        <div class="hs-pills-wrap" id="foodFilterBar" style="margin: 16px 0 12px;"></div>
+        <div id="cafeOnlyNotice" class="cafe-filter-banner" hidden>
+          <span>☕ Mostrando solo <strong>cafeterías y pastelerías</strong></span>
+          <button type="button" class="hs-filter-pill" id="clearCafeFilterBtn">Ver todos los sitios</button>
+        </div>
 
         <!-- Homenaje a Rosa destacado también en Comer -->
         <div id="tonoloComerSpotlight" style="margin-bottom:20px;"></div>
@@ -312,9 +379,31 @@
     </section>
 
     <!-- =========================================================
-         TAB 5: AYUDA (ORDEN: 1. EMERGENCIAS · 2. TRADUCTOR · 3. MAPA · 4. ASISTENTE)
+         TAB 5 (NUEVA · FASE 4): BILLETES Y TOURS
          ========================================================= -->
-    <section id="tab-mapas" class="tab-panel">
+    <section id="tab-tickets" class="tab-panel" aria-label="Billetes y tours">
+      <article class="hs-block bg-white-card">
+        <div class="hs-section-top">
+          <div>
+            <span class="hs-eyebrow-accent">Transporte entre ciudades y excursiones</span>
+            <h2 class="hs-title-dark">Billetes y tours</h2>
+            <p class="hs-text-muted">Enlaces oficiales para consultar horarios y comprar billetes de autobús, tren o visitas guiadas. Estado claro de pagado/por pagar en cada tarjeta.</p>
+          </div>
+        </div>
+
+        <div class="hs-pills-wrap" id="ticketsFilterBar" style="margin: 10px 0 18px;"></div>
+        <div class="hs-cards-2col" id="ticketsContainer"></div>
+
+        <div class="tickets-final-warning" role="note">
+          <strong>⚠️ Aviso importante:</strong> Antes de pagar, comprobad fecha, hora y parada exacta. Si algo no cuadra, llamad a Víctor.
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         TAB 6: AYUDA (ORDEN EXACTO: 1. EMERGENCIAS → 2. TRADUCTOR → 3. MAPA → 4. ASISTENTE)
+         ========================================================= -->
+    <section id="tab-mapas" class="tab-panel" aria-label="Ayuda">
 
       <!-- 1. EMERGENCIAS -->
       <article class="hs-block bg-coral-card">
@@ -334,7 +423,7 @@
         </div>
 
         <div class="hs-form-row">
-          <input type="text" id="translatorInput" class="hs-input" placeholder="Escribid en español (ej: la cuenta, maletas, gracias, Bled...)" />
+          <input type="text" id="translatorInput" class="hs-input" aria-label="Texto en español para traducir" placeholder="Escribid en español (ej: la cuenta, maletas, gracias, Bled...)" />
           <button type="button" class="hs-action-btn bg-dark-btn" id="translateNowBtn">Traducir</button>
           <button type="button" class="hs-action-btn bg-flame-btn" id="speakTranslatedBtn">🔊 Escuchar</button>
         </div>
@@ -392,37 +481,30 @@
         <h2 class="hs-title-light">Asistente del viaje</h2>
 
         <div class="suntera-pills-grid" id="chatQuickChips" style="justify-content:flex-start; margin: 14px 0;">
+          <button class="s-pill" data-q="¿Cómo vamos de Trieste a Liubliana?">🚌 Trieste → Liubliana</button>
           <button class="s-pill" data-q="¿Cómo vamos al Lago Bled el Día 3?">🏞️ Ir al Lago Bled</button>
           <button class="s-pill" data-q="¿Cuál es el horario y plan B del Día 4 en Venecia?">⏰ Reloj y Plan B Día 4</button>
           <button class="s-pill" data-q="¿Dónde está Pasticceria Tonolo?">🍰 Homenaje a Rosa (Tonolo)</button>
           <button class="s-pill" data-q="¿Cómo abrimos la puerta del hotel de Trieste?">🔑 Abrir hotel Trieste</button>
-          <button class="s-pill" data-q="¿Qué está pagado y qué se paga allí?">💳 Pagado / Por pagar</button>
         </div>
 
         <div class="hs-chat-messages" id="chatMessages">
           <div class="hs-msg hs-msg-bot">
-            <strong>¡Hola Rosa y Javier!</strong> Preguntadme cualquier duda sobre Trieste, Liubliana, el Lago Bled, el horario del Día 4 en Venecia o qué se paga allí.
+            <strong>¡Hola Rosa y Javier!</strong> Preguntadme cualquier duda sobre Trieste, FlixBus a Liubliana (1 h 20), Lago Bled (50 min), Tonolo o el Día 4 en Venecia.
           </div>
         </div>
 
         <form class="hs-form-row" id="chatForm">
-          <input type="text" id="chatInput" class="hs-input" placeholder="Escribid vuestra duda aquí..." autocomplete="off" />
+          <input type="text" id="chatInput" class="hs-input" aria-label="Escribir duda para el asistente" placeholder="Escribid vuestra duda aquí..." autocomplete="off" />
           <button type="submit" class="hs-action-btn bg-yellow-btn">Preguntar</button>
         </form>
-      </article>
-
-      <!-- EXTRA OPCIONAL: EXCURSIONES CIVITATIS -->
-      <article class="hs-block bg-white-card">
-        <span class="hs-eyebrow-accent">Excursiones opcionales en español</span>
-        <h2 class="hs-title-dark" style="margin-bottom:16px;">Tours recomendados en Civitatis</h2>
-        <div class="hs-cards-2col" id="civitatisContainer"></div>
       </article>
     </section>
 
   </main>
 
   <!-- =========================================================
-       FOOTER FAMILIAR CON CORO COMPLETO Y AIRE INFERIOR GENEROSO
+       FOOTER FAMILIAR CON AIRE INFERIOR GENEROSO
        ========================================================= -->
   <footer class="funny-family-footer">
     <div class="footer-inner">
@@ -435,12 +517,22 @@
         <button class="hs-action-btn bg-yellow-btn" id="nextFooterQuoteBtn">🎲 Otra frase de la familia</button>
       </div>
 
-      <p class="footer-subhint">Tocad a cualquiera aquí abajo para escuchar su despedida:</p>
+      <p class="footer-subhint">Tocad a cualquiera aquí abajo para escuchar su frase fija:</p>
       <div class="footer-chorus-line" id="footerChorusLine"></div>
     </div>
   </footer>
 
-  <!-- UN SOLO BOCADILLO BREVE CON BOTÓN DE CERRAR (NO TAPA CABECERA NI MENÚ) -->
+  <!-- FASE 5 (9): MONIGOTE ANIMADO PUNTUAL (ENTRA DESDE IZQ/DER/ABAJO, CERRABLE, NO TAPA NAV NI BOTONES) -->
+  <aside class="char-peek-pop" id="charPeekPop" aria-live="polite" hidden>
+    <div class="char-peek-avatar" id="charPeekAvatar" aria-hidden="true"></div>
+    <div class="char-peek-copy">
+      <strong id="charPeekName">Víctor</strong>
+      <span id="charPeekQuote">«¿Qué pasa, Tronc?»</span>
+    </div>
+    <button type="button" class="char-peek-close" id="closeCharPeekBtn" aria-label="Cerrar saludo">✕</button>
+  </aside>
+
+  <!-- UN SOLO BOCADILLO BREVE CON BOTÓN DE CERRAR -->
   <div class="single-voice-bar" id="singleVoiceBar" role="status" aria-live="polite">
     <span class="voice-bar-text" id="singleVoiceText"></span>
     <button class="voice-bar-close" id="closeVoiceBarBtn" aria-label="Cerrar aviso">✕</button>
@@ -448,8 +540,8 @@
 
   <!-- MODAL PARA LUGARES Y AUDIOGUÍA -->
   <div class="hs-modal-backdrop" id="articleModal" aria-hidden="true">
-    <article class="hs-modal">
-      <button class="hs-modal-close" id="closeModalBtn" aria-label="Cerrar">✕</button>
+    <article class="hs-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="hs-modal-close" id="closeModalBtn" aria-label="Cerrar ventana">✕</button>
       <img id="modalImg" src="" alt="" class="hs-modal-img" />
       <div class="hs-modal-body">
         <span class="hs-eyebrow-accent" id="modalRibbon">Día 1</span>
@@ -468,26 +560,30 @@
     </article>
   </div>
 
-  <!-- BARRA INFERIOR ÚNICA (MISMO ORDEN QUE LOS BOTONES DE PORTADA) -->
+  <!-- BARRA INFERIOR ÚNICA (6 SECCIONES · COMPATIBLE CON LETRA GRANDE A+) -->
   <nav class="hs-bottom-nav" aria-label="Navegación principal">
-    <button class="hs-nav-btn active" data-tab="revista">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+    <button class="hs-nav-btn active" data-tab="revista" aria-current="page" aria-label="Inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
       <span>Inicio</span>
     </button>
-    <button class="hs-nav-btn" data-tab="ruta">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
-      <span>Ruta</span>
-    </button>
-    <button class="hs-nav-btn" data-tab="billetes">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7"/><rect x="2" y="7" width="20" height="5" rx="1"/><path d="M12 22V7"/></svg>
-      <span>Vuelos/Hotel</span>
-    </button>
-    <button class="hs-nav-btn" data-tab="comer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <button class="hs-nav-btn" data-tab="comer" aria-label="Comer y cafeterías">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       <span>Comer</span>
     </button>
-    <button class="hs-nav-btn" data-tab="mapas">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg>
+    <button class="hs-nav-btn" data-tab="ruta" aria-label="Ruta de 4 días">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+      <span>Ruta</span>
+    </button>
+    <button class="hs-nav-btn" data-tab="billetes" aria-label="Vuelos y Hotel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7"/><rect x="2" y="7" width="20" height="5" rx="1"/><path d="M12 22V7"/></svg>
+      <span>Vuelos</span>
+    </button>
+    <button class="hs-nav-btn" data-tab="tickets" aria-label="Billetes y tours">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/><line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 2"/></svg>
+      <span>Billetes</span>
+    </button>
+    <button class="hs-nav-btn" data-tab="mapas" aria-label="Ayuda, emergencias, traductor y mapa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg>
       <span>Ayuda</span>
     </button>
   </nav>

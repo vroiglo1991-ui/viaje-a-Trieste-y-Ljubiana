@@ -5,48 +5,54 @@ const FAMILY_CAST = [
     name: 'Inma',
     role: 'Consejera oficial',
     cardBg: '#E6D4F8',
-    fixedQuote: '«¡Abrigaos bien en Bled y disfrutad cada cafetería!»',
-    spokenText: 'Hola papás, soy Inma. Abrigaos bien en el Lago Bled y disfrutad cada cafetería con calma.'
+    fixedQuote: '«Ok»',
+    spokenText: 'Ok',
+    isPending: false
   },
   {
     id: 'jorge',
     name: 'Jorge',
     role: 'Barba azul y ruta',
     cardBg: '#FFE0A3',
-    fixedQuote: '«¡Brindad a nuestra salud en Trieste y Venecia!»',
-    spokenText: 'Hola, soy Jorge. Brindad a nuestra salud en Trieste y probad unas tapitas en Venecia.'
+    fixedQuote: '«No lo sé, tío»',
+    spokenText: 'No lo sé, tío',
+    isPending: false
   },
   {
     id: 'victor',
     name: 'Víctor',
     role: 'Pelo rubio y guía',
     cardBg: '#FFF0A6',
-    fixedQuote: '«Cero prisas: este viaje es para disfrutarlo al máximo.»',
-    spokenText: 'Hola papás, soy Víctor. Cero prisas y cero agobios, este viaje es para disfrutarlo al máximo.'
+    fixedQuote: '«¿Qué pasa, Tronc?»',
+    spokenText: '¿Qué pasa, Tronc?',
+    isPending: false
   },
   {
     id: 'ana',
     name: 'Ana',
     role: 'Influencer VIP',
     cardBg: '#C6F6E2',
-    fixedQuote: '«¡Mandad vídeos verticales para el Reel del viaje!»',
-    spokenText: 'Hola, soy Ana. Acordaos de mandar vídeos en vertical desde el Gran Canal y el Lago Bled.'
+    fixedQuote: '«La de las fotos está chula»',
+    spokenText: 'La de las fotos está chula',
+    isPending: false
   },
   {
     id: 'valeria',
     name: 'Valeria · 9 años',
     role: 'Bailarina exploradora',
     cardBg: '#FFD9EE',
-    fixedQuote: '«¡Abuelos, haced fotos a los dragones de Liubliana!»',
-    spokenText: 'Hola abuelos, soy Valeria. Haced muchas fotos a los dragones de Liubliana y al castillo del Lago Bled.'
+    fixedQuote: '«Malo»',
+    spokenText: 'Malo',
+    isPending: false
   },
   {
     id: 'macarena',
     name: 'Macarena · 6 años',
     role: 'Granota del Levante',
     cardBg: '#D4E6FF',
-    fixedQuote: '«¡Macho Levante en Italia y traedme un imán!»',
-    spokenText: 'Hola abuelos, soy Macarena. Macho Levante hasta en Italia y traedme un imán chulo para la nevera.'
+    fixedQuote: 'frase pendiente',
+    spokenText: '',
+    isPending: true
   }
 ];
 

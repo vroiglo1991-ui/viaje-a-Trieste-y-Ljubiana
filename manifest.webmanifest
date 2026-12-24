@@ -1,0 +1,30 @@
+{
+  "name": "Rosa y Javier · Guía de Viaje 2027",
+  "short_name": "Rosa y Javier",
+  "description": "Guía de viaje de Rosa y Javier (11–14 enero 2027): Trieste, Liubliana, Lago Bled y Venecia.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EDE8FB",
+  "theme_color": "#1E1B3A",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
