@@ -659,24 +659,22 @@
 
   <!-- ENTRADILLA NAVIDEÑA INTERACTIVA (AL FINAL DEL DOM PARA NO BLOQUEAR SEO) -->
   <div id="xmasSplashGate" class="xmas-splash" role="dialog" aria-modal="true" aria-labelledby="xmasSplashTitle" aria-describedby="xmasSplashHint">
-    <div class="xmas-splash-frame">
-      <div class="xmas-star-mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-          <path d="M32 4L36.5 23.5L56 28L36.5 32.5L32 52L27.5 32.5L8 28L27.5 23.5L32 4Z" fill="#C9973E"/>
-          <circle cx="32" cy="28" r="4" fill="#FAF4E8"/>
-        </svg>
-      </div>
+    <!-- Copos suaves decorativos -->
+    <div class="xmas-snow-bg" aria-hidden="true">
+      <span>❄</span><span>✦</span><span>❄</span><span>✦</span><span>❄</span><span>✦</span>
+    </div>
 
-      <span class="xmas-eyebrow">Feliz Navidad · Para Rosa y Javier</span>
+    <div class="xmas-splash-frame">
+      <!-- Escenario superior: Papá Noel escoltado por Rosa y Javier -->
+      <div class="xmas-top-trio" id="xmasTopTrio" aria-hidden="true"></div>
+
+      <span class="xmas-eyebrow">🎄 Regalo de Navidad · 11–14 enero 2027</span>
 
       <h2 class="xmas-message" id="xmasSplashTitle">
         Os deseamos una feliz navidad, espero que lo disfruteis de parte de PAPA NOEL
       </h2>
 
-      <div class="xmas-divider" aria-hidden="true">
-        <span></span><i>❄</i><span></span>
-      </div>
-
+      <!-- Botón central tipo sello de lacre navideño -->
       <button type="button" class="xmas-seal-btn" id="xmasOpenBtn" aria-label="Abrir regalo navideño y entrar a la guía del viaje">
         <span class="xmas-seal-ring">
           <span class="xmas-seal-icon" aria-hidden="true">🎁</span>
@@ -684,7 +682,10 @@
         </span>
       </button>
 
-      <p class="xmas-hint" id="xmasSplashHint">Tocad el sello o pulsad Intro para descubrir vuestro viaje</p>
+      <p class="xmas-hint" id="xmasSplashHint">Tocad el sello (o a cualquiera de la tropa) para abrir la sorpresa</p>
+
+      <!-- Escenario inferior: Los 6 muñequitos de la familia saludando -->
+      <div class="xmas-family-row" id="xmasFamilyRow" aria-label="La familia saludando por Navidad"></div>
     </div>
   </div>
 

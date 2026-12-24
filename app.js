@@ -1570,6 +1570,57 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    // Montar arriba a Rosa + Papá Noel + Javier, y abajo a los 6 muñequitos de la familia
+    const topTrio = document.getElementById('xmasTopTrio');
+    if (topTrio) {
+      topTrio.innerHTML = `
+        <div class="xmas-trio-char is-parent" data-xmas-voice="¡Qué ilusión de regalo navideño!">
+          ${getCharacterSVG('rosa')}
+          <span class="xmas-mini-tag">Rosa</span>
+        </div>
+        <div class="xmas-trio-char is-santa" data-xmas-voice="Jo, jo, jo. Feliz Navidad Rosa y Javier, disfrutad muchísimo del viaje.">
+          ${getCharacterSVG('santa')}
+          <span class="xmas-mini-tag">🎅 Papá Noel</span>
+        </div>
+        <div class="xmas-trio-char is-parent" data-xmas-voice="¡Menuda sorpresa nos han preparado!">
+          ${getCharacterSVG('javier')}
+          <span class="xmas-mini-tag">Javier</span>
+        </div>
+      `;
+    }
+
+    const famRow = document.getElementById('xmasFamilyRow');
+    if (famRow) {
+      const shortNames = { inma: 'Inma', jorge: 'Jorge', victor: 'Víctor', ana: 'Ana', valeria: 'Valeria', macarena: 'Macarena' };
+      famRow.innerHTML = FAMILY_CAST.map(m => `
+        <div class="xmas-fam-mini" data-xmas-member="${m.id}" title="${m.fixedQuote}">
+          ${getCharacterSVG(m.id)}
+          <span>${shortNames[m.id] || m.name}</span>
+        </div>
+      `).join('');
+
+      famRow.querySelectorAll('.xmas-fam-mini').forEach(el => {
+        el.addEventListener('click', () => {
+          el.classList.remove('hop');
+          void el.offsetWidth;
+          el.classList.add('hop');
+          const m = FAMILY_CAST.find(x => x.id === el.dataset.xmasMember);
+          if (m) {
+            document.getElementById('xmasSplashHint').textContent = `${m.name}: ${m.fixedQuote}`;
+            speak(m.spokenText, 'es-ES');
+          }
+        });
+      });
+    }
+
+    topTrio?.querySelectorAll('.xmas-trio-char').forEach(el => {
+      el.addEventListener('click', () => {
+        const line = el.dataset.xmasVoice;
+        document.getElementById('xmasSplashHint').textContent = `🎅 ${line}`;
+        speak(line, 'es-ES');
+      });
+    });
+
     document.body.classList.add('splash-open');
     requestAnimationFrame(() => openBtn.focus());
 

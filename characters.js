@@ -383,6 +383,53 @@ function getCharacterSVG(id, extraClass = '') {
         <path d="M80,124 C80,146 120,146 120,124 Z" fill="#1E1E24"/>
         <rect x="94.5" y="124" width="11" height="8.5" rx="2.5" fill="#FFFFFF"/>
       </svg>`;
+
+    case 'santa':
+      // PAPÁ NOEL ESTILO MONIGOTE HEADSPACE / SUNTERA CON SACO DE REGALO
+      return `
+      <svg viewBox="0 0 200 245" preserveAspectRatio="xMidYMid meet" class="fam-svg ${extraClass}" aria-label="Papá Noel">
+        <!-- Botas negras -->
+        <path d="M74,196 L74,228" stroke="#1E1E24" stroke-width="11" stroke-linecap="round"/>
+        <path d="M126,196 L126,228" stroke="#1E1E24" stroke-width="11" stroke-linecap="round"/>
+        <ellipse cx="70" cy="231" rx="15" ry="7" fill="#17171D"/>
+        <ellipse cx="130" cy="231" rx="15" ry="7" fill="#17171D"/>
+        <!-- Brazos saludando con guantes blancos -->
+        <path d="M36,144 Q14,128 20,104" stroke="#C81E2B" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <path d="M164,144 Q186,128 180,104" stroke="#C81E2B" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <circle cx="20" cy="101" r="9" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="2"/>
+        <circle cx="180" cy="101" r="9" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="2"/>
+        <!-- Cuerpo gordito rojo de Papá Noel -->
+        <path d="M32,198 L38,88 C44,54 68,42 100,42 C132,42 156,54 162,88 L168,198 Q100,210 32,198 Z" fill="#D62828"/>
+        <!-- Ribete blanco inferior del abrigo -->
+        <path d="M30,192 Q100,204 170,192 L170,204 Q100,216 30,204 Z" fill="#FFFFFF"/>
+        <!-- Cinturón negro con hebilla dorada -->
+        <rect x="34" y="164" width="132" height="16" rx="4" fill="#17171D"/>
+        <rect x="86" y="160" width="28" height="24" rx="5" fill="none" stroke="#F4C430" stroke-width="5"/>
+        <!-- Gorro navideño con pompón blanco -->
+        <path d="M42,68 C46,24 88,10 138,24 C158,30 172,46 174,62 C152,50 126,48 100,54 Z" fill="#D62828"/>
+        <circle cx="176" cy="64" r="13" fill="#FFFFFF"/>
+        <rect x="38" y="56" width="124" height="18" rx="9" fill="#FFFFFF"/>
+        <!-- Cara rosadita y mejillas -->
+        <rect x="52" y="74" width="96" height="44" rx="20" fill="#FFD3B6"/>
+        <ellipse cx="64" cy="106" rx="9" ry="5.5" fill="#FF6B8B" opacity="0.65"/>
+        <ellipse cx="136" cy="106" rx="9" ry="5.5" fill="#FF6B8B" opacity="0.65"/>
+        <!-- Ojos alegres interactivos -->
+        <g class="eye-group">
+          <circle cx="78" cy="92" r="13.5" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="79" cy="92" r="6.5" fill="#17171D"/>
+          <circle cx="81.5" cy="88.5" r="2.3" fill="#FFFFFF"/>
+          <circle cx="122" cy="92" r="13.5" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="123" cy="92" r="6.5" fill="#17171D"/>
+          <circle cx="125.5" cy="88.5" r="2.3" fill="#FFFFFF"/>
+        </g>
+        <!-- Nariz roja simpática -->
+        <circle cx="100" cy="104" r="6.5" fill="#E63946"/>
+        <!-- Gran barba blanca esponjosa -->
+        <path d="M44,112 C38,144 58,168 100,168 C142,168 162,144 156,112 Q128,120 100,114 Q72,120 44,112 Z" fill="#FFFFFF"/>
+        <!-- Bigote y sonrisa "Ho Ho Ho" -->
+        <path d="M68,118 Q84,108 100,118 Q116,108 132,118 Q116,128 100,122 Q84,128 68,118 Z" fill="#F3EFEA"/>
+        <path d="M88,126 C88,140 112,140 112,126 Z" fill="#9E2425"/>
+      </svg>`;
   }
   return '';
 }
