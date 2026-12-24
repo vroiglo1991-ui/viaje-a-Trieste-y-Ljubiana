@@ -1,70 +1,52 @@
-// Motor de Monigotes Familiares estilo Headspace / Suntera (con seguimiento de ojos y parpadeo)
+// Motor de Monigotes Familiares estilo Headspace / Suntera (cuerpo entero, ojos interactivos y parpadeo)
 const FAMILY_CAST = [
   {
     id: 'inma',
     name: 'Inma',
-    role: 'Consejera Oficial ✨',
-    cardBg: '#D8B9F2',
-    quotes: [
-      '💜 Inma: "¡Abrigaos bien en el Lago Bled y disfrutad cada cafetería!"',
-      '💜 Inma: "¡Ya le he pasado a Mamá los sitios con mejores reseñas!"',
-      '💜 Inma: "¡Queremos foto diaria en Piazza Unità y en el Puente Triple!"'
-    ]
+    role: 'Consejera oficial',
+    cardBg: '#E6D4F8',
+    fixedQuote: '«¡Abrigaos bien en Bled y disfrutad cada cafetería!»',
+    spokenText: 'Hola papás, soy Inma. Abrigaos bien en el Lago Bled y disfrutad cada cafetería con calma.'
   },
   {
     id: 'jorge',
     name: 'Jorge',
-    role: 'Barba Azul & Ruta ⚡',
-    cardBg: '#FFB84D',
-    quotes: [
-      '💙 Jorge: "¡En Trieste y Venecia brindad a nuestra salud!"',
-      '💙 Jorge: "¡Ese tren del aeropuerto al centro está chupado, Javier!"',
-      '💙 Jorge: "¡Probad las tapitas cicchetti en Cantina Do Spade!"'
-    ]
+    role: 'Barba azul y ruta',
+    cardBg: '#FFE0A3',
+    fixedQuote: '«¡Brindad a nuestra salud en Trieste y Venecia!»',
+    spokenText: 'Hola, soy Jorge. Brindad a nuestra salud en Trieste y probad unas tapitas en Venecia.'
   },
   {
     id: 'victor',
     name: 'Víctor',
-    role: 'Director Creativo 🔴',
-    cardBg: '#FFE066',
-    quotes: [
-      '🔴 Víctor: "¡Cero prisas y cero agobios: este viaje es para disfrutarlo al 100%!"',
-      '🔴 Víctor: "¡Id marcando las etapas completadas que os sigo la pista!"',
-      '🔴 Víctor: "¡Ese Capo in B en Trieste os va a saber a gloria!"'
-    ]
+    role: 'Pelo rubio y guía',
+    cardBg: '#FFF0A6',
+    fixedQuote: '«Cero prisas: este viaje es para disfrutarlo al máximo.»',
+    spokenText: 'Hola papás, soy Víctor. Cero prisas y cero agobios, este viaje es para disfrutarlo al máximo.'
   },
   {
     id: 'ana',
     name: 'Ana',
-    role: 'Influencer VIP 📸',
-    cardBg: '#A7F3D0',
-    quotes: [
-      '💚 Ana: "¡Mandad vídeos en vertical para montar el Reel del viaje!"',
-      '💚 Ana: "¡Luz de atardecer en el Gran Canal = fotón asegurado! ✨"',
-      '💚 Ana: "¡Posad en el Puente de los Dragones como auténticos influencers!"'
-    ]
+    role: 'Influencer VIP',
+    cardBg: '#C6F6E2',
+    fixedQuote: '«¡Mandad vídeos verticales para el Reel del viaje!»',
+    spokenText: 'Hola, soy Ana. Acordaos de mandar vídeos en vertical desde el Gran Canal y el Lago Bled.'
   },
   {
     id: 'valeria',
     name: 'Valeria · 9 años',
-    role: 'Exploradora Rosa 🌸',
-    cardBg: '#FFD6EE',
-    quotes: [
-      '🌸 Valeria: "¡Abuelos, hacedle muchas fotos a los dragones de Liubliana!"',
-      '🌸 Valeria: "¡Quiero ver el castillo encima de la roca del Lago Bled!"',
-      '🌸 Valeria: "¡Pasadlo súper bien y comed muchos pasteles!"'
-    ]
+    role: 'Bailarina exploradora',
+    cardBg: '#FFD9EE',
+    fixedQuote: '«¡Abuelos, haced fotos a los dragones de Liubliana!»',
+    spokenText: 'Hola abuelos, soy Valeria. Haced muchas fotos a los dragones de Liubliana y al castillo del Lago Bled.'
   },
   {
     id: 'macarena',
     name: 'Macarena · 6 años',
-    role: 'Granota a Tope 🔴🔵',
-    cardBg: '#CFE2FF',
-    quotes: [
-      '🔴🔵 Macarena: "¡Abuelos, Macho Levante hasta en Italia y Eslovenia!"',
-      '🔴🔵 Macarena: "¡Traedme un imán chulo para la nevera!"',
-      '🔴🔵 Macarena: "¡Subid en el barco grande de Venecia!"'
-    ]
+    role: 'Granota del Levante',
+    cardBg: '#D4E6FF',
+    fixedQuote: '«¡Macho Levante en Italia y traedme un imán!»',
+    spokenText: 'Hola abuelos, soy Macarena. Macho Levante hasta en Italia y traedme un imán chulo para la nevera.'
   }
 ];
 
@@ -74,212 +56,302 @@ function getCharacterSVG(id, extraClass = '') {
   switch (id) {
     case 'rosa':
       return `
-      <svg viewBox="0 0 200 190" class="fam-svg ${extraClass}" aria-label="Mamá Rosa">
-        <path d="M22,190 L22,96 C22,66 44,52 64,57 C74,30 126,30 136,57 C156,52 178,66 178,96 L178,190 Z" fill="#FFD23F"/>
-        <ellipse cx="62" cy="122" rx="11" ry="6.5" fill="#FF9EBB" opacity="0.75"/>
-        <ellipse cx="138" cy="122" rx="11" ry="6.5" fill="#FF9EBB" opacity="0.75"/>
+      <svg viewBox="0 0 200 240" class="fam-svg ${extraClass}" aria-label="Mamá Rosa">
+        <!-- Piernas y zapatitos -->
+        <path d="M74,195 L74,225" stroke="#1E1E24" stroke-width="10" stroke-linecap="round"/>
+        <path d="M126,195 L126,225" stroke="#1E1E24" stroke-width="10" stroke-linecap="round"/>
+        <ellipse cx="69" cy="228" rx="14" ry="7" fill="#E91E63"/>
+        <ellipse cx="131" cy="228" rx="14" ry="7" fill="#E91E63"/>
+        <!-- Brazos saludando -->
+        <path d="M36,144 Q14,132 18,110" stroke="#F0B91E" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M164,144 Q186,132 182,110" stroke="#F0B91E" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <!-- Cuerpo monigote amarillo -->
+        <path d="M34,198 L34,92 C34,62 54,48 72,53 C82,28 118,28 128,53 C146,48 166,62 166,92 L166,198 Q100,210 34,198 Z" fill="#FFD23F"/>
+        <!-- Bolsito viajero rosa -->
+        <path d="M52,148 L148,180" stroke="#E91E63" stroke-width="4" opacity="0.7"/>
+        <rect x="130" y="166" width="26" height="22" rx="6" fill="#E91E63"/>
+        <ellipse cx="64" cy="116" rx="11" ry="6.5" fill="#FF85A1" opacity="0.75"/>
+        <ellipse cx="136" cy="116" rx="11" ry="6.5" fill="#FF85A1" opacity="0.75"/>
         <g class="eye-group">
-          <circle cx="76" cy="96" r="18" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="77" cy="96" r="9.8" fill="#1E88E5"/>
-          <circle class="pupil-track" cx="77" cy="96" r="4.6" fill="#102A43"/>
-          <circle cx="81" cy="91" r="2.5" fill="#FFFFFF"/>
-          <circle cx="124" cy="96" r="18" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="125" cy="96" r="9.8" fill="#1E88E5"/>
-          <circle class="pupil-track" cx="125" cy="96" r="4.6" fill="#102A43"/>
-          <circle cx="129" cy="91" r="2.5" fill="#FFFFFF"/>
+          <circle cx="77" cy="92" r="17" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="78" cy="92" r="9.4" fill="#1E88E5"/>
+          <circle class="pupil-track" cx="78" cy="92" r="4.4" fill="#102A43"/>
+          <circle cx="82" cy="87" r="2.5" fill="#FFFFFF"/>
+          <circle cx="123" cy="92" r="17" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="124" cy="92" r="9.4" fill="#1E88E5"/>
+          <circle class="pupil-track" cx="124" cy="92" r="4.4" fill="#102A43"/>
+          <circle cx="128" cy="87" r="2.5" fill="#FFFFFF"/>
         </g>
-        <path d="M76,128 C76,154 124,154 124,128 Z" fill="#1E1E24"/>
-        <rect x="91" y="128" width="7.5" height="7.5" rx="2" fill="#FFFFFF"/>
-        <rect x="101.5" y="128" width="7.5" height="7.5" rx="2" fill="#FFFFFF"/>
+        <path d="M78,122 C78,146 122,146 122,122 Z" fill="#1E1E24"/>
+        <rect x="92" y="122" width="7" height="7" rx="2" fill="#FFFFFF"/>
+        <rect x="101" y="122" width="7" height="7" rx="2" fill="#FFFFFF"/>
       </svg>`;
 
     case 'javier':
       return `
-      <svg viewBox="0 0 200 190" class="fam-svg ${extraClass}" aria-label="Papá Javier">
-        <path d="M28,190 L38,84 C45,42 74,24 100,24 C126,24 155,42 162,84 L172,190 Z" fill="#F4511E"/>
-        <path d="M40,118 C40,176 160,176 160,118 C144,124 126,118 100,118 C74,118 56,124 40,118 Z" fill="#2D2327"/>
-        <path d="M82,136 Q100,152 118,136" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <svg viewBox="0 0 200 240" class="fam-svg ${extraClass}" aria-label="Papá Javier">
+        <!-- Piernas y zapatos -->
+        <path d="M74,195 L74,225" stroke="#1E1E24" stroke-width="10" stroke-linecap="round"/>
+        <path d="M126,195 L126,225" stroke="#1E1E24" stroke-width="10" stroke-linecap="round"/>
+        <ellipse cx="69" cy="228" rx="14" ry="7" fill="#2D2327"/>
+        <ellipse cx="131" cy="228" rx="14" ry="7" fill="#2D2327"/>
+        <!-- Brazos -->
+        <path d="M38,146 Q16,138 20,116" stroke="#D84315" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M162,146 Q184,158 178,176" stroke="#D84315" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <!-- Cuerpo naranja -->
+        <path d="M36,198 L44,82 C50,42 76,24 100,24 C124,24 150,42 156,82 L164,198 Q100,210 36,198 Z" fill="#F4511E"/>
+        <!-- Cintita viajera -->
+        <path d="M52,60 Q100,52 148,60" stroke="#FAF8F5" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <!-- Barba -->
+        <path d="M46,114 C46,168 154,168 154,114 C138,120 122,114 100,114 C78,114 62,120 46,114 Z" fill="#2D2327"/>
+        <path d="M84,132 Q100,146 116,132" stroke="#FFFFFF" stroke-width="4.8" fill="none" stroke-linecap="round"/>
+        <!-- Gafas y ojos -->
         <g class="eye-group">
-          <circle cx="75" cy="94" r="18" fill="#FFFFFF" stroke="#1E1E24" stroke-width="5.5"/>
-          <circle cx="125" cy="94" r="18" fill="#FFFFFF" stroke="#1E1E24" stroke-width="5.5"/>
-          <path d="M93,93 Q100,88 107,93" stroke="#1E1E24" stroke-width="5.5" fill="none"/>
-          <circle class="pupil-track" cx="76" cy="94" r="7" fill="#1E1E24"/>
-          <circle cx="79" cy="90" r="2.2" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="126" cy="94" r="7" fill="#1E1E24"/>
-          <circle cx="129" cy="90" r="2.2" fill="#FFFFFF"/>
+          <circle cx="76" cy="90" r="17" fill="#FFFFFF" stroke="#1E1E24" stroke-width="5.2"/>
+          <circle cx="124" cy="90" r="17" fill="#FFFFFF" stroke="#1E1E24" stroke-width="5.2"/>
+          <path d="M93,89 Q100,84 107,89" stroke="#1E1E24" stroke-width="5.2" fill="none"/>
+          <circle class="pupil-track" cx="77" cy="90" r="6.8" fill="#1E1E24"/>
+          <circle cx="80" cy="86" r="2.2" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="125" cy="90" r="6.8" fill="#1E1E24"/>
+          <circle cx="128" cy="86" r="2.2" fill="#FFFFFF"/>
         </g>
       </svg>`;
 
     case 'inma':
-      // INMA: PELO NEGRO Y GAFAS
+      // INMA: PELO NEGRO, GAFAS Y CUERPO COMPLETO
       return `
-      <svg viewBox="0 0 200 190" class="fam-svg ${extraClass}" aria-label="Inma: pelo negro y gafas">
-        <!-- Melena negra trasera redondeada -->
-        <path d="M20,190 L20,84 C20,32 54,14 100,14 C146,14 180,32 180,84 L180,190 Z" fill="#16161D"/>
-        <!-- Cuerpo monigote turquesa suave / melocotón -->
-        <path d="M36,190 L38,94 C40,56 66,44 100,44 C134,44 160,56 162,94 L164,190 Z" fill="#FFB088"/>
-        <!-- Flequillo negro con onda estilosa arriba -->
-        <path d="M34,82 C38,36 72,22 104,26 C138,30 162,46 166,82 C146,62 122,56 100,60 C74,64 52,66 34,82 Z" fill="#16161D"/>
+      <svg viewBox="0 0 200 245" class="fam-svg ${extraClass}" aria-label="Inma: pelo negro y gafas">
+        <!-- Piernas y zapatos -->
+        <path d="M76,196 L76,228" stroke="#1E1E24" stroke-width="9.5" stroke-linecap="round"/>
+        <path d="M124,196 L124,228" stroke="#1E1E24" stroke-width="9.5" stroke-linecap="round"/>
+        <ellipse cx="72" cy="231" rx="13" ry="6.5" fill="#7C3AED"/>
+        <ellipse cx="128" cy="231" rx="13" ry="6.5" fill="#7C3AED"/>
+        <!-- Brazos -->
+        <path d="M40,148 Q18,142 22,120" stroke="#F3986B" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M160,148 Q182,142 178,120" stroke="#F3986B" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <!-- Melena negra trasera -->
+        <path d="M26,178 L26,80 C26,30 58,14 100,14 C142,14 174,30 174,80 L174,178 Q100,188 26,178 Z" fill="#16161D"/>
+        <!-- Cuerpo monigote melocotón + jersey morado -->
+        <path d="M40,198 L42,92 C44,54 68,42 100,42 C132,42 156,54 158,92 L160,198 Q100,208 40,198 Z" fill="#FFB088"/>
+        <path d="M41,152 Q100,162 159,152 L160,198 Q100,208 40,198 Z" fill="#8B5CF6"/>
+        <!-- Flequillo negro con onda -->
+        <path d="M38,80 C42,36 74,22 104,26 C136,30 158,46 162,80 C142,62 120,56 100,60 C76,64 54,66 38,80 Z" fill="#16161D"/>
         <!-- Gafas estilosas + ojos -->
         <g class="eye-group">
-          <rect x="55" y="80" width="36" height="28" rx="12" fill="#FFFFFF" stroke="#16161D" stroke-width="5.2"/>
-          <rect x="109" y="80" width="36" height="28" rx="12" fill="#FFFFFF" stroke="#16161D" stroke-width="5.2"/>
-          <line x1="91" y1="93" x2="109" y2="93" stroke="#16161D" stroke-width="5"/>
-          <circle class="pupil-track" cx="74" cy="94" r="6.8" fill="#16161D"/>
-          <circle cx="77" cy="90" r="2.2" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="128" cy="94" r="6.8" fill="#16161D"/>
-          <circle cx="131" cy="90" r="2.2" fill="#FFFFFF"/>
+          <rect x="57" y="78" width="35" height="27" rx="11" fill="#FFFFFF" stroke="#16161D" stroke-width="5"/>
+          <rect x="108" y="78" width="35" height="27" rx="11" fill="#FFFFFF" stroke="#16161D" stroke-width="5"/>
+          <line x1="92" y1="91" x2="108" y2="91" stroke="#16161D" stroke-width="4.8"/>
+          <circle class="pupil-track" cx="75" cy="91" r="6.5" fill="#16161D"/>
+          <circle cx="78" cy="87" r="2.2" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="126" cy="91" r="6.5" fill="#16161D"/>
+          <circle cx="129" cy="87" r="2.2" fill="#FFFFFF"/>
         </g>
-        <!-- Mejillas y sonrisa -->
-        <ellipse cx="56" cy="120" rx="9" ry="5" fill="#F26B8A" opacity="0.55"/>
-        <ellipse cx="144" cy="120" rx="9" ry="5" fill="#F26B8A" opacity="0.55"/>
-        <path d="M80,128 Q100,146 120,128" stroke="#16161D" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="58" cy="116" rx="8.5" ry="5" fill="#F26B8A" opacity="0.55"/>
+        <ellipse cx="142" cy="116" rx="8.5" ry="5" fill="#F26B8A" opacity="0.55"/>
+        <path d="M82,124 Q100,140 118,124" stroke="#16161D" stroke-width="5" fill="none" stroke-linecap="round"/>
       </svg>`;
 
     case 'jorge':
-      // JORGE: PELO DE PUNTA Y BARBA AZUL
+      // JORGE: PELO DE PUNTA, BARBA AZUL Y CUERPO COMPLETO
       return `
-      <svg viewBox="0 0 200 190" class="fam-svg ${extraClass}" aria-label="Jorge: pelo de punta y barba azul">
-        <!-- Pelo de punta cañero arriba -->
-        <polygon points="44,58 52,18 74,44 86,10 104,40 122,12 134,45 156,22 158,60" fill="#1D63DC"/>
+      <svg viewBox="0 0 200 245" class="fam-svg ${extraClass}" aria-label="Jorge: pelo de punta y barba azul">
+        <!-- Piernas y zapatillas -->
+        <path d="M76,196 L76,228" stroke="#1E1E24" stroke-width="9.5" stroke-linecap="round"/>
+        <path d="M124,196 L124,228" stroke="#1E1E24" stroke-width="9.5" stroke-linecap="round"/>
+        <ellipse cx="72" cy="231" rx="13" ry="6.5" fill="#1D63DC"/>
+        <ellipse cx="128" cy="231" rx="13" ry="6.5" fill="#1D63DC"/>
+        <!-- Brazos -->
+        <path d="M38,150 Q16,140 22,118" stroke="#36B09D" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M162,150 Q184,140 178,118" stroke="#36B09D" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <!-- Pelo de punta arriba -->
+        <polygon points="46,56 54,18 74,42 86,10 104,38 122,12 134,43 154,22 156,58" fill="#1D63DC"/>
         <!-- Cuerpo monigote -->
-        <path d="M32,190 L40,86 C46,52 72,40 100,40 C128,40 154,52 160,86 L168,190 Z" fill="#45C4B0"/>
-        <!-- Puntas delanteras superpuestas -->
-        <path d="M46,56 L56,24 L75,48 L89,15 L105,46 L122,17 L134,48 L153,26 L154,58 Q100,46 46,56 Z" fill="#1E40AF"/>
-        <!-- BARBA AZUL VIBRANTE REDONDEADA -->
-        <path d="M42,116 C42,176 158,176 158,116 C140,123 122,116 100,116 C78,116 60,123 42,116 Z" fill="#1D63DC"/>
-        <!-- Sonrisa blanca dentro de la barba azul -->
-        <path d="M80,136 C80,156 120,156 120,136 Z" fill="#FFFFFF"/>
-        <!-- Ojos grandes expresivos -->
+        <path d="M38,198 L44,86 C50,52 74,40 100,40 C126,40 150,52 156,86 L162,198 Q100,208 38,198 Z" fill="#45C4B0"/>
+        <!-- Camiseta/pantalón abajo -->
+        <path d="M39,166 Q100,174 161,166 L162,198 Q100,208 38,198 Z" fill="#1E3A8A"/>
+        <!-- Puntas delanteras -->
+        <path d="M48,54 L58,24 L76,46 L89,15 L105,44 L122,17 L134,46 L151,26 L152,56 Q100,44 48,54 Z" fill="#1E40AF"/>
+        <!-- Barba azul vibrante -->
+        <path d="M48,112 C48,166 152,166 152,112 C136,118 120,112 100,112 C80,112 64,118 48,112 Z" fill="#1D63DC"/>
+        <path d="M82,130 C82,148 118,148 118,130 Z" fill="#FFFFFF"/>
+        <!-- Ojos -->
         <g class="eye-group">
-          <circle cx="76" cy="90" r="17.5" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="77" cy="90" r="7.5" fill="#1E1E24"/>
-          <circle cx="80" cy="86" r="2.4" fill="#FFFFFF"/>
-          <circle cx="124" cy="90" r="17.5" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="125" cy="90" r="7.5" fill="#1E1E24"/>
-          <circle cx="128" cy="86" r="2.4" fill="#FFFFFF"/>
+          <circle cx="77" cy="88" r="16.5" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="78" cy="88" r="7" fill="#1E1E24"/>
+          <circle cx="81" cy="84" r="2.3" fill="#FFFFFF"/>
+          <circle cx="123" cy="88" r="16.5" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="124" cy="88" r="7" fill="#1E1E24"/>
+          <circle cx="127" cy="84" r="2.3" fill="#FFFFFF"/>
         </g>
       </svg>`;
 
     case 'victor':
-      // VÍCTOR: MONIGOTE ROJO CON UNA PECA ENCIMA DE LA BOCA Y CON PELO DE LADO
+      // VÍCTOR: MONIGOTE ROJO CON PELO RUBIO DE LADO, PECA ENCIMA DE LA BOCA Y CUERPO ENTERO
       return `
-      <svg viewBox="0 0 200 190" class="fam-svg ${extraClass}" aria-label="Víctor: rojo con pelo de lado y peca encima de la boca">
+      <svg viewBox="0 0 200 245" class="fam-svg ${extraClass}" aria-label="Víctor: pelo rubio de lado, peca encima de la boca y cuerpo rojo">
+        <!-- Piernas y zapatillas -->
+        <path d="M76,196 L76,228" stroke="#1E1E24" stroke-width="9.5" stroke-linecap="round"/>
+        <path d="M124,196 L124,228" stroke="#1E1E24" stroke-width="9.5" stroke-linecap="round"/>
+        <ellipse cx="72" cy="231" rx="14" ry="6.5" fill="#1E1E24"/>
+        <ellipse cx="128" cy="231" rx="14" ry="6.5" fill="#1E1E24"/>
+        <!-- Brazos saludando -->
+        <path d="M38,148 Q16,134 22,110" stroke="#C92A37" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M162,148 Q184,134 178,110" stroke="#C92A37" stroke-width="11" fill="none" stroke-linecap="round"/>
         <!-- Cuerpo monigote ROJO VIVO -->
-        <path d="M30,190 L36,86 C42,48 68,34 100,34 C132,34 158,48 164,86 L170,190 Z" fill="#E63946"/>
-        <!-- PELO DE LADO (tupé/onda barrida hacia la derecha con mucho estilo) -->
-        <path d="M36,76 C36,34 74,14 126,18 C154,20 174,34 168,54 C146,48 118,54 88,62 C64,68 48,70 36,76 Z" fill="#1E1E24"/>
-        <path d="M44,48 C68,24 114,22 152,32" stroke="#3A3A44" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M38,198 L42,88 C48,50 70,36 100,36 C130,36 152,50 158,88 L162,198 Q100,208 38,198 Z" fill="#E63946"/>
+        <!-- Pantalón / franja inferior de cuerpo -->
+        <path d="M39,166 Q100,174 161,166 L162,198 Q100,208 38,198 Z" fill="#2B2D42"/>
+        <!-- PELO RUBIO DE LADO (tupé dorado muy visible y estiloso) -->
+        <path d="M36,78 C34,32 72,10 128,14 C158,16 176,34 168,56 C144,48 118,54 88,62 C64,68 48,72 36,78 Z" fill="#F4C430" stroke="#D49B00" stroke-width="3"/>
+        <path d="M50,42 C74,20 118,18 152,30" stroke="#FFF2A6" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M64,54 C92,40 124,38 154,44" stroke="#E0A800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
         <!-- Ojos grandes -->
         <g class="eye-group">
-          <circle cx="76" cy="96" r="17.5" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="77" cy="96" r="7.8" fill="#1E1E24"/>
-          <circle cx="80" cy="92" r="2.5" fill="#FFFFFF"/>
-          <circle cx="124" cy="96" r="17.5" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="125" cy="96" r="7.8" fill="#1E1E24"/>
-          <circle cx="128" cy="92" r="2.5" fill="#FFFFFF"/>
+          <circle cx="77" cy="96" r="16.5" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="78" cy="96" r="7.2" fill="#1E1E24"/>
+          <circle cx="81" cy="92" r="2.4" fill="#FFFFFF"/>
+          <circle cx="123" cy="96" r="16.5" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="124" cy="96" r="7.2" fill="#1E1E24"/>
+          <circle cx="127" cy="92" r="2.4" fill="#FFFFFF"/>
         </g>
         <!-- LA PECA CARACTERÍSTICA ENCIMA DE LA BOCA -->
-        <circle cx="115" cy="123" r="3.8" fill="#1E1E24"/>
+        <circle cx="114" cy="121" r="3.8" fill="#1E1E24"/>
         <!-- Sonrisa simpática -->
-        <path d="M78,133 Q100,151 122,133" stroke="#1E1E24" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M80,131 Q100,148 120,131" stroke="#1E1E24" stroke-width="5.5" fill="none" stroke-linecap="round"/>
       </svg>`;
 
     case 'ana':
-      // ANA: MONIGOTE TIPO INFLUENCER DE COLOR VERDE
+      // ANA: MONIGOTE VERDE INFLUENCER CON CUERPO ENTERO
       return `
-      <svg viewBox="0 0 200 190" class="fam-svg ${extraClass}" aria-label="Ana: monigote verde influencer">
-        <!-- Cuerpo monigote VERDE ESMERALDA INFLUENCER -->
-        <path d="M26,190 L30,90 C34,50 64,34 100,34 C136,34 166,50 170,90 L174,190 Z" fill="#10B981"/>
-        <!-- Gafas de sol chic de influencer subidas en la cabeza -->
-        <g transform="translate(0, -4)">
-          <rect x="52" y="32" width="42" height="24" rx="11" fill="#1E1E24" stroke="#FFE033" stroke-width="3.5"/>
-          <rect x="106" y="32" width="42" height="24" rx="11" fill="#1E1E24" stroke="#FFE033" stroke-width="3.5"/>
-          <line x1="94" y1="43" x2="106" y2="43" stroke="#FFE033" stroke-width="3.5"/>
-          <line x1="60" y1="38" x2="72" y2="48" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
-          <line x1="114" y1="38" x2="126" y2="48" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+      <svg viewBox="0 0 200 245" class="fam-svg ${extraClass}" aria-label="Ana: monigote verde influencer">
+        <!-- Piernas y botines -->
+        <path d="M76,196 L76,228" stroke="#1E1E24" stroke-width="9.5" stroke-linecap="round"/>
+        <path d="M124,196 L124,228" stroke="#1E1E24" stroke-width="9.5" stroke-linecap="round"/>
+        <ellipse cx="72" cy="231" rx="13" ry="6.5" fill="#1E1E24"/>
+        <ellipse cx="128" cy="231" rx="13" ry="6.5" fill="#1E1E24"/>
+        <!-- Brazo izquierdo -->
+        <path d="M36,148 Q16,140 22,118" stroke="#0D9668" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <!-- Cuerpo VERDE ESMERALDA -->
+        <path d="M36,198 L40,88 C44,50 68,36 100,36 C132,36 156,50 160,88 L164,198 Q100,208 36,198 Z" fill="#10B981"/>
+        <!-- Falda / pantalón chic -->
+        <path d="M38,166 Q100,174 162,166 L166,198 Q100,208 34,198 Z" fill="#065F46"/>
+        <!-- Gafas de sol chic en la cabeza -->
+        <g transform="translate(0, -2)">
+          <rect x="54" y="30" width="40" height="23" rx="10" fill="#1E1E24" stroke="#FFE033" stroke-width="3.2"/>
+          <rect x="106" y="30" width="40" height="23" rx="10" fill="#1E1E24" stroke="#FFE033" stroke-width="3.2"/>
+          <line x1="94" y1="41" x2="106" y2="41" stroke="#FFE033" stroke-width="3.2"/>
+          <line x1="62" y1="36" x2="73" y2="45" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
+          <line x1="114" y1="36" x2="125" y2="45" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
         </g>
-        <!-- Pendientes estrella/aro dorados de influencer -->
-        <circle cx="30" cy="112" r="6" fill="#FFE033"/>
-        <circle cx="170" cy="112" r="6" fill="#FFE033"/>
-        <!-- Ojos con pestañas glamurosas -->
+        <!-- Pendientes dorados -->
+        <circle cx="38" cy="108" r="5.5" fill="#FFE033"/>
+        <circle cx="162" cy="108" r="5.5" fill="#FFE033"/>
+        <!-- Ojos con pestañas -->
         <g class="eye-group">
-          <path d="M56,84 L63,90 M64,79 L69,86" stroke="#1E1E24" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M144,84 L137,90 M136,79 L131,86" stroke="#1E1E24" stroke-width="3.2" stroke-linecap="round"/>
-          <circle cx="76" cy="98" r="17" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="77" cy="98" r="7.8" fill="#1E1E24"/>
-          <circle cx="80" cy="94" r="2.6" fill="#FFFFFF"/>
-          <circle cx="124" cy="98" r="17" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="125" cy="98" r="7.8" fill="#1E1E24"/>
-          <circle cx="128" cy="94" r="2.6" fill="#FFFFFF"/>
+          <path d="M58,82 L65,88 M66,77 L71,84" stroke="#1E1E24" stroke-width="3" stroke-linecap="round"/>
+          <path d="M142,82 L135,88 M134,77 L129,84" stroke="#1E1E24" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="77" cy="96" r="16" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="78" cy="96" r="7.2" fill="#1E1E24"/>
+          <circle cx="81" cy="92" r="2.4" fill="#FFFFFF"/>
+          <circle cx="123" cy="96" r="16" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="124" cy="96" r="7.2" fill="#1E1E24"/>
+          <circle cx="127" cy="92" r="2.4" fill="#FFFFFF"/>
         </g>
-        <!-- Sonrisa glam + móvil haciendo selfie/story -->
-        <ellipse cx="56" cy="120" rx="10" ry="5.5" fill="#FF85C0" opacity="0.6"/>
-        <ellipse cx="144" cy="120" rx="10" ry="5.5" fill="#FF85C0" opacity="0.6"/>
-        <path d="M80,128 C80,149 120,149 120,128 Z" fill="#FFFFFF" stroke="#1E1E24" stroke-width="3.5"/>
-        <!-- Mini smartphone selfie asomando con destello -->
-        <rect x="142" y="132" width="26" height="42" rx="6" transform="rotate(-12 155 153)" fill="#1E1E24" stroke="#FFE033" stroke-width="2.5"/>
-        <circle cx="153" cy="144" r="3" fill="#FFE033"/>
-        <path d="M174,118 L177,125 L184,128 L177,131 L174,138 L171,131 L164,128 L171,125 Z" fill="#FFE033"/>
+        <ellipse cx="58" cy="116" rx="9" ry="5" fill="#FF85C0" opacity="0.6"/>
+        <ellipse cx="142" cy="116" rx="9" ry="5" fill="#FF85C0" opacity="0.6"/>
+        <path d="M82,124 C82,142 118,142 118,124 Z" fill="#FFFFFF" stroke="#1E1E24" stroke-width="3.2"/>
+        <!-- Mini smartphone selfie + destello -->
+        <rect x="148" y="122" width="24" height="39" rx="6" transform="rotate(-12 160 141)" fill="#1E1E24" stroke="#FFE033" stroke-width="2.5"/>
+        <circle cx="158" cy="134" r="2.8" fill="#FFE033"/>
+        <path d="M178,108 L181,114 L187,117 L181,120 L178,126 L175,120 L169,117 L175,114 Z" fill="#FFE033"/>
       </svg>`;
 
     case 'valeria':
-      // VALERIA: 9 AÑOS, DE COLOR ROSA
+      // VALERIA: 9 AÑOS, ROSA, CON TUTÚ DE BAILARINA BIEN VISIBLE Y ZAPATILLAS DE BALLET
       return `
-      <svg viewBox="0 0 200 190" class="fam-svg ${extraClass}" aria-label="Valeria: 9 años, monigote rosa">
-        <!-- Dos moñitos / coletas rosas simpáticas de niña de 9 años -->
-        <circle cx="52" cy="52" r="20" fill="#FF5CAD"/>
-        <circle cx="148" cy="52" r="20" fill="#FF5CAD"/>
-        <!-- Cuerpo monigote ROSA (un poquito más bajita, 9 años) -->
-        <path d="M34,190 L38,102 C42,64 68,48 100,48 C132,48 158,64 162,102 L166,190 Z" fill="#FF7AC6"/>
-        <!-- Lacito / estrellita amarilla en el moñito -->
-        <circle cx="62" cy="58" r="6" fill="#FFE033"/>
-        <circle cx="138" cy="58" r="6" fill="#FFE033"/>
-        <!-- Ojos grandes brillantes de niña -->
+      <svg viewBox="0 0 200 245" class="fam-svg ${extraClass}" aria-label="Valeria: 9 años, monigote rosa con tutú de bailarina">
+        <!-- Piernas y zapatillas de ballet rosas -->
+        <path d="M80,192 L80,228" stroke="#F8BBD0" stroke-width="9" stroke-linecap="round"/>
+        <path d="M120,192 L120,228" stroke="#F8BBD0" stroke-width="9" stroke-linecap="round"/>
+        <!-- Cintas cruzadas de ballet -->
+        <path d="M75,214 L85,220 M85,214 L75,220" stroke="#E91E63" stroke-width="2.5"/>
+        <path d="M115,214 L125,220 M125,214 L115,220" stroke="#E91E63" stroke-width="2.5"/>
+        <ellipse cx="76" cy="231" rx="12" ry="6" fill="#E91E63"/>
+        <ellipse cx="124" cy="231" rx="12" ry="6" fill="#E91E63"/>
+        <!-- Brazos de bailarina abiertos -->
+        <path d="M44,136 Q18,120 24,96" stroke="#FF7AC6" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M156,136 Q182,120 176,96" stroke="#FF7AC6" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <!-- Dos moñitos rosas simpáticos -->
+        <circle cx="56" cy="48" r="19" fill="#FF4DA6"/>
+        <circle cx="144" cy="48" r="19" fill="#FF4DA6"/>
+        <!-- Cuerpo rosa -->
+        <path d="M44,174 L46,96 C50,60 72,46 100,46 C128,46 150,60 154,96 L156,174 Z" fill="#FF7AC6"/>
+        <!-- Lacitos amarillos en los moños -->
+        <circle cx="65" cy="54" r="6" fill="#FFE033"/>
+        <circle cx="135" cy="54" r="6" fill="#FFE033"/>
+        <!-- TUTÚ DE BAILARINA VAPOROSO Y MUY VISIBLE (varias capas con ondas) -->
+        <path d="M22,188 Q36,160 54,164 L146,164 Q164,160 178,188 Q162,202 146,192 Q130,206 114,194 Q100,208 86,194 Q70,206 54,192 Q38,202 22,188 Z" fill="#FFB3DE" stroke="#E91E63" stroke-width="3"/>
+        <path d="M34,180 Q50,164 62,166 L138,166 Q150,164 166,180 Q150,192 134,184 Q118,194 100,185 Q82,194 66,184 Q50,192 34,180 Z" fill="#FFFFFF" opacity="0.72"/>
+        <!-- Cinturón del tutú con estrellita -->
+        <rect x="48" y="159" width="104" height="10" rx="5" fill="#E91E63"/>
+        <circle cx="100" cy="164" r="6" fill="#FFE033"/>
+        <!-- Ojos grandes brillantes -->
         <g class="eye-group">
-          <circle cx="77" cy="106" r="17" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="78" cy="106" r="8.2" fill="#1E1E24"/>
-          <circle cx="81" cy="101" r="3" fill="#FFFFFF"/>
-          <circle cx="123" cy="106" r="17" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="124" cy="106" r="8.2" fill="#1E1E24"/>
-          <circle cx="127" cy="101" r="3" fill="#FFFFFF"/>
+          <circle cx="79" cy="100" r="16" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="80" cy="100" r="7.5" fill="#1E1E24"/>
+          <circle cx="83" cy="95" r="2.8" fill="#FFFFFF"/>
+          <circle cx="121" cy="100" r="16" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="122" cy="100" r="7.5" fill="#1E1E24"/>
+          <circle cx="125" cy="95" r="2.8" fill="#FFFFFF"/>
         </g>
-        <ellipse cx="58" cy="128" rx="10" ry="6" fill="#FF3B9A" opacity="0.5"/>
-        <ellipse cx="142" cy="128" rx="10" ry="6" fill="#FF3B9A" opacity="0.5"/>
-        <path d="M78,136 C78,160 122,160 122,136 Z" fill="#1E1E24"/>
-        <path d="M88,154 Q100,145 112,154" fill="#FF8FAB"/>
+        <ellipse cx="62" cy="120" rx="9" ry="5.5" fill="#FF2E93" opacity="0.45"/>
+        <ellipse cx="138" cy="120" rx="9" ry="5.5" fill="#FF2E93" opacity="0.45"/>
+        <path d="M80,127 C80,148 120,148 120,127 Z" fill="#1E1E24"/>
+        <path d="M90,143 Q100,136 110,143" fill="#FF8FAB"/>
       </svg>`;
 
     case 'macarena':
-      // MACARENA: 6 AÑOS, DEL LEVANTE UD (ROJO Y AZUL BLAUGRANA)
+      // MACARENA: 6 AÑOS, DEL LEVANTE UD (ROJO Y AZUL) CON CUERPO ENTERO Y PANTALÓN AZUL
       return `
-      <svg viewBox="0 0 200 190" class="fam-svg ${extraClass}" aria-label="Macarena: 6 años, roja y azul del Levante">
+      <svg viewBox="0 0 200 245" class="fam-svg ${extraClass}" aria-label="Macarena: 6 años, camiseta azulgrana del Levante UD">
         <defs>
           <clipPath id="macaBodyClip${uid}">
-            <path d="M40,190 L44,114 C48,76 70,62 100,62 C130,62 152,76 156,114 L160,190 Z"/>
+            <path d="M46,184 L50,108 C54,72 74,58 100,58 C126,58 146,72 150,108 L154,184 Z"/>
           </clipPath>
         </defs>
-        <!-- Cuerpo pequeñito de 6 años con FRANJAS ROJAS Y AZULES DEL LEVANTE UD -->
+        <!-- Piernas y botas de fútbol granotas -->
+        <path d="M80,196 L80,228" stroke="#1E1E24" stroke-width="9" stroke-linecap="round"/>
+        <path d="M120,196 L120,228" stroke="#1E1E24" stroke-width="9" stroke-linecap="round"/>
+        <ellipse cx="76" cy="231" rx="12" ry="6" fill="#D91E2A"/>
+        <ellipse cx="124" cy="231" rx="12" ry="6" fill="#004B9B"/>
+        <!-- Brazos animando -->
+        <path d="M48,144 Q24,132 28,108" stroke="#004B9B" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M152,144 Q176,132 172,108" stroke="#D91E2A" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <!-- Cuerpo pequeñito con FRANJAS ROJAS Y AZULES DEL LEVANTE UD -->
         <g clip-path="url(#macaBodyClip${uid})">
-          <rect x="35" y="55" width="33" height="140" fill="#004B9B"/>
-          <rect x="68" y="55" width="32" height="140" fill="#D91E2A"/>
-          <rect x="100" y="55" width="32" height="140" fill="#004B9B"/>
-          <rect x="132" y="55" width="35" height="140" fill="#D91E2A"/>
+          <rect x="40" y="54" width="30" height="135" fill="#004B9B"/>
+          <rect x="70" y="54" width="30" height="135" fill="#D91E2A"/>
+          <rect x="100" y="54" width="30" height="135" fill="#004B9B"/>
+          <rect x="130" y="54" width="30" height="135" fill="#D91E2A"/>
         </g>
-        <!-- Gorrito / cinta granota con estrellita dorada -->
-        <path d="M48,90 Q100,78 152,90" stroke="#FFE033" stroke-width="7" fill="none" stroke-linecap="round"/>
-        <!-- Ojazos enormes de peque de 6 años -->
+        <!-- Pantalón corto azul del Levante -->
+        <path d="M48,176 L152,176 L154,202 Q126,208 104,198 L96,198 Q74,208 46,202 Z" fill="#003B7A"/>
+        <!-- Escudito dorado -->
+        <circle cx="122" cy="158" r="7" fill="#FFE033" stroke="#003B7A" stroke-width="2"/>
+        <!-- Cinta granota dorada -->
+        <path d="M54,86 Q100,74 146,86" stroke="#FFE033" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+        <!-- Ojazos enormes -->
         <g class="eye-group">
-          <circle cx="78" cy="116" r="16.5" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="79" cy="116" r="8" fill="#1E1E24"/>
-          <circle cx="82" cy="111" r="3" fill="#FFFFFF"/>
-          <circle cx="122" cy="116" r="16.5" fill="#FFFFFF"/>
-          <circle class="pupil-track" cx="123" cy="116" r="8" fill="#1E1E24"/>
-          <circle cx="126" cy="111" r="3" fill="#FFFFFF"/>
+          <circle cx="80" cy="110" r="15.5" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="81" cy="110" r="7.4" fill="#1E1E24"/>
+          <circle cx="84" cy="105" r="2.6" fill="#FFFFFF"/>
+          <circle cx="120" cy="110" r="15.5" fill="#FFFFFF"/>
+          <circle class="pupil-track" cx="121" cy="110" r="7.4" fill="#1E1E24"/>
+          <circle cx="124" cy="105" r="2.6" fill="#FFFFFF"/>
         </g>
-        <!-- Sonrisa súper tierna con dientecito de 6 años -->
-        <path d="M78,144 C78,168 122,168 122,144 Z" fill="#1E1E24"/>
-        <rect x="94" y="144" width="11" height="9" rx="2.5" fill="#FFFFFF"/>
+        <!-- Sonrisa súper tierna con dientecito -->
+        <path d="M80,135 C80,157 120,157 120,135 Z" fill="#1E1E24"/>
+        <rect x="94.5" y="135" width="11" height="8.5" rx="2.5" fill="#FFFFFF"/>
       </svg>`;
   }
   return '';

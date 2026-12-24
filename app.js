@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const STAMPS_KEY = 'viaje_regalo_stamps_v3';
+  const STAMPS_KEY = 'viaje_regalo_stamps_v4';
   const FAV_FOOD_KEY = 'viaje_regalo_fav_food_v1';
+  const LARGE_TEXT_KEY = 'viaje_large_text_v1';
 
   let stampedIds = new Set(JSON.parse(localStorage.getItem(STAMPS_KEY) || '[]'));
   let favFoodNames = new Set(JSON.parse(localStorage.getItem(FAV_FOOD_KEY) || '[]'));
@@ -12,41 +13,89 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentLang = 'it';
   let currentPhraseCat = 'Todas';
   let selectedCoffee = TRIP_DATA.coffeeGuide[1];
-  let dialogueIdx = 0;
-  let cameoIdx = 0;
   let footerQuoteIdx = 0;
 
-  function showToast(msg) {
-    const el = document.getElementById('toastEl');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 2900);
+  // =========================================================
+  // UN SOLO BOCADILLO BREVE CON BOTÓN DE CERRAR
+  // =========================================================
+  const voiceBar = document.getElementById('singleVoiceBar');
+  const voiceBarText = document.getElementById('singleVoiceText');
+  const closeVoiceBarBtn = document.getElementById('closeVoiceBarBtn');
+
+  function hideSingleNotice(cancelAudio = false) {
+    voiceBar.classList.remove('show');
+    clearTimeout(voiceBar._t);
+    if (cancelAudio && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.speaking').forEach(b => b.classList.remove('speaking'));
+    }
   }
+
+  function showSingleNotice(msg, autoHideMs = 4500) {
+    voiceBarText.textContent = msg;
+    voiceBar.classList.add('show');
+    clearTimeout(voiceBar._t);
+    if (autoHideMs > 0) {
+      voiceBar._t = setTimeout(() => voiceBar.classList.remove('show'), autoHideMs);
+    }
+  }
+
+  closeVoiceBarBtn.addEventListener('click', () => {
+    SoundFX.click();
+    hideSingleNotice(true);
+  });
 
   function copyText(text) {
     navigator.clipboard?.writeText(text).catch(() => {});
     SoundFX.copy();
-    showToast(`Copiado: ${text}`);
+    showSingleNotice(`Copiado: ${text}`, 3200);
   }
 
-  // --- SÍNTESIS DE VOZ ---
-  function speak(text, lang = 'es-ES', btnEl = null) {
+  // =========================================================
+  // BOTÓN LETRA GRANDE A+ (CON PERSISTENCIA)
+  // =========================================================
+  const fontBtn = document.getElementById('fontToggleBtn');
+  function applyLargeText(enabled) {
+    document.documentElement.classList.toggle('large-text', enabled);
+    fontBtn.classList.toggle('active', enabled);
+    fontBtn.setAttribute('aria-pressed', String(enabled));
+    fontBtn.textContent = enabled ? 'Letra A+ activa' : 'Letra grande A+';
+  }
+
+  let isLargeText = localStorage.getItem(LARGE_TEXT_KEY) === 'true';
+  applyLargeText(isLargeText);
+
+  fontBtn.addEventListener('click', () => {
+    SoundFX.click();
+    isLargeText = !isLargeText;
+    localStorage.setItem(LARGE_TEXT_KEY, String(isLargeText));
+    applyLargeText(isLargeText);
+    showSingleNotice(isLargeText ? 'Letra grande A+ activada' : 'Tamaño de letra estándar (18 px)', 2600);
+  });
+
+  // =========================================================
+  // SÍNTESIS DE VOZ (TOCAR PERSONAJE = SOLO ESCUCHAR VOZ)
+  // =========================================================
+  function speak(text, lang = 'es-ES', btnEl = null, labelNotice = null) {
     SoundFX.click();
     if (!('speechSynthesis' in window)) {
-      showToast('Este navegador no soporta voz automática');
+      showSingleNotice('Este navegador no soporta lectura en voz alta.', 3500);
       return;
     }
     window.speechSynthesis.cancel();
     document.querySelectorAll('.speaking').forEach(b => b.classList.remove('speaking'));
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = lang;
-    utter.rate = lang.startsWith('es') ? 0.98 : 0.88;
-    if (btnEl) {
-      btnEl.classList.add('speaking');
-      utter.onend = () => btnEl.classList.remove('speaking');
-      utter.onerror = () => btnEl.classList.remove('speaking');
-    }
+    utter.rate = lang.startsWith('es') ? 0.96 : 0.88;
+    if (btnEl) btnEl.classList.add('speaking');
+    if (labelNotice) showSingleNotice(`🔊 ${labelNotice}`, 6500);
+
+    utter.onend = () => {
+      if (btnEl) btnEl.classList.remove('speaking');
+    };
+    utter.onerror = () => {
+      if (btnEl) btnEl.classList.remove('speaking');
+    };
     window.speechSynthesis.speak(utter);
   }
 
@@ -62,17 +111,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================
-  // INYECTAR TODOS LOS MONIGOTES FAMILIARES EN LA INTERFAZ
+  // MONTAR TODOS LOS MONIGOTES DE CUERPO COMPLETO
   // =========================================================
-  function mountStaticCharacterSlots() {
+  function mountCharacters() {
     const slots = {
+      momFullStage: 'rosa',
+      dadFullStage: 'javier',
       parallaxInmaSlot: 'inma',
       parallaxJorgeSlot: 'jorge',
-      parallaxValeriaSlot: 'valeria',
-      parallaxMacarenaSlot: 'macarena',
-      parallaxRosaSlot: 'rosa',
-      parallaxAnaSlot: 'ana',
-      parallaxVictorSlot: 'victor',
       routeVictorSlot: 'victor',
       routeJorgeSlot: 'jorge',
       foodRosaSlot: 'rosa',
@@ -85,50 +131,52 @@ document.addEventListener('DOMContentLoaded', () => {
       if (el) el.innerHTML = getCharacterSVG(charId);
     });
 
-    // Grid de los 6 familiares en portada
+    // Tarjetas de los 6 familiares: bocadillo fijo bajo cada nombre + cuerpo completo + tocar solo voz
     const castGrid = document.getElementById('familyCastGrid');
-    const quoteIndices = {};
     castGrid.innerHTML = FAMILY_CAST.map(member => `
-      <article class="family-member-card" style="background:${member.cardBg};" data-member-id="${member.id}">
-        <div>
+      <article class="family-member-card" style="background:${member.cardBg};" data-member-id="${member.id}" role="button" tabindex="0" aria-label="Tocar para escuchar la voz de ${member.name}">
+        <div class="fam-card-header">
           <div class="fam-name-tag">${member.name}</div>
           <div class="fam-role-tag">${member.role}</div>
         </div>
-        ${getCharacterSVG(member.id)}
+        <div class="fam-fixed-bubble">${member.fixedQuote}</div>
+        <div class="fam-body-stage">${getCharacterSVG(member.id)}</div>
+        <span class="fam-voice-hint">🔊 Tocar para escuchar</span>
       </article>
     `).join('');
 
     castGrid.querySelectorAll('.family-member-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const id = card.dataset.memberId;
-        const member = FAMILY_CAST.find(m => m.id === id);
+      const playMember = () => {
+        const member = FAMILY_CAST.find(m => m.id === card.dataset.memberId);
         if (!member) return;
-        quoteIndices[id] = (quoteIndices[id] || 0);
-        const line = member.quotes[quoteIndices[id] % member.quotes.length];
-        quoteIndices[id]++;
         card.classList.remove('bounce');
         void card.offsetWidth;
         card.classList.add('bounce');
-        document.getElementById('familyActiveSpeech').innerHTML = `<strong>${line}</strong>`;
-        triggerParentsLogoTalk(line);
-        showToast(line);
+        speak(member.spokenText, 'es-ES', null, `${member.name} os saluda`);
+      };
+      card.addEventListener('click', playMember);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          playMember();
+        }
       });
     });
 
-    // Coro completo de los 8 monigotes en el Footer Divertido
+    // Coro de los 8 monigotes en el footer
     const allEight = [
-      { id: 'rosa', label: 'Rosa', say: '💙 Rosa: "¡Con mi lista de reseñas vamos a comer de lujo!"' },
-      { id: 'javier', label: 'Javier', say: '👓 Javier: "¡Asientos 23E y 23F listos para despegar!"' },
-      { id: 'inma', label: 'Inma', say: '💜 Inma: "¡Abrigaos mucho y disfrutad cada paseo!"' },
-      { id: 'jorge', label: 'Jorge', say: '💙 Jorge: "¡Un brindis en Italia y otro en Eslovenia por nosotros!"' },
-      { id: 'victor', label: 'Víctor', say: '🔴 Víctor: "¡Os lo merecéis todo, disfrutad a lo grande!"' },
-      { id: 'ana', label: 'Ana', say: '💚 Ana: "¡Mandad vídeos verticales para el Reel familiar! ✨"' },
-      { id: 'valeria', label: 'Valeria', say: '🌸 Valeria: "¡Hacedos una foto con los dragones!"' },
-      { id: 'macarena', label: 'Macarena', say: '🔴🔵 Macarena: "¡Macho Levante y traedme un imán!"' }
+      { id: 'rosa', label: 'Rosa', voice: 'Soy Rosa. Con esta lista de reseñas y la parada en Tonolo vamos a disfrutar muchísimo.' },
+      { id: 'javier', label: 'Javier', voice: 'Soy Javier. Todo organizado paso a paso, a disfrutar del viaje.' },
+      { id: 'inma', label: 'Inma', voice: 'Soy Inma. Abrigaos bien y disfrutad cada paseo sin prisas.' },
+      { id: 'jorge', label: 'Jorge', voice: 'Soy Jorge. Un brindis en Italia y otro en Eslovenia por toda la familia.' },
+      { id: 'victor', label: 'Víctor', voice: 'Soy Víctor. Os merecéis este regalazo, pasadlo en grande.' },
+      { id: 'ana', label: 'Ana', voice: 'Soy Ana. Mandad vídeos en vertical para montar el recuerdo del viaje.' },
+      { id: 'valeria', label: 'Valeria', voice: 'Soy Valeria. Hacedos muchas fotos con los dragones de Liubliana.' },
+      { id: 'macarena', label: 'Macarena', voice: 'Soy Macarena. Macho Levante y traedme un imán chulo.' }
     ];
     const chorus = document.getElementById('footerChorusLine');
     chorus.innerHTML = allEight.map(c => `
-      <div class="chorus-member" data-chorus-say="${c.say.replace(/"/g, '&quot;')}">
+      <div class="chorus-member" data-voice="${c.voice.replace(/"/g, '&quot;')}" data-name="${c.label}">
         <span>${c.label}</span>
         ${getCharacterSVG(c.id)}
       </div>
@@ -136,55 +184,77 @@ document.addEventListener('DOMContentLoaded', () => {
 
     chorus.querySelectorAll('.chorus-member').forEach(el => {
       el.addEventListener('click', () => {
-        SoundFX.open();
-        showToast(el.dataset.chorusSay);
-        triggerParentsLogoTalk(el.dataset.chorusSay);
+        speak(el.dataset.voice, 'es-ES', null, `Despedida de ${el.dataset.name}`);
       });
     });
   }
 
-  // --- CAMEO FLOTANTE INTERACTIVO EN LA ESQUINA ---
-  const cameoSequence = [
-    { id: 'macarena', bg: '#FFE066', text: '🔴🔵 Macarena (6): "¡Abuelos, Macho Levante hasta en Venecia!"' },
-    { id: 'ana', bg: '#FFD6EE', text: '💚 Ana: "¡Acordaos de grabar vídeos verticales para el Reel! ✨"' },
-    { id: 'victor', bg: '#FAF8F5', text: '🔴 Víctor: "¡Tocadme para que salude el siguiente de la familia!"' },
-    { id: 'valeria', bg: '#E2F8EE', text: '🌸 Valeria (9): "¡Quiero ver foto de los dragones de Liubliana!"' },
-    { id: 'jorge', bg: '#FFE066', text: '💙 Jorge: "¡En Venecia pediros unos cicchetti a mi salud!"' },
-    { id: 'inma', bg: '#EADCF8', text: '💜 Inma: "¡En la pestaña Comer tenéis las mejores reseñas!"' }
-  ];
+  // Tarjetas grandes de Rosa y Javier: tocar solo reproduce su voz
+  const momCard = document.getElementById('momCard');
+  const dadCard = document.getElementById('dadCard');
 
-  function updateFloatingCameo(stepForward = false) {
-    if (stepForward) cameoIdx = (cameoIdx + 1) % cameoSequence.length;
-    const cur = cameoSequence[cameoIdx];
-    const avBtn = document.getElementById('cameoAvatarBtn');
-    const bub = document.getElementById('cameoBubble');
-    avBtn.style.background = cur.bg;
-    avBtn.innerHTML = getCharacterSVG(cur.id);
-    bub.textContent = cur.text;
+  function playMomVoice() {
+    momCard.classList.remove('bounce');
+    void momCard.offsetWidth;
+    momCard.classList.add('bounce');
+    speak('Hola, soy Rosa. Si un sitio tiene más de cuatro con cinco estrellas y buenas reseñas, entramos seguro. Qué ganas del homenaje en Pasticceria Tonolo en Venecia.', 'es-ES', null, 'Escuchando a Mamá Rosa');
+  }
+  function playDadVoice() {
+    dadCard.classList.remove('bounce');
+    void dadCard.offsetWidth;
+    dadCard.classList.add('bounce');
+    speak('Hola, soy Javier. Horarios, hoteles y conexiones bajo control. Solo nos queda disfrutar estos cuatro días sin prisas.', 'es-ES', null, 'Escuchando a Papá Javier');
   }
 
-  document.getElementById('cameoAvatarBtn').addEventListener('click', () => {
-    SoundFX.open();
-    updateFloatingCameo(true);
-  });
-  document.getElementById('cameoBubble').addEventListener('click', () => {
-    SoundFX.open();
-    updateFloatingCameo(true);
-  });
-  document.getElementById('closeCameoBtn').addEventListener('click', () => {
-    SoundFX.click();
-    document.getElementById('floatingCameo').classList.add('hidden');
+  momCard.addEventListener('click', playMomVoice);
+  momCard.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playMomVoice(); } });
+  dadCard.addEventListener('click', playDadVoice);
+  dadCard.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playDadVoice(); } });
+
+  // Logo de cabecera: vuelve a Inicio
+  document.getElementById('parentsLogoBtn').addEventListener('click', () => {
+    switchTab('revista');
   });
 
-  // --- FOOTER DIVERTIDO CON FRASES GIGANTES ---
+  // Seguimiento suave de ojos y parpadeo
+  function moveAllEyes(normX, normY) {
+    const dx = Math.max(-4, Math.min(4, normX * 4));
+    const dy = Math.max(-3, Math.min(3, normY * 3));
+    document.querySelectorAll('.pupil-track').forEach(p => {
+      p.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
+  }
+  window.addEventListener('mousemove', (e) => {
+    const nx = (e.clientX / window.innerWidth) * 2 - 1;
+    const ny = (e.clientY / window.innerHeight) * 2 - 1;
+    moveAllEyes(nx, ny);
+  });
+  setInterval(() => {
+    document.querySelectorAll('.eye-group').forEach(g => {
+      g.classList.add('blink');
+      setTimeout(() => g.classList.remove('blink'), 230);
+    });
+  }, 4200);
+
+  // Resúmenes hablados de Vuelos y Hoteles (SIN localizadores ni asientos)
+  document.getElementById('askDadFlightsBtn').addEventListener('click', (e) => {
+    const speech = 'Resumen de vuelos: volamos el lunes once de enero de Valencia a Trieste a las nueve y veinte, con llegada a las once y treinta y cinco. Y volvemos el jueves catorce desde Venecia Treviso a las nueve y cuarto de la noche. Ambos vuelos están confirmados con embarque prioritario y dos piezas de mano por persona. Recordad llevar los localizadores en vuestra carpeta privada.';
+    speak(speech, 'es-ES', e.currentTarget, 'Resumen de vuelos (sin códigos privados)');
+  });
+
+  document.getElementById('askMomHotelsBtn').addEventListener('click', (e) => {
+    const speech = 'Trucos para los hoteles: en Trieste dormimos una noche en Forum Bijoux Rooms; para abrir el portal pulsad el botón exterior del portero, hay siete escalones antes del ascensor y en recepción solo aceptan tarjeta. En Liubliana dormimos dos noches en el Occidental de Barceló; recordad llevar la misma tarjeta física con la que se hizo la reserva.';
+    speak(speech, 'es-ES', e.currentTarget, 'Trucos prácticos de los hoteles');
+  });
+
+  // Frases del footer (sin mayúsculas largas)
   const giantFunnyQuotes = [
-    '“PROHIBIDO MIRAR EL RELOJ, PROHIBIDO PASAR FRÍO… ¡Y OBLIGATORIO TRAER IMÁN PARA LA NEVERA Y MANDAR FOTOS AL WHATSAPP!”',
-    '“DISFRUTAD COMO ENANOS, QUE A LA VUELTA OS EXAMINAMOS DE ITALIANO, DE ESLOVENO Y DE RESEÑAS DE 5 ESTRELLAS.”',
-    '“CUATRO DÍAS, DOS PAÍSES, UN LAGO NEVADO Y GÓNDOLAS EN VENECIA: ¡OS LO HABÉIS GANADO CON CRECES, PAPÁS!”',
-    '“SI OS PERDÉIS EN VENECIA, SEGUID EL OLOR A PASTELERÍA DE 4,8 ESTRELLAS… ¡MAMÁ ROSA NUNCA FALLA!”',
-    '“DE VALENCIA AL ADRIÁTICO CON AMOR DE INMA, JORGE, VÍCTOR, ANA, VALERIA Y MACARENA. ¡OS QUEREMOS!”'
+    '“Prohibido mirar el reloj, prohibido pasar frío… ¡y obligatorio traer un imán para la nevera y mandar fotos al WhatsApp!”',
+    '“Disfrutad como nunca, que a la vuelta os examinamos de italiano, de esloveno y de sitios con 5 estrellas.”',
+    '“Cuatro días, dos países, un lago nevado y Venecia en calma: ¡os lo habéis ganado con creces, papás!”',
+    '“Si dudáis dónde merendar en Venecia, seguid el camino hasta Pasticceria Tonolo: ¡Mamá Rosa nunca falla!”',
+    '“De Valencia al Adriático con todo el cariño de Inma, Jorge, Víctor, Ana, Valeria y Macarena. ¡Os queremos!”'
   ];
-
   document.getElementById('nextFooterQuoteBtn').addEventListener('click', () => {
     SoundFX.stamp();
     footerQuoteIdx = (footerQuoteIdx + 1) % giantFunnyQuotes.length;
@@ -192,157 +262,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================
-  // LOGO INTERACTIVO DE MAMÁ ROSA Y PAPÁ JAVIER
+  // PARALLAX Y NAVEGACIÓN
   // =========================================================
-  const parentsDialogues = [
-    '💙 Rosa: "¿Has visto las reseñas de Kavarna Park?" · 👓 Javier: "¡Esa tarta cae sí o sí!"',
-    '🔴 Víctor: "¡Disfrutad del regalazo, papás!" · 💚 Ana: "¡Y mandad vídeos para el Reel!"',
-    '🌸 Valeria: "¡Foto con los dragones!" · 🔴🔵 Macarena: "¡Y viva el Levante!"',
-    '💜 Inma: "¡Abrigaos bien en Bled!" · 💙 Jorge: "¡Y brindad a nuestra salud!"',
-    '👓 Javier: "Asientos 23E y 23F juntitos." · 💙 Rosa: "¡Y con dos maletas de mano cada uno!"',
-    '💙 Rosa: "Pasticceria Tonolo en Venecia tiene un 4,8★." · 👓 Javier: "¡Directa a favoritos!"'
-  ];
-
-  const logoBtn = document.getElementById('parentsLogoBtn');
-  const logoBubble = document.getElementById('logoSpeechBubble');
-  const logoSpeechText = document.getElementById('logoSpeechText');
-
-  function triggerParentsLogoTalk(customText = null) {
-    SoundFX.open();
-    logoBtn.classList.remove('pop');
-    void logoBtn.offsetWidth;
-    logoBtn.classList.add('pop');
-
-    const line = customText || parentsDialogues[dialogueIdx % parentsDialogues.length];
-    if (!customText) dialogueIdx++;
-    logoSpeechText.textContent = line;
-    logoBubble.classList.add('visible');
-    clearTimeout(logoBubble._t);
-    logoBubble._t = setTimeout(() => logoBubble.classList.remove('visible'), 4600);
-  }
-
-  logoBtn.addEventListener('click', () => triggerParentsLogoTalk());
-  document.getElementById('headerTalkBtn').addEventListener('click', () => triggerParentsLogoTalk());
-
-  // Seguimiento suave de ojos en TODOS los monigotes (los 8 familiares)
-  function moveAllEyes(normX, normY) {
-    const dx = Math.max(-4.5, Math.min(4.5, normX * 4.5));
-    const dy = Math.max(-3.5, Math.min(3.5, normY * 3.5));
-    document.querySelectorAll('.pupil-track').forEach(p => {
-      p.style.transform = `translate(${dx}px, ${dy}px)`;
-    });
-  }
-
-  window.addEventListener('mousemove', (e) => {
-    const nx = (e.clientX / window.innerWidth) * 2 - 1;
-    const ny = (e.clientY / window.innerHeight) * 2 - 1;
-    moveAllEyes(nx, ny);
-  });
-
-  setInterval(() => {
-    document.querySelectorAll('.eye-group').forEach(g => {
-      g.classList.add('blink');
-      setTimeout(() => g.classList.remove('blink'), 240);
-    });
-  }, 4000);
-
-  // Clic en las tarjetas grandes de Mamá y Papá
-  const momCard = document.getElementById('momCard');
-  const dadCard = document.getElementById('dadCard');
-  const momClickLines = [
-    '💙 Rosa: "¡Con más de 4.000 reseñas buenas nunca se falla!"',
-    '💙 Rosa: "¡Qué ilusión este regalo de toda la familia!"',
-    '💙 Rosa: "¡En Venecia nos damos un homenaje en Tonolo (4,8★)!"'
-  ];
-  const dadClickLines = [
-    '👓 Javier: "¡Billetes, horarios y conexiones bajo control!"',
-    '👓 Javier: "¡En Trieste me pido un Nero frente al mar!"',
-    '👓 Javier: "¡Menudo equipazo familiar nos manda de viaje!"'
-  ];
-  let momClickIdx = 0;
-  let dadClickIdx = 0;
-
-  momCard.addEventListener('click', () => {
-    SoundFX.open();
-    momCard.classList.remove('bounce');
-    void momCard.offsetWidth;
-    momCard.classList.add('bounce');
-    const msg = momClickLines[momClickIdx++ % momClickLines.length];
-    document.getElementById('momMoodText').textContent = msg.replace('💙 Rosa: ', '');
-    showToast(msg);
-  });
-
-  dadCard.addEventListener('click', () => {
-    SoundFX.open();
-    dadCard.classList.remove('bounce');
-    void dadCard.offsetWidth;
-    dadCard.classList.add('bounce');
-    const msg = dadClickLines[dadClickIdx++ % dadClickLines.length];
-    document.getElementById('dadMoodText').textContent = msg.replace('👓 Javier: ', '');
-    showToast(msg);
-  });
-
-  document.getElementById('askDadFlightsBtn').addEventListener('click', (e) => {
-    const speech = 'Resumen de Javier: Volamos el lunes once de enero de Valencia a Trieste a las nueve y veinte, asientos veintitrés E y veintitrés F, código I V L dos G L. Y volvemos el jueves catorce desde Venecia Treviso a las nueve y cuarto de la noche, código T Z M tres G I. Llevamos prioridad y dos piezas de mano cada uno.';
-    triggerParentsLogoTalk('👓 Javier: "Ida IVL2GL (11 ene 09:20) · Vuelta TZM3GI (14 ene 21:15) · Asientos 23E y 23F"');
-    speak(speech, 'es-ES', e.currentTarget);
-  });
-
-  document.getElementById('askMomHotelsBtn').addEventListener('click', (e) => {
-    const speech = 'Trucos de Rosa para los hoteles: En Trieste dormimos en Forum Bijoux Rooms; para abrir la puerta principal hay que pulsar el botón del portero exterior, hay siete escalones antes del ascensor y en recepción solo aceptan tarjeta. En Liubliana dormimos dos noches en el Occidental de Barceló, un cuatro estrellas con un nueve en reseñas; recordad llevar la misma tarjeta física de la reserva.';
-    triggerParentsLogoTalk('💙 Rosa: "Trieste: botón exterior + 7 escalones + tarjeta. Liubliana: Barceló 4★ + misma tarjeta física."');
-    speak(speech, 'es-ES', e.currentTarget);
-  });
-
-  // Selector de planes Suntera
-  const moodData = {
-    ganas: {
-      mom: 'Lista para embarcar el 11 de enero con nuestras 2 maletas de mano.',
-      dad: 'Asientos juntos 23E y 23F confirmados. ¡Rumbo a Trieste!',
-      msg: 'Día 1 Trieste · Día 2 Liubliana · Día 3 Lago Bled · Día 4 Venecia.'
-    },
-    resenas: {
-      mom: '¡Ojos azules en modo radar de sitios de más de 4,5 estrellas!',
-      dad: 'Si Rosa e Inma aprueban las reseñas, ¡el éxito está garantizado!',
-      msg: 'Tenéis 17 bares, cafés y restaurantes con miles de reseñas en la pestaña "Comer ★".'
-    },
-    cafe: {
-      mom: 'Un "Capo in B" calentito y un strudel en el Caffè San Marco (4.6★).',
-      dad: 'Y un "Nero" mirando al mar Adriático en Piazza Unità d’Italia.',
-      msg: 'Abajo podéis probar el traductor secreto del café de Trieste.'
-    },
-    bled: {
-      mom: '¡Qué ganas de ver la isla del Lago Bled y probar la tarta Kremšnita original!',
-      dad: 'Con abrigo, gorro y guantes, viendo los Alpes nevados desde la orilla.',
-      msg: 'El Día 3 está dedicado entero a la postal alpina del Lago Bled.'
-    },
-    venecia: {
-      mom: 'Paseo en Vaporetto por el Gran Canal y pastelitos en Tonolo (4.8★).',
-      dad: 'Maletas guardadas en Piazzale Roma y tapitas "cicchetti" recomendadas por Jorge y Víctor.',
-      msg: 'El Día 4 cerráis el viaje en Venecia antes del bus directo a Treviso (TSF).'
-    },
-    tranquilos: {
-      mom: 'Hoteles céntricos, paseos llanos y traductor con voz en el bolsillo.',
-      dad: 'Todo explicado paso a paso sin prisas. ¡Solo queda disfrutar!',
-      msg: 'Cualquier duda durante el viaje podéis preguntarla al asistente IA.'
-    }
-  };
-
-  document.querySelectorAll('#moodPills .s-pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      SoundFX.click();
-      document.querySelectorAll('#moodPills .s-pill').forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      const d = moodData[pill.dataset.mood];
-      if (d) {
-        document.getElementById('momMoodText').textContent = d.mom;
-        document.getElementById('dadMoodText').textContent = d.dad;
-        document.getElementById('moodReactionMsg').textContent = d.msg;
-      }
-    });
-  });
-
-  // --- MOTOR PARALLAX ---
   function updateParallax() {
     const vh = window.innerHeight;
     document.querySelectorAll('[data-parallax-band]').forEach(band => {
@@ -358,15 +279,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   window.addEventListener('scroll', () => requestAnimationFrame(updateParallax), { passive: true });
 
-  // --- NAVEGACIÓN INFERIOR (AL CAMBIAR DE PESTAÑA ROTA EL CAMEO FAMILIAR) ---
-  function switchTab(tabId) {
+  function switchTab(tabId, scrollTargetId = null) {
     SoundFX.page();
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    hideSingleNotice(true);
     document.querySelectorAll('.hs-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    updateFloatingCameo(true);
-    setTimeout(updateParallax, 60);
+    if (scrollTargetId) {
+      setTimeout(() => {
+        const target = document.getElementById(scrollTargetId);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    setTimeout(updateParallax, 80);
   }
 
   document.querySelectorAll('.hs-nav-btn').forEach(btn => {
@@ -376,7 +302,9 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('click', () => switchTab(el.dataset.goto));
   });
 
-  // --- LOS 4 DÍAS ---
+  // =========================================================
+  // PORTADA: LOS 4 DÍAS Y LUGARES
+  // =========================================================
   function renderDaysOverview() {
     const wrap = document.getElementById('daysOverviewContainer');
     wrap.innerHTML = TRIP_DATA.daysOverview.map((d, idx) => `
@@ -390,14 +318,13 @@ document.addEventListener('DOMContentLoaded', () => {
     `).join('');
   }
 
-  // --- ZONAS TURÍSTICAS CON COMENTARIOS DE LOS 6 MONIGOTES FAMILIARES ---
   const zoneFamilyComments = [
-    { charId: 'ana', text: '💚 Tip Influencer de Ana: "Foto al atardecer desde el Molo Audace mirando a los palacios."' },
-    { charId: 'inma', text: '💜 Nota de Inma: "Tenéis el hotel a 3 minutos andando en llano de este canal."' },
-    { charId: 'victor', text: '🔴 Nota de Víctor: "Todo peatonal, cero coches y ambientazo junto al río."' },
-    { charId: 'valeria', text: '🌸 Petición de Valeria: "¡Mandadme selfie con uno de los cuatro dragones verdes!"' },
-    { charId: 'jorge', text: '💙 Nota de Jorge: "Subid a la barca Pletna y probad la tarta en Kavarna Park."' },
-    { charId: 'macarena', text: '🔴🔵 Petición de Macarena: "¡Subid en el barco Vaporetto nº 1 por todo el Gran Canal!"' }
+    { charId: 'ana', text: 'Consejo de Ana: «Foto al atardecer desde el Molo Audace mirando a los palacios.»', voice: 'Soy Ana. Haceos una foto al atardecer desde el Molo Audace mirando a los palacios.' },
+    { charId: 'inma', text: 'Nota de Inma: «Tenéis el hotel a solo 3 minutos andando en llano de este canal.»', voice: 'Soy Inma. Tenéis el hotel a solo tres minutos andando en llano de este canal.' },
+    { charId: 'victor', text: 'Nota de Víctor: «Todo peatonal, cero coches y ambientazo junto al río.»', voice: 'Soy Víctor. En Liubliana todo el centro es peatonal, sin coches y muy cómodo junto al río.' },
+    { charId: 'valeria', text: 'Recado de Valeria: «¡Mandadme un selfie con los cuatro dragones verdes!»', voice: 'Soy Valeria. Mandadme una foto con uno de los cuatro dragones verdes de Liubliana.' },
+    { charId: 'jorge', text: 'Nota de Jorge: «Subid a la barca Pletna y probad la tarta en Kavarna Park.»', voice: 'Soy Jorge. Subid a la barca Pletna y probad la tarta en Kavarna Park.' },
+    { charId: 'macarena', text: 'Recado de Macarena: «¡Subid al barco Vaporetto número 1 por el Gran Canal!»', voice: 'Soy Macarena. Subid al barco Vaporetto número uno por todo el Gran Canal.' }
   ];
 
   const modal = document.getElementById('articleModal');
@@ -406,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function openArticleModal(art) {
     SoundFX.open();
     activeModalArticle = art;
-    document.getElementById('modalRibbon').textContent = `${art.ribbon.toUpperCase()} · ${art.city}`;
+    document.getElementById('modalRibbon').textContent = `${art.ribbon} · ${art.city}`;
     document.getElementById('modalImg').src = art.image;
     document.getElementById('modalImg').alt = art.title;
     document.getElementById('modalTitle').textContent = art.title;
@@ -419,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeArticleModal() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    hideSingleNotice(true);
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
   }
@@ -432,20 +359,24 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === modal) closeArticleModal();
   });
   document.getElementById('modalSpeakBtn').addEventListener('click', (e) => {
-    if (activeModalArticle) speak(activeModalArticle.audioguide, 'es-ES', e.currentTarget);
+    if (activeModalArticle) speak(activeModalArticle.audioguide, 'es-ES', e.currentTarget, `Audioguía: ${activeModalArticle.city}`);
   });
   document.getElementById('modalMapBtn').addEventListener('click', () => {
     if (activeModalArticle) {
-      const found = TRIP_DATA.places.find(p => p.id === activeModalArticle.mapPlaceId);
-      if (found) {
-        currentPlace = found;
-        renderMapPlaces();
-        updateMapFrame();
-      }
+      openPlaceInMap(activeModalArticle.mapPlaceId);
     }
     closeArticleModal();
-    switchTab('mapas');
   });
+
+  function openPlaceInMap(placeId) {
+    const found = TRIP_DATA.places.find(p => p.id === placeId);
+    if (found) {
+      currentPlace = found;
+      renderMapPlaces();
+      updateMapFrame();
+    }
+    switchTab('mapas', 'helpMapSection');
+  }
 
   function renderDestFilters() {
     const filters = [
@@ -484,21 +415,21 @@ document.addEventListener('DOMContentLoaded', () => {
       card.innerHTML = `
         <div class="hs-zone-photo">
           <img src="${art.image}" alt="${art.title}" loading="lazy" />
-          <span class="hs-zone-badge">${art.ribbon.toUpperCase()}</span>
+          <span class="hs-zone-badge">${art.ribbon}</span>
           <span class="hs-zone-sticker">${art.sticker}</span>
         </div>
         <div class="hs-zone-body">
           <div>
             <span class="hs-eyebrow-accent">${art.city}</span>
             <h3>${art.title}</h3>
-            <p class="hs-text-muted" style="font-size:0.94rem;">${art.desc}</p>
-            <div class="family-inline-comment" data-inline-say="${fc.text.replace(/"/g, '&quot;')}">
+            <p class="hs-text-muted">${art.desc}</p>
+            <div class="family-inline-comment" title="Tocar para escuchar">
               <div class="mini-fam-bubble">${getCharacterSVG(fc.charId)}</div>
               <span>${fc.text}</span>
             </div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="hs-action-btn bg-yellow-btn btn-audio">🎧 Crónica 20s</button>
+            <button class="hs-action-btn bg-yellow-btn btn-audio">🎧 Crónica 20 s</button>
             <button class="hs-action-btn bg-soft-btn btn-more">Ampliar y mapa →</button>
           </div>
         </div>
@@ -508,26 +439,255 @@ document.addEventListener('DOMContentLoaded', () => {
       card.querySelector('.btn-more').addEventListener('click', () => openArticleModal(art));
       card.querySelector('.family-inline-comment').addEventListener('click', (e) => {
         e.stopPropagation();
-        const txt = e.currentTarget.dataset.inlineSay;
-        triggerParentsLogoTalk(txt);
-        showToast(txt);
+        speak(fc.voice, 'es-ES', null, fc.text);
       });
       card.querySelector('.btn-audio').addEventListener('click', (e) => {
         e.stopPropagation();
-        speak(art.audioguide, 'es-ES', e.currentTarget);
+        speak(art.audioguide, 'es-ES', e.currentTarget, `Audioguía: ${art.city}`);
       });
       grid.appendChild(card);
     });
   }
 
-  // --- COMER ★ ---
+  // --- DECODIFICADOR CAFÉ ---
+  function renderCoffeeDecoder() {
+    const wrap = document.getElementById('coffeeButtons');
+    wrap.innerHTML = '';
+    TRIP_DATA.coffeeGuide.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = `coffee-hs-btn ${item.say === selectedCoffee.say ? 'active' : ''}`;
+      btn.textContent = `☕ ${item.want}`;
+      btn.addEventListener('click', () => {
+        SoundFX.click();
+        selectedCoffee = item;
+        document.getElementById('coffeeSay').textContent = `“${item.say}”`;
+        document.getElementById('coffeePhon').textContent = `Se pronuncia: ${item.phon}`;
+        document.getElementById('coffeeNote').textContent = item.note;
+        renderCoffeeDecoder();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+  document.getElementById('speakCoffeeBtn').addEventListener('click', (e) => {
+    speak(selectedCoffee.say, 'it-IT', e.currentTarget, `Italiano: ${selectedCoffee.say}`);
+  });
+
+  // =========================================================
+  // TAB 2: RUTA (PAGADO/POR PAGAR/LLEVAR + TONOLO + DÍA 4 CON RELOJ Y PLAN B)
+  // =========================================================
+  const stageCheerers = [
+    { id: 'victor', msg: 'Víctor aplaude esta etapa' },
+    { id: 'inma', msg: 'Inma celebra con vosotros' },
+    { id: 'valeria', msg: 'Valeria quiere foto aquí' },
+    { id: 'jorge', msg: 'Jorge brinda por esta etapa' },
+    { id: 'macarena', msg: '¡Toda la familia os espera en casa!' }
+  ];
+
+  function renderTonoloCardHTML() {
+    const t = TRIP_DATA.tonoloTribute;
+    return `
+      <span class="hs-eyebrow-accent" style="color:#AD1457;">🌸 ${t.badge}</span>
+      <h2 class="hs-title-dark" style="margin-bottom:8px;">${t.title}</h2>
+      <div style="margin-bottom:12px;">
+        <span class="hs-rating-pill">${t.rating}</span>
+      </div>
+      <p class="hs-text-dark" style="margin-bottom:14px;">${t.intro}</p>
+      <div class="tonolo-grid">
+        <div class="tonolo-info-box">
+          <strong>🍰 Qué pedir</strong>
+          ${t.whatToOrder}
+        </div>
+        <div class="tonolo-info-box">
+          <strong>⏰ Hora recomendada</strong>
+          ${t.recommendedTime}
+        </div>
+        <div class="tonolo-info-box" style="grid-column: 1 / -1;">
+          <strong>📍 Dirección exacta</strong>
+          ${t.address}
+        </div>
+      </div>
+      <p style="margin:0 0 16px; font-size:0.92rem;"><strong>Nota:</strong> ${t.note}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a href="${t.reviewsUrl}" target="_blank" rel="noopener" class="hs-action-btn bg-flame-btn">⭐ Abrir Tonolo en Google Maps ↗</a>
+        <button type="button" class="hs-action-btn bg-dark-btn btn-tonolo-map">🗺️ Ver en el mapa de Ayuda</button>
+      </div>
+    `;
+  }
+
+  function renderTimeline() {
+    const container = document.getElementById('missionsTimeline');
+    container.innerHTML = '';
+    TRIP_DATA.mainMissions.forEach((m, idx) => {
+      const isDone = stampedIds.has(m.id);
+      const cheer = stageCheerers[idx % stageCheerers.length];
+      const dayMeta = TRIP_DATA.daysOverview.find(d => d.dayKey === m.dayKey);
+
+      const moneyHTML = (m.showDaySummary && dayMeta) ? `
+        <div class="day-money-grid">
+          <div class="money-pill-box money-paid">
+            <strong>✅ Ya pagado</strong>
+            ${dayMeta.paid}
+          </div>
+          <div class="money-pill-box money-paythere">
+            <strong>💳 Pagar allí</strong>
+            ${dayMeta.payThere}
+          </div>
+          <div class="money-pill-box money-carry">
+            <strong>🎒 Llevar a mano</strong>
+            ${dayMeta.carry}
+          </div>
+        </div>
+      ` : '';
+
+      const item = document.createElement('article');
+      item.className = `hs-stage-item ${isDone ? 'done' : ''}`;
+      item.innerHTML = `
+        <div class="hs-stage-head">
+          <span class="hs-stage-day">Etapa ${idx + 1} · ${m.day}</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${isDone ? `<span class="couple-mini-seal"><span class="chip-mini-holder" style="width:24px;height:24px;">${getCharacterSVG(cheer.id)}</span> ${cheer.msg}</span>` : ''}
+            <button class="hs-action-btn ${isDone ? 'bg-dark-btn' : 'bg-yellow-btn'}" data-stamp-id="${m.id}" style="padding:8px 16px; font-size:0.88rem;">
+              ${isDone ? `✓ ${m.stampText}` : 'Marcar completada'}
+            </button>
+          </div>
+        </div>
+        <h3 style="font-family:var(--font-display); font-size:1.3rem; margin:0 0 6px;">${m.title}</h3>
+        <p style="margin:0;">${m.desc}</p>
+        ${moneyHTML}
+        <div class="hs-tip-callout"><strong>💡 Recomendación:</strong> ${m.tip}</div>
+      `;
+      container.appendChild(item);
+    });
+
+    document.getElementById('stampsCount').textContent = `${stampedIds.size} / ${TRIP_DATA.mainMissions.length}`;
+    const routeHostMsg = document.getElementById('routeHostMsg');
+    if (stampedIds.size === 0) {
+      routeHostMsg.textContent = 'En cada día veréis claro qué está ya pagado, qué se paga allí y qué llevar a mano.';
+    } else if (stampedIds.size === TRIP_DATA.mainMissions.length) {
+      routeHostMsg.textContent = '🎉 ¡Todas las etapas completadas! Toda la familia os espera con los brazos abiertos.';
+    } else {
+      routeHostMsg.textContent = `¡Ya lleváis ${stampedIds.size} de ${TRIP_DATA.mainMissions.length} etapas completadas!`;
+    }
+
+    container.querySelectorAll('[data-stamp-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.stampId;
+        if (stampedIds.has(id)) {
+          stampedIds.delete(id);
+          SoundFX.click();
+        } else {
+          stampedIds.add(id);
+          SoundFX.stamp();
+          showSingleNotice('🎉 ¡Etapa marcada como completada!', 2800);
+        }
+        localStorage.setItem(STAMPS_KEY, JSON.stringify([...stampedIds]));
+        renderTimeline();
+      });
+    });
+
+    // Bloque propio Homenaje a Rosa (Tonolo) en Día 4
+    const tonoloBlock = document.getElementById('tonoloRouteBlock');
+    tonoloBlock.innerHTML = renderTonoloCardHTML();
+    tonoloBlock.querySelector('.btn-tonolo-map')?.addEventListener('click', () => openPlaceInMap('tonolo'));
+
+    // Bloque Día 4 con reloj + Plan B
+    const clockBlock = document.getElementById('day4ClockBlock');
+    clockBlock.innerHTML = `
+      <span class="hs-eyebrow-accent">Día 4 · Jueves 14 enero · Horario clave</span>
+      <h2 class="hs-title-dark">Día 4 con reloj (sin perder el vuelo)</h2>
+      <p class="hs-text-muted">Una única línea de tiempo desde que salís del hotel en Liubliana hasta embarcar en Treviso:</p>
+
+      <div class="clock-timeline">
+        ${TRIP_DATA.day4Timeline.map(step => `
+          <div class="clock-step step-${step.highlight}">
+            <span class="clock-time-badge">⏰ ${step.time}</span>
+            <h4>${step.label}</h4>
+            <p>${step.detail}</p>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="plan-b-box">
+        <h3>🚨 Plan B si perdéis algún autobús</h3>
+        ${TRIP_DATA.day4PlanB.map(pb => `
+          <div class="plan-b-item">
+            <strong>${pb.title}</strong>
+            <div>${pb.text}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  // =========================================================
+  // TAB 3: VUELOS Y HOTELES (PRIVACIDAD PROTEGIDA)
+  // =========================================================
+  function renderVouchers() {
+    document.getElementById('flightsContainer').innerHTML = TRIP_DATA.flights.map(f => `
+      <article class="hs-voucher-card">
+        <div class="hs-voucher-top">
+          <span class="hs-eyebrow-accent" style="margin:0;">${f.badge}</span>
+          <span class="hs-confirmed-pill">✓ Reserva confirmada</span>
+        </div>
+        <h3 class="hs-title-dark" style="font-size:1.45rem;">${f.fromCity} (${f.fromCode}) ✈ ${f.toCity} (${f.toCode})</h3>
+        <div class="hs-detail-row"><span>Vuelo</span><strong>${f.flightNumber}</strong></div>
+        <div class="hs-detail-row"><span>Estado</span><strong>${f.statusText}</strong></div>
+        <div class="hs-detail-row"><span>Equipaje incluido</span><strong>${f.baggage}</strong></div>
+        <div class="hs-tip-callout" style="background:#F1EAFC;">
+          <strong>🔒 Datos privados:</strong> ${f.privacyNote}
+        </div>
+        ${f.warning ? `<div class="hs-tip-callout" style="background:#FFF3DE; border-left:4px solid #C25E00;"><strong>⚠️ Importante:</strong> ${f.warning}</div>` : ''}
+      </article>
+    `).join('');
+
+    document.getElementById('hotelsContainer').innerHTML = TRIP_DATA.hotels.map(h => `
+      <article class="hs-voucher-card">
+        <div class="hs-voucher-top">
+          <span class="hs-eyebrow-accent" style="margin:0;">${h.badge}</span>
+          <span class="hs-confirmed-pill">✓ Reserva confirmada</span>
+        </div>
+        <h3 class="hs-title-dark" style="font-size:1.5rem;">${h.name}</h3>
+        <div style="margin-bottom:10px;"><span class="hs-rating-pill">${h.ratingBadge}</span></div>
+        <p style="margin:0 0 12px;">${h.aboutPlace}</p>
+
+        <div class="hs-tip-callout" style="background:#E8F8F0; margin-bottom:14px;">
+          <strong>⭐ Qué dicen las reseñas:</strong> ${h.whatReviewsSay}
+        </div>
+
+        <div class="hs-detail-row"><span>Estado</span><strong>${h.statusText}</strong></div>
+        <div class="hs-detail-row"><span>Dirección</span><strong>${h.address}</strong></div>
+        <div class="hs-detail-row"><span>Contacto</span><strong>${h.phone}</strong></div>
+        <div class="hs-detail-row"><span>Horarios</span><strong>Entrada: ${h.checkin}<br>Salida: ${h.checkout}</strong></div>
+        <div class="hs-detail-row"><span>Habitación</span><strong>${h.room}</strong></div>
+
+        <div class="hs-tip-callout">
+          <strong>🔑 Indicaciones prácticas al llegar:</strong>
+          <ul style="margin:6px 0 0; padding-left:20px;">${h.notes.map(n => `<li>${n}</li>`).join('')}</ul>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+          <a href="${h.reviewsUrl}" target="_blank" rel="noopener" class="hs-action-btn bg-yellow-btn">⭐ Ver reseñas en Google Maps ↗</a>
+          <a href="${h.hotelWebUrl}" target="_blank" rel="noopener" class="hs-action-btn bg-soft-btn">🏨 Ver ficha del hotel ↗</a>
+          <button class="hs-action-btn bg-flame-btn copy-btn" data-copy="${h.address}">📋 Copiar dirección</button>
+        </div>
+      </article>
+    `).join('');
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copy));
+    });
+  }
+
+  // =========================================================
+  // TAB 4: COMER (CON SPOTLIGHT DE TONOLO + FAVORITOS)
+  // =========================================================
   function renderFoodSection() {
     document.getElementById('favFoodCount').textContent = favFoodNames.size;
     const momFoodMsg = document.getElementById('momFoodReaction');
     if (favFoodNames.size === 0) {
-      momFoodMsg.innerHTML = 'Pulsad <strong>"⭐ Ver reseñas y fotos"</strong> para abrir Google Maps o guardad vuestros preferidos con <strong>♥</strong>.';
+      momFoodMsg.innerHTML = 'Pulsad <strong>«Ver reseñas en Google Maps»</strong> o guardad vuestros preferidos con <strong>♥</strong>.';
     } else {
-      momFoodMsg.innerHTML = `<strong>💙 ¡Rosa e Inma ya llevan ${favFoodNames.size} ${favFoodNames.size === 1 ? 'sitio fichado' : 'sitios fichados'}!</strong> Podéis filtrarlos en "♥ Favoritos".`;
+      momFoodMsg.innerHTML = `<strong>¡Ya lleváis ${favFoodNames.size} ${favFoodNames.size === 1 ? 'sitio guardado' : 'sitios guardados'}!</strong> Podéis verlos juntos en «♥ Favoritos».`;
     }
 
     const filters = [
@@ -551,6 +711,15 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    // Bloque destacado Homenaje a Rosa (Tonolo) cuando se ve Venecia o Todos
+    const spotlight = document.getElementById('tonoloComerSpotlight');
+    if (currentFoodFilter === 'all' || currentFoodFilter === 'venecia') {
+      spotlight.innerHTML = `<article class="hs-block tonolo-tribute-block" style="box-shadow:none;">${renderTonoloCardHTML()}</article>`;
+      spotlight.querySelector('.btn-tonolo-map')?.addEventListener('click', () => openPlaceInMap('tonolo'));
+    } else {
+      spotlight.innerHTML = '';
+    }
+
     let list = TRIP_DATA.gastronomy;
     if (currentFoodFilter === 'favs') {
       list = list.filter(item => favFoodNames.has(item.name));
@@ -560,7 +729,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const container = document.getElementById('foodContainer');
     if (list.length === 0) {
-      container.innerHTML = `<div class="hs-notice">Todavía no habéis marcado ningún sitio con ♥. Pulsad el corazón en los cafés o restaurantes que más le gusten a Mamá.</div>`;
+      container.innerHTML = `<div class="hs-notice">Todavía no habéis marcado ningún sitio con ♥. Pulsad el corazón en los cafés o restaurantes que más os gusten.</div>`;
       return;
     }
 
@@ -573,10 +742,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <div>
             <div class="hs-food-top">
               <div>
-                <span class="hs-eyebrow-accent">${item.dayLabel.toUpperCase()} · ${item.type}</span>
-                <h3 style="font-family:var(--font-display); font-size:1.35rem; margin:2px 0 8px;">${item.name}</h3>
+                <span class="hs-eyebrow-accent">${item.dayLabel} · ${item.type}</span>
+                <h3 style="font-family:var(--font-display); font-size:1.3rem; margin:2px 0 8px;">${item.name}</h3>
               </div>
-              <button class="hs-heart-btn ${isFav ? 'active' : ''}" data-fav-name="${item.name}" title="Guardar en favoritos">
+              <button class="hs-heart-btn ${isFav ? 'active' : ''}" data-fav-name="${item.name}" aria-label="Guardar ${item.name} en favoritos" title="Guardar en favoritos">
                 ${isFav ? '♥' : '♡'}
               </button>
             </div>
@@ -584,19 +753,19 @@ document.addEventListener('DOMContentLoaded', () => {
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; align-items:center;">
               <span class="hs-rating-pill">${item.rating} · ${item.reviewsCount}</span>
               <span class="hs-dist-pill">📍 ${item.distance}</span>
-              ${isFav ? `<span class="couple-mini-seal"><span class="chip-mini-holder" style="width:22px;height:22px;">${getCharacterSVG('rosa')}</span> Elegido por Mamá</span>` : ''}
+              ${isFav ? `<span class="couple-mini-seal"><span class="chip-mini-holder" style="width:24px;height:24px;">${getCharacterSVG('rosa')}</span> Favorito de Rosa</span>` : ''}
             </div>
 
-            <p style="margin:0; font-size:0.93rem;">${item.whyMomLovesIt}</p>
+            <p style="margin:0;">${item.whyMomLovesIt}</p>
 
             <div class="hs-tip-callout" style="display:flex; align-items:center; gap:10px;">
-              <span class="chip-mini-holder" style="width:32px;height:32px;background:#FFF;flex-shrink:0;">${getCharacterSVG(approverId)}</span>
-              <div><strong>🍽️ Qué pedir aquí:</strong> ${item.mustOrder}</div>
+              <span class="chip-mini-holder" style="width:34px;height:34px;background:#FFF;flex-shrink:0;">${getCharacterSVG(approverId)}</span>
+              <div><strong>🍽️ Qué pedir:</strong> ${item.mustOrder}</div>
             </div>
           </div>
 
           <a href="${item.reviewsUrl}" target="_blank" rel="noopener" class="hs-action-btn bg-flame-btn">
-            ⭐ Ver reseñas y fotos en Google Maps ↗
+            ⭐ Ver reseñas en Google Maps ↗
           </a>
         </article>
       `;
@@ -611,7 +780,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           favFoodNames.add(name);
           SoundFX.copy();
-          triggerParentsLogoTalk(`💙 Rosa: "¡Apuntado ${name}! Tiene unas reseñas buenísimas."`);
+          showSingleNotice(`♥ Guardado en favoritos: ${name}`, 2800);
         }
         localStorage.setItem(FAV_FOOD_KEY, JSON.stringify([...favFoodNames]));
         renderFoodSection();
@@ -619,167 +788,44 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- DECODIFICADOR CAFÉ ---
-  function renderCoffeeDecoder() {
-    const wrap = document.getElementById('coffeeButtons');
-    wrap.innerHTML = '';
-    TRIP_DATA.coffeeGuide.forEach(item => {
-      const btn = document.createElement('button');
-      btn.className = `coffee-hs-btn ${item.say === selectedCoffee.say ? 'active' : ''}`;
-      btn.textContent = `☕ ${item.want}`;
-      btn.addEventListener('click', () => {
-        SoundFX.click();
-        selectedCoffee = item;
-        document.getElementById('coffeeSay').textContent = `"${item.say}"`;
-        document.getElementById('coffeePhon').textContent = `Se pronuncia: ${item.phon}`;
-        document.getElementById('coffeeNote').textContent = item.note;
-        renderCoffeeDecoder();
-      });
-      wrap.appendChild(btn);
-    });
-  }
-  document.getElementById('speakCoffeeBtn').addEventListener('click', (e) => {
-    speak(selectedCoffee.say, 'it-IT', e.currentTarget);
+  // =========================================================
+  // TAB 5: AYUDA (EMERGENCIAS · TRADUCTOR · MAPA CON CARGA · ASISTENTE)
+  // =========================================================
+  const mapFrame = document.getElementById('embeddedMapFrame');
+  const mapOverlay = document.getElementById('mapLoadingOverlay');
+  let mapFallbackTimer = null;
+
+  mapFrame.addEventListener('load', () => {
+    clearTimeout(mapFallbackTimer);
+    mapOverlay.classList.add('hidden');
   });
 
-  // --- RUTA 4 DÍAS (SIN CHECKLIST, CON ÁNIMOS DE CADA MIEMBRO DE LA FAMILIA) ---
-  const stageCheerers = [
-    { id: 'victor', msg: '🔴 Víctor aplaude esta etapa' },
-    { id: 'inma', msg: '💜 Inma celebra con vosotros' },
-    { id: 'valeria', msg: '🌸 Valeria quiere foto aquí' },
-    { id: 'jorge', msg: '💙 Jorge brinda por esta etapa' },
-    { id: 'ana', msg: '💚 Ana pide vídeo para el Reel' },
-    { id: 'macarena', msg: '🔴🔵 ¡Macarena os espera en casa!' }
-  ];
-
-  function renderTimeline() {
-    const container = document.getElementById('missionsTimeline');
-    container.innerHTML = '';
-    TRIP_DATA.mainMissions.forEach((m, idx) => {
-      const isDone = stampedIds.has(m.id);
-      const cheer = stageCheerers[idx % stageCheerers.length];
-      const item = document.createElement('article');
-      item.className = `hs-stage-item ${isDone ? 'done' : ''}`;
-      item.innerHTML = `
-        <div class="hs-stage-head">
-          <span class="hs-stage-day">ETAPA ${idx + 1} · ${m.day}</span>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            ${isDone ? `<span class="couple-mini-seal"><span class="chip-mini-holder" style="width:22px;height:22px;">${getCharacterSVG(cheer.id)}</span> ${cheer.msg}</span>` : ''}
-            <button class="hs-action-btn ${isDone ? 'bg-dark-btn' : 'bg-yellow-btn'}" data-stamp-id="${m.id}" style="padding:7px 16px; font-size:0.84rem;">
-              ${isDone ? `✓ ${m.stampText}` : 'Marcar completada'}
-            </button>
-          </div>
-        </div>
-        <h3 style="font-family:var(--font-display); font-size:1.35rem; margin:0 0 6px;">${m.title}</h3>
-        <p style="margin:0; font-size:0.95rem;">${m.desc}</p>
-        <div class="hs-tip-callout"><strong>💡 Recomendación:</strong> ${m.tip}</div>
-      `;
-      container.appendChild(item);
-    });
-
-    document.getElementById('stampsCount').textContent = `${stampedIds.size} / ${TRIP_DATA.mainMissions.length}`;
-    const routeHostMsg = document.getElementById('routeHostMsg');
-    if (stampedIds.size === 0) {
-      routeHostMsg.textContent = 'Día 1 Trieste · Día 2 Liubliana · Día 3 Lago Bled · Día 4 Venecia. ¡Marcad cada etapa y toda la familia irá saliendo a celebrarlo!';
-    } else if (stampedIds.size === TRIP_DATA.mainMissions.length) {
-      routeHostMsg.textContent = '🎉 ¡Las 6 etapas completadas! Toda la familia os espera con los brazos abiertos.';
-    } else {
-      routeHostMsg.textContent = `¡Ya lleváis ${stampedIds.size} de 6 etapas celebradas con toda la familia!`;
-    }
-
-    container.querySelectorAll('[data-stamp-id]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.stampId;
-        if (stampedIds.has(id)) {
-          stampedIds.delete(id);
-          SoundFX.click();
-        } else {
-          stampedIds.add(id);
-          SoundFX.stamp();
-          triggerParentsLogoTalk('🎉 ¡Toda la familia aplaude: otra etapa completada!');
-        }
-        localStorage.setItem(STAMPS_KEY, JSON.stringify([...stampedIds]));
-        renderTimeline();
-      });
-    });
-  }
-
-  // --- VUELOS Y HOTELES (CERO PRECIOS) ---
-  function renderVouchers() {
-    document.getElementById('flightsContainer').innerHTML = TRIP_DATA.flights.map(f => `
-      <article class="hs-voucher-card">
-        <div class="hs-voucher-top">
-          <span class="hs-eyebrow-accent" style="margin:0;">${f.badge}</span>
-          <span class="hs-gift-pill">🎁 Regalo de la familia</span>
-        </div>
-        <h3 class="hs-title-dark" style="font-size:1.55rem;">${f.fromCity} (${f.fromCode}) ✈ ${f.toCity} (${f.toCode})</h3>
-        <div class="hs-detail-row"><span>Vuelo</span><strong>${f.flightNumber}</strong></div>
-        <div class="hs-detail-row"><span>Pasajeros y asientos</span><strong>${f.passengers.join('<br>')}</strong></div>
-        <div class="hs-detail-row"><span>Equipaje incluido</span><strong>${f.baggage}</strong></div>
-        ${f.warning ? `<div class="hs-tip-callout" style="background:#FFF4E5;"><strong>⚠️ Importante:</strong> ${f.warning}</div>` : ''}
-        <div class="hs-copy-strip">
-          <div>
-            <small style="display:block; font-weight:700; color:var(--muted);">LOCALIZADOR DE RESERVA</small>
-            <span class="hs-loc-code">${f.bookingRef}</span>
-          </div>
-          <button class="hs-action-btn bg-flame-btn copy-btn" data-copy="${f.bookingRef}">Copiar código</button>
-        </div>
-      </article>
-    `).join('');
-
-    document.getElementById('hotelsContainer').innerHTML = TRIP_DATA.hotels.map(h => `
-      <article class="hs-voucher-card">
-        <div class="hs-voucher-top">
-          <span class="hs-eyebrow-accent" style="margin:0;">${h.badge}</span>
-          <span class="hs-rating-pill">${h.ratingBadge}</span>
-        </div>
-        <h3 class="hs-title-dark" style="font-size:1.6rem;">${h.name}</h3>
-        <p style="margin:0 0 12px;">${h.aboutPlace}</p>
-
-        <div class="hs-tip-callout" style="background:#E8F8F0; margin-bottom:14px;">
-          <strong>⭐ Qué dicen las reseñas:</strong> ${h.whatReviewsSay}
-        </div>
-
-        <div class="hs-detail-row"><span>Dirección</span><strong>${h.address}</strong></div>
-        <div class="hs-detail-row"><span>Contacto</span><strong>${h.phone}</strong></div>
-        <div class="hs-detail-row"><span>Referencia</span><strong>${h.bookingRef}</strong></div>
-        <div class="hs-detail-row"><span>Horarios</span><strong>Entrada: ${h.checkin}<br>Salida: ${h.checkout}</strong></div>
-        <div class="hs-detail-row"><span>Habitación</span><strong>${h.room}</strong></div>
-
-        <div class="hs-tip-callout">
-          <strong>🔑 Indicaciones prácticas al llegar:</strong>
-          <ul style="margin:6px 0 0; padding-left:18px;">${h.notes.map(n => `<li>${n}</li>`).join('')}</ul>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
-          <a href="${h.reviewsUrl}" target="_blank" rel="noopener" class="hs-action-btn bg-yellow-btn">⭐ Leer reseñas en Google Maps ↗</a>
-          <a href="${h.hotelWebUrl}" target="_blank" rel="noopener" class="hs-action-btn bg-soft-btn">🏨 Ver fotos y ficha del hotel ↗</a>
-          <button class="hs-action-btn bg-flame-btn copy-btn" data-copy="${h.address}">📋 Copiar dirección</button>
-        </div>
-      </article>
-    `).join('');
-
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', () => copyText(btn.dataset.copy));
-    });
-  }
-
-  // --- MAPAS Y CIVITATIS ---
   function updateMapFrame() {
-    const frame = document.getElementById('embeddedMapFrame');
     document.getElementById('placeTitle').textContent = currentPlace.name;
     document.getElementById('placeAddr').textContent = currentPlace.address;
+    document.getElementById('mapLoadingAddr').textContent = `${currentPlace.name} · ${currentPlace.address}`;
     document.getElementById('externalGoogleLink').href =
       `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(currentPlace.address)}`;
 
+    // Mostrar estado «Cargando mapa…» mientras carga el iframe
+    mapOverlay.classList.remove('hidden');
+    clearTimeout(mapFallbackTimer);
+    mapFallbackTimer = setTimeout(() => {
+      mapOverlay.classList.add('hidden');
+    }, 5500);
+
     if (currentMapProvider === 'google') {
-      frame.src = `https://maps.google.com/maps?q=${currentPlace.query}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      mapFrame.src = `https://maps.google.com/maps?q=${currentPlace.query}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
     } else {
       const d = 0.012;
       const bbox = `${currentPlace.lon - d},${currentPlace.lat - d},${currentPlace.lon + d},${currentPlace.lat + d}`;
-      frame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${currentPlace.lat},${currentPlace.lon}`;
+      mapFrame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${currentPlace.lat},${currentPlace.lon}`;
     }
   }
+
+  document.getElementById('copyPlaceAddrBtn').addEventListener('click', () => {
+    copyText(currentPlace.address);
+  });
 
   function renderMapPlaces() {
     const container = document.getElementById('mapPlacesContainer');
@@ -817,16 +863,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('civitatisContainer').innerHTML = TRIP_DATA.civitatis.map(c => `
       <article class="hs-subcard">
         <div>
-          <span class="hs-eyebrow-accent">${c.city.toUpperCase()}</span>
-          <h3 style="font-family:var(--font-display); font-size:1.3rem; margin:4px 0 8px;">${c.title}</h3>
-          <p class="hs-text-muted" style="font-size:0.93rem;">${c.desc}</p>
+          <span class="hs-eyebrow-accent">${c.city}</span>
+          <h3 style="font-family:var(--font-display); font-size:1.22rem; margin:4px 0 8px;">${c.title}</h3>
+          <p class="hs-text-muted">${c.desc}</p>
         </div>
         <a href="${c.url}" target="_blank" rel="noopener" class="hs-action-btn bg-yellow-btn">Ver en Civitatis ↗</a>
       </article>
     `).join('');
   }
 
-  // --- TRADUCTOR, SOS E IA ---
+  // --- TRADUCTOR ---
   const quickDict = {
     'hola': { it: 'Ciao / Buongiorno', sl: 'Živjo / Dober dan' },
     'gracias': { it: 'Grazie mille', sl: 'Hvala lepa' },
@@ -834,7 +880,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'la cuenta': { it: 'Il conto, per favore', sl: 'Račun, prosim' },
     'maleta': { it: 'Dove possiamo lasciare i bagagli?', sl: 'Kje lahko pustimo prtljago?' },
     'agua': { it: 'Acqua naturale, per favore', sl: 'Vodo, prosim' },
-    'baño': { it: 'Dov’è il bagno?', sl: 'Kje je stranišče?' },
+    'bano': { it: 'Dov’è il bagno?', sl: 'Kje je stranišče?' },
     'ascensor': { it: 'Dov’è l’ascensore?', sl: 'Kje je dvigalo?' },
     'tarjeta': { it: 'Paghiamo con carta', sl: 'Ali lahko s kartico?' },
     'cafe': { it: 'Un capo in B, per favore', sl: 'Dve kavi, prosim' },
@@ -861,7 +907,7 @@ document.addEventListener('DOMContentLoaded', () => {
       outEl.textContent = found;
     } else {
       const langName = currentLang === 'it' ? 'Italiano' : 'Esloveno';
-      outEl.innerHTML = `"${raw}" → <a href="https://translate.google.com/?sl=es&tl=${currentLang}&text=${encodeURIComponent(raw)}&op=translate" target="_blank" rel="noopener" style="color:var(--flame); text-decoration:underline;">Abrir traducción al ${langName} ↗</a>`;
+      outEl.innerHTML = `"${raw}" → <a href="https://translate.google.com/?sl=es&tl=${currentLang}&text=${encodeURIComponent(raw)}&op=translate" target="_blank" rel="noopener" style="color:var(--flame-text); text-decoration:underline;">Abrir traducción al ${langName} ↗</a>`;
     }
   }
 
@@ -872,7 +918,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('speakTranslatedBtn').addEventListener('click', (e) => {
     const txt = document.getElementById('translatedText').textContent;
     if (txt && !txt.includes('Tocad cualquier frase')) {
-      speak(txt, currentLang === 'it' ? 'it-IT' : 'sl-SI', e.currentTarget);
+      speak(txt, currentLang === 'it' ? 'it-IT' : 'sl-SI', e.currentTarget, txt);
     }
   });
 
@@ -898,18 +944,21 @@ document.addEventListener('DOMContentLoaded', () => {
       <article class="hs-subcard">
         <div>
           <span class="hs-eyebrow-accent">${p.es}</span>
-          <h3 style="font-family:var(--font-display); font-size:1.3rem; margin:4px 0;">${p.target}</h3>
-          <span style="font-size:0.85rem; color:var(--muted);">Se dice: <strong>${p.phon}</strong></span>
+          <h3 style="font-family:var(--font-display); font-size:1.25rem; margin:4px 0;">${p.target}</h3>
+          <span style="font-size:0.9rem; color:var(--muted);">Se dice: <strong>${p.phon}</strong></span>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button class="hs-action-btn bg-flame-btn speak-p" data-idx="${idx}" style="padding:8px 14px; font-size:0.84rem;">🔊 Escuchar</button>
-          <button class="hs-action-btn bg-soft-btn copy-p" data-text="${p.target}" style="padding:8px 14px; font-size:0.84rem;">Copiar</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="hs-action-btn bg-flame-btn speak-p" data-idx="${idx}" style="padding:9px 15px; font-size:0.88rem;">🔊 Escuchar</button>
+          <button class="hs-action-btn bg-soft-btn copy-p" data-text="${p.target}" style="padding:9px 15px; font-size:0.88rem;">Copiar</button>
         </div>
       </article>
     `).join('');
 
     pWrap.querySelectorAll('.speak-p').forEach(b => {
-      b.addEventListener('click', (e) => speak(filtered[b.dataset.idx].target, currentLang === 'it' ? 'it-IT' : 'sl-SI', e.currentTarget));
+      b.addEventListener('click', (e) => {
+        const phrase = filtered[b.dataset.idx].target;
+        speak(phrase, currentLang === 'it' ? 'it-IT' : 'sl-SI', e.currentTarget, phrase);
+      });
     });
     pWrap.querySelectorAll('.copy-p').forEach(b => {
       b.addEventListener('click', () => copyText(b.dataset.text));
@@ -937,45 +986,42 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('emergencyContainer').innerHTML = TRIP_DATA.emergencies.map(e => `
       <article class="hs-subcard">
         <div>
-          <span class="hs-eyebrow-accent">${e.ribbon.toUpperCase()}</span>
-          <div style="font-family:var(--font-display); font-size:1.75rem; font-weight:900; color:var(--flame); margin:2px 0;">${e.number}</div>
+          <span class="hs-eyebrow-accent">${e.ribbon}</span>
+          <div style="font-family:var(--font-display); font-size:1.55rem; font-weight:900; color:var(--flame-text); margin:2px 0;">${e.number}</div>
           <h3 style="margin:0 0 6px; font-size:1.05rem;">${e.title}</h3>
-          <p class="hs-text-muted" style="font-size:0.9rem;">${e.desc}</p>
+          <p class="hs-text-muted">${e.desc}</p>
         </div>
         ${e.tel ? `<a href="tel:${e.tel}" class="hs-action-btn bg-flame-btn">📞 Llamar ahora</a>` : ''}
       </article>
     `).join('');
   }
 
-  // --- CONSERJE IA ---
+  // --- ASISTENTE DEL VIAJE (PRIVACIDAD PROTEGIDA: SIN LOCALIZADORES NI ASIENTOS) ---
   function getBotReply(query) {
     const q = query.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
+    if (q.includes('tonolo') || q.includes('homenaje') || q.includes('pasteleria')) {
+      return '<strong>🌸 Homenaje a Rosa · Pasticceria Tonolo (4.8★):</strong><br>• <strong>Dirección:</strong> Calle S. Pantalon 3764, Dorsoduro (a 10 min andando desde Piazzale Roma).<br>• <strong>Qué pedir:</strong> Espresso o cappuccino con <em>fritole</em> venecianas, milhojas de crema o <em>bignè</em>.<br>• <strong>Hora recomendada:</strong> 12:20 – 13:15 (justo al dejar las maletas) o a las 16:30 de merienda.';
+    }
+    if (q.includes('pagado') || q.includes('pagar') || q.includes('dinero') || q.includes('efectivo')) {
+      return '<strong>💳 Qué está pagado y qué se paga allí:</strong><br>• <strong>Ya pagado:</strong> Los dos vuelos (con prioridad y 2 maletas de mano) y los dos hoteles (Trieste y Liubliana).<br>• <strong>Pagar allí:</strong> Tren de Trieste (~5 €), buses entre ciudades/Bled (~10–15 €), consigna en Venecia (~7–10 €), Vaporetto (~9,50 €), bus ATVO a Treviso (~12 €), tasas turísticas y comidas.';
+    }
+    if (q.includes('reloj') || q.includes('plan b') || q.includes('dia 4') || q.includes('venecia') || q.includes('treviso') || q.includes('consigna')) {
+      return '<strong>⏰ Reloj del Día 4 (Venecia → Treviso):</strong><br>• 08:00–08:30 Salir del hotel → 09:00 bus a Venecia.<br>• 12:00 Dejar maletas en Piazzale Roma → 12:20 Homenaje a Rosa en <strong>Tonolo</strong>.<br>• <strong>17:30 Hora límite</strong> para volver a Piazzale Roma y recoger maletas.<br>• <strong>18:00 Último bus cómodo</strong> ATVO a Treviso (vuelo 21:15).<br>• <strong>Plan B:</strong> Si perdéis el ATVO, hay tren desde Santa Lucia a Treviso Centrale + taxi (10 min), o taxi directo desde Piazzale Roma (~35–40 min).';
+    }
     if (q.includes('bled')) {
-      return '<strong>🏞️ Día 3 · Lago Bled:</strong> Desde la estación central de autobuses de Liubliana salen autobuses directos que tardan solo <strong>50 minutos</strong>. No os perdáis la tarta original <em>Kremšnita</em> en <strong>Kavarna Park (4.5★)</strong> ni comer en <strong>Oštarija Peglez’n (4.6★)</strong>.';
+      return '<strong>🏞️ Día 3 · Lago Bled:</strong> Autobús directo desde la estación central de Liubliana (~50 min, ~12 € ida/vuelta). No os perdáis la tarta <em>Kremšnita</em> en <strong>Kavarna Park (4.5★)</strong> ni comer en <strong>Oštarija Peglez’n (4.6★)</strong>.';
     }
-    if (q.includes('venecia') || q.includes('consigna') || (q.includes('maleta') && q.includes('dia 4')) || q.includes('piazzale')) {
-      return '<strong>🎭 Día 4 · Venecia y maletas:</strong> Al llegar desde Liubliana a <strong>Piazzale Roma</strong>, tenéis consignas vigiladas allí mismo (<em>Kipoint / Stow Your Bags</em>). Luego coged el barco <strong>Vaporetto Línea 1</strong> por el Gran Canal hasta Rialto y San Marcos. Sobre las 17:45 recogéis las maletas en Piazzale Roma y allí mismo sale el bus directo <strong>ATVO</strong> al aeropuerto de Treviso (~45 min).';
+    if (q.includes('vuelo') || q.includes('avion') || q.includes('asiento') || q.includes('localizador')) {
+      return '<strong>✈️ Vuelos (Reserva confirmada):</strong><br>• <strong>Ida (Lun 11 ene):</strong> Valencia 09:20 → Trieste 11:35 (FR 617).<br>• <strong>Regreso (Jue 14 ene):</strong> Venecia-Treviso 21:15 → Valencia 23:25 (FR 7267).<br>Por privacidad, los localizadores y números de asiento están en vuestra <strong>carpeta privada / papel</strong>.';
     }
-    if (q.includes('treviso') || q.includes('tsf')) {
-      return '<strong>🚌 De Venecia al Aeropuerto de Treviso (TSF):</strong> Desde <strong>Piazzale Roma</strong> sale el autobús directo <strong>ATVO Treviso Airport Bus Express</strong> (~45–50 minutos). Como el vuelo sale a las 21:15, tomando el bus sobre las 18:00 iréis con total tranquilidad.';
-    }
-    if (q.includes('restaurante') || q.includes('comer') || q.includes('resena') || q.includes('bar') || q.includes('cafeteria')) {
-      return '<strong>⭐ Favoritos en reseñas (con enlaces en la pestaña "Comer ★"):</strong><br>• <strong>Trieste:</strong> Caffè San Marco (4.6★), Buffet da Pepi (4.5★) y Hostaria Malcanton (4.6★).<br>• <strong>Liubliana:</strong> Slovenska Hiša Figovec (4.6★, a 2 min del hotel), Julija (4.6★) y Cacao (4.6★).<br>• <strong>Lago Bled:</strong> Kavarna Park (4.5★) y Oštarija Peglez’n (4.6★).<br>• <strong>Venecia:</strong> Pasticceria Tonolo (4.8★), Osteria Al Squero (4.7★) y Trattoria Al Gazzettino (4.6★).';
-    }
-    if (q.includes('apellido') || q.includes('error') || q.includes('lopez')) {
-      return '<strong>⚠️ Nota Vuelo de Vuelta (FR7267):</strong> En el billete de papá figura <em>"Francisco Javier Roig López"</em> en lugar de <em>Roig Panach</em>. Tenedlo presente en Venecia-Treviso (localizador <strong>TZM3GI</strong>).';
-    }
-    if (q.includes('vuelo') || q.includes('avion') || q.includes('asiento')) {
-      return '<strong>✈️ Vuelo de Ida (Lun 11 ene):</strong> Valencia 09:20 → Trieste 11:35 · FR 617 · Localizador <strong>IVL2GL</strong> · Asientos 23E y 23F.<br><strong>✈️ Vuelo de Regreso (Jue 14 ene):</strong> Venecia-Treviso 21:15 → Valencia 23:25 · FR7267 · Localizador <strong>TZM3GI</strong>.<br>Ambos con <strong>Embarque Prioritario y 2 piezas de mano</strong>.';
-    }
-    if (q.includes('puerta') || q.includes('abrimos') || q.includes('entrar') || q.includes('escalon') || (q.includes('trieste') && q.includes('hotel')) || q.includes('forvm')) {
-      return '<strong>🔑 Hotel en Trieste (FORVM bijoux ROOMS · Via Valdirivo 30 · 4.6★):</strong><br>• Pulsad el <strong>botón de desbloqueo del portero exterior</strong> junto al nombre del hotel.<br>• Hay <strong>7 escalones</strong> antes del ascensor.<br>• Booking: <strong>6387190112</strong>. En recepción solo tarjeta (no efectivo).';
+    if (q.includes('puerta') || q.includes('abrimos') || q.includes('escalon') || (q.includes('trieste') && q.includes('hotel')) || q.includes('forvm')) {
+      return '<strong>🔑 Hotel Trieste (FORVM bijoux ROOMS · Via Valdirivo 30):</strong><br>• Reserva confirmada (localizador y PIN en carpeta privada).<br>• Pulsad el <strong>botón exterior del portero</strong> junto al nombre del hotel.<br>• Hay <strong>7 escalones</strong> antes del ascensor y en recepción solo aceptan tarjeta.';
     }
     if (q.includes('liubliana') && (q.includes('hotel') || q.includes('occidental') || q.includes('barcelo'))) {
-      return '<strong>🏨 Hotel en Liubliana (Occidental Ljubljana 4★ Barceló · Slovenska cesta 16 · 9.0/10):</strong><br>• 2 noches (12 al 14 de enero), base para Liubliana y el Lago Bled.<br>• Revisad la <strong>app de Barceló</strong> para el localizador y llevad la <strong>misma tarjeta física</strong> de la reserva.';
+      return '<strong>🏨 Hotel Liubliana (Occidental Ljubljana 4★ · Slovenska cesta 16):</strong><br>• Reserva confirmada para 2 noches (12 al 14 enero).<br>• Llevad la <strong>misma tarjeta física</strong> usada en la reserva y el código en la app de Barceló o en papel.';
     }
-    return '¡Preguntadme lo que queráis! Tengo toda la información de <strong>Día 1 Trieste</strong>, <strong>Día 2 Liubliana</strong>, <strong>Día 3 Lago Bled</strong>, <strong>Día 4 Venecia (maletas y bus a Treviso)</strong> y los <strong>sitios con mejores reseñas</strong>.';
+    return '¡Preguntadme lo que necesitéis! Puedo ayudaros con el <strong>reloj y Plan B del Día 4</strong>, <strong>Pasticceria Tonolo</strong>, <strong>qué está pagado y qué se paga allí</strong>, el <strong>Lago Bled</strong> o cómo entrar a los <strong>hoteles</strong>.';
   }
 
   function appendChat(text, isUser) {
@@ -1007,17 +1053,15 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => handleUserQuestion(btn.dataset.q));
   });
 
-  // Eventos de clic en los monigotes de las bandas parallax y encabezados
-  document.querySelectorAll('[data-char-say]').forEach(el => {
+  // Clic en monigotes de bandas parallax / encabezados: solo reproducir voz + 1 aviso breve cerrable
+  document.querySelectorAll('[data-voice]').forEach(el => {
     el.addEventListener('click', () => {
-      triggerParentsLogoTalk(el.dataset.charSay);
-      showToast(el.dataset.charSay);
+      speak(el.dataset.voice, 'es-ES', null, el.dataset.label || 'Escuchando mensaje familiar');
     });
   });
 
   // --- INIT ---
-  mountStaticCharacterSlots();
-  updateFloatingCameo(false);
+  mountCharacters();
   renderDaysOverview();
   renderDestFilters();
   renderArticles();

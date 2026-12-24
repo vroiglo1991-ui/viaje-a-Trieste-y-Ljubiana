@@ -1,33 +1,118 @@
 const TRIP_DATA = {
-  // RESUMEN EXPLICATIVO DE LOS 4 LUGARES (PARA ENTENDER CADA DÍA DE UN VISTAZO)
+  // RESUMEN DE LOS 4 DÍAS (CON ESTADO CLARO: YA PAGADO / PAGAR ALLÍ / LLEVAR)
   daysOverview: [
     {
-      dayNum: 'Día 1 · Lun 11 Ene',
+      dayKey: 'trieste',
+      dayNum: 'Día 1 · Lun 11 ene',
       place: 'Trieste (Italia)',
-      theme: 'theme-sand',
-      pill: 'bg-pink',
-      summary: 'Antiguo gran puerto del Imperio Austrohúngaro: parece un pedazo de Viena colocado frente al mar Adriático. Es una ciudad señorial, completamente llana, sin agobios turísticos y considerada la capital histórica del café en Italia.'
+      summary: 'Antiguo gran puerto del Imperio Austrohúngaro frente al Adriático: elegante, completamente llano, sin agobios turísticos y capital histórica del café en Italia.',
+      paid: 'Vuelo ida Valencia–Trieste (prioridad + 2 maletas de mano cada uno) y 1 noche en FORVM bijoux ROOMS.',
+      payThere: 'Tren aeropuerto → Trieste Centrale (~5 €/pers.), cafés, comidas y tasa turística del hotel (solo tarjeta).',
+      carry: 'DNI o Pasaporte, Tarjeta Sanitaria Europea, tarjeta bancaria física y vuestra carpeta privada con los billetes.'
     },
     {
-      dayNum: 'Día 2 · Mar 12 Ene',
+      dayKey: 'liubliana',
+      dayNum: 'Día 2 · Mar 12 ene',
       place: 'Liubliana (Eslovenia)',
-      theme: 'theme-pink',
-      pill: 'bg-sand',
-      summary: 'Una de las capitales más bonitas, seguras y cómodas de Europa. Su casco antiguo es 100% peatonal y gira alrededor de un río color esmeralda cruzado por puentes modernistas, cafés climatizados y un castillo con funicular de cristal.'
+      summary: 'Una de las capitales más cómodas y seguras de Europa: centro 100% peatonal junto a un río esmeralda, puentes modernistas, cafés calentitos y castillo con funicular de cristal.',
+      paid: 'Noche en Occidental Ljubljana 4★ (cadena Barceló).',
+      payThere: 'Autobús Trieste → Liubliana (~10–15 €/pers.), funicular del Castillo (opcional), comidas y tasa turística.',
+      carry: 'DNI o Pasaporte (cruce a Eslovenia), la misma tarjeta física usada en la reserva del hotel, abrigo y calzado cómodo.'
     },
     {
-      dayNum: 'Día 3 · Mié 13 Ene',
+      dayKey: 'bled',
+      dayNum: 'Día 3 · Mié 13 ene',
       place: 'Lago Bled (Alpes Eslovenos)',
-      theme: 'theme-green',
-      pill: 'bg-mustard',
-      summary: 'A solo 50 minutos de Liubliana os espera una postal alpina inolvidable: un lago glaciar con una pequeña isla en el centro, barcas tradicionales de madera, un castillo medieval sobre el acantilado y los Alpes nevados detrás.'
+      summary: 'A 50 minutos de Liubliana: lago glaciar con isla en el centro, barcas de madera Pletna, castillo sobre la roca y los Alpes nevados detrás.',
+      paid: 'Segunda noche en Occidental Ljubljana 4★.',
+      payThere: 'Bus ida y vuelta Liubliana ↔ Bled (~12 €/pers.) o excursión guiada, barca Pletna (opcional), comidas y tarta Kremšnita.',
+      carry: 'Abrigo térmico, guantes, gorro, calzado aislado de la humedad, tarjeta bancaria y algo de efectivo.'
     },
     {
-      dayNum: 'Día 4 · Jue 14 Ene',
-      place: 'Venecia y regreso por Treviso',
-      theme: 'theme-sand',
-      pill: 'bg-mustard',
-      summary: 'Como el vuelo sale a las 21:15 desde Venecia-Treviso, tenéis el día entero para pasear por Venecia en enero (tranquila y mágica), dejando las maletas en consigna en Piazzale Roma antes de tomar el autobús directo de 45 min al aeropuerto.'
+      dayKey: 'venecia',
+      dayNum: 'Día 4 · Jue 14 ene',
+      place: 'Venecia y vuelo por Treviso',
+      summary: 'Día completo en Venecia tranquila de enero, con Homenaje a Rosa en Pasticceria Tonolo, paseo por el Gran Canal y bus directo de 45 min al aeropuerto de Treviso.',
+      paid: 'Vuelo regreso Venecia-Treviso → Valencia (prioridad + 2 maletas de mano cada uno).',
+      payThere: 'Bus Liubliana → Venecia (si se compra aparte), consigna de maletas (~7–10 €/maleta), Vaporetto nº 1 (~9,50 €/viaje), comidas/Tonolo y bus ATVO a Treviso (~12 €/pers.).',
+      carry: 'DNI o Pasaporte, tarjeta bancaria, billete de regreso en papel/privado (revisar nota del apellido de Javier) y móvil cargado.'
+    }
+  ],
+
+  // BLOQUE PROPIO DEL DÍA 4: HOMENAJE A ROSA (TONOLO)
+  tonoloTribute: {
+    badge: 'Parada especial del Día 4',
+    title: 'Homenaje a Rosa · Pasticceria Tonolo',
+    rating: '★ 4.8 · +4.900 reseñas en Google',
+    intro: 'Si hay una parada pensada especialmente para Rosa, es esta pastelería artesanal de 1886 en el barrio tranquilo de Dorsoduro: la mejor valorada de toda Venecia por los propios venecianos.',
+    whatToOrder: 'Un espresso o cappuccino acompañado de fritole venecianas recién hechas (enero es plena temporada), milhojas de crema (millefoglie) o bignè de crema y pistacho.',
+    address: 'Calle S. Pantalon, 3764, Dorsoduro, 30123 Venezia (a solo 10 min andando desde Piazzale Roma)',
+    recommendedTime: '12:20 – 13:15 (nada más dejar las maletas en Piazzale Roma) o a las 16:30 de merienda tranquila antes de recoger el equipaje.',
+    note: 'Consejo: es una barra veneciana clásica con muchísimo encanto; el jueves 14 de enero abre con normalidad (solo cierran los lunes).',
+    reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Pasticceria+Tonolo+Calle+San+Pantalon+3764+Venezia',
+    mapPlaceId: 'tonolo'
+  },
+
+  // DÍA 4 CON RELOJ: LÍNEA DE TIEMPO ÚNICA + PLAN B
+  day4Timeline: [
+    {
+      time: '08:00 – 08:30',
+      label: 'Salir del hotel en Liubliana',
+      detail: 'Desayuno tranquilo, check-out en Occidental Ljubljana y paseo de 10 min (o taxi de 5 min) hasta la estación central de autobuses.',
+      highlight: 'normal'
+    },
+    {
+      time: '09:00 – 11:45',
+      label: 'Autobús Liubliana → Venecia (Piazzale Roma)',
+      detail: 'Trayecto directo de unas 2 h 45 min (FlixBus o GoOpti). Os deja justo en Piazzale Roma, la puerta de entrada a Venecia.',
+      highlight: 'normal'
+    },
+    {
+      time: '12:00',
+      label: 'Dejar las maletas en consigna',
+      detail: 'En el mismo Piazzale Roma (Kipoint o Stow Your Bags). Así paseáis por Venecia sin cargar peso.',
+      highlight: 'normal'
+    },
+    {
+      time: '12:20 – 13:15',
+      label: 'Homenaje a Rosa en Pasticceria Tonolo',
+      detail: 'A 10 min andando desde Piazzale Roma (Calle S. Pantalon, 3764). Café, fritole venecianas y milhojas en la pastelería 4.8★.',
+      highlight: 'special'
+    },
+    {
+      time: '13:30 – 17:00',
+      label: 'Gran Canal, Rialto, San Marcos y cicchetti',
+      detail: 'Subid al barco Vaporetto Línea 1 por todo el Gran Canal. Paseo sin prisas y tapitas en Cantina Do Spade u Osteria Al Squero.',
+      highlight: 'normal'
+    },
+    {
+      time: '17:30 · Hora límite',
+      label: 'Volver a Piazzale Roma y recoger maletas',
+      detail: 'Regresad con calma a Piazzale Roma antes de las 17:30 para recoger las maletas y situaros en la dársena del bus al aeropuerto.',
+      highlight: 'critical'
+    },
+    {
+      time: '18:00 · Último bus cómodo',
+      label: 'Autobús directo ATVO hacia Treviso (TSF)',
+      detail: 'Sale desde Piazzale Roma y tarda 45–50 min (llegada ~18:50 al aeropuerto). Margen máximo absoluto de salida: 18:30.',
+      highlight: 'critical'
+    },
+    {
+      time: '21:15 · Vuelo',
+      label: 'Vuelo Venecia-Treviso (TSF) → Valencia',
+      detail: 'Vuelo FR7267 con Embarque Prioritario y 2 piezas de mano. Aterrizaje en Valencia a las 23:25.',
+      highlight: 'flight'
+    }
+  ],
+
+  day4PlanB: [
+    {
+      title: 'Si perdéis el bus de la mañana (Liubliana → Venecia)',
+      text: 'No pasa nada: consultad el siguiente FlixBus en la misma estación o reservad un traslado puerta a puerta con GoOpti. Si se hace tarde, GoOpti os puede llevar directamente desde Liubliana hasta el aeropuerto de Treviso sin necesidad de entrar en Venecia.'
+    },
+    {
+      title: 'Si perdéis el bus ATVO en Venecia (hacia el aeropuerto de Treviso)',
+      text: 'Tenéis 3 salidas rápidas: (1) Siguiente bus ATVO o Barzi desde el mismo Piazzale Roma (salen cada 30–40 min). (2) Tren desde la estación Venezia Santa Lucia (a 5 min cruzando el puente) hasta Treviso Centrale (~30 min, salen cada 15–20 min) y allí taxi de 10 min al aeropuerto. (3) Taxi oficial directo desde Piazzale Roma al aeropuerto de Treviso (~35–40 min, unos 75–90 €): la opción salvavidas si vais justos de tiempo.'
     }
   ],
 
@@ -36,25 +121,25 @@ const TRIP_DATA = {
     {
       dayKey: 'trieste',
       num: '1.',
-      ribbon: 'día 1 · trieste',
+      ribbon: 'Día 1 · Trieste',
       city: 'Piazza Unità y Molo Audace',
-      kicker: 'LA MAYOR PLAZA ABIERTA AL MAR DE EUROPA',
+      kicker: 'La mayor plaza abierta al mar de Europa',
       title: 'Palacios imperiales frente al mar Adriático',
-      desc: 'Rodeada por tres lados de palacios neoclásicos dignos de Viena y abierta de par en par al mar en su cuarto lado. Justo enfrente nace el Molo Audace, una pasarela de piedra de 246 metros que se adentra sobre el agua.',
+      desc: 'Rodeada por tres lados de palacios neoclásicos dignos de Viena y abierta de par en par al mar en su cuarto lado. Justo enfrente nace el Molo Audace, una pasarela de piedra de 246 metros sobre el agua.',
       sticker: 'A 10 min en llano del hotel',
       image: 'assets/trieste-piazza.jpg',
-      walkTime: '10 min andando sin ninguna cuesta',
+      walkTime: '10 min andando sin cuestas',
       bestMoment: 'Al atardecer, cuando se encienden las luces azules del suelo y las fachadas.',
       audioguide: 'Estáis en Piazza Unità d’Italia, el salón principal de Trieste. Cuando Trieste era la salida al mar de Viena, levantaron estos palacios monumentales mirando al Adriático. Os recomendamos caminar despacio hasta el final del muelle Molo Audace para contemplar toda la ciudad iluminada desde el mar.',
-      tips: 'Detrás de la plaza está el antiguo Teatro Romano del siglo I, que se ve perfectamente desde la propia calle sin necesidad de hacer colas.',
+      tips: 'Detrás de la plaza está el antiguo Teatro Romano del siglo I, que se ve desde la propia calle sin hacer colas.',
       mapPlaceId: 'piazza'
     },
     {
       dayKey: 'trieste',
       num: '2.',
-      ribbon: 'día 1 · barrio hotel',
+      ribbon: 'Día 1 · Barrio del hotel',
       city: 'Canal Grande y Borgo Teresiano',
-      kicker: 'VUESTRO BARRIO EN TRIESTE',
+      kicker: 'Vuestro barrio en Trieste',
       title: 'Barcas en plena ciudad y cafés literarios de 1914',
       desc: 'Vuestro alojamiento está en el Borgo Teresiano, un barrio elegante de calles rectas y llanas trazado en el siglo XVIII alrededor de un canal navegable presidido por la iglesia de Sant’Antonio.',
       sticker: 'A 3 min de vuestra habitación',
@@ -62,17 +147,17 @@ const TRIP_DATA = {
       walkTime: '3 min andando de FORVM bijoux ROOMS',
       bestMoment: 'Por la mañana o a primera hora de la tarde, cruzando el puente de James Joyce.',
       audioguide: 'El Canal Grande de Trieste es el corazón del Borgo Teresiano, vuestro barrio. En el puente Rojo os encontraréis cara a cara con la estatua de bronce del escritor James Joyce. A pocas manzanas os espera el histórico Caffè San Marco, con mesas de mármol y aroma a café recién tostado.',
-      tips: 'Zona comodísima para cenar la primera noche cerca del hotel sin tener que caminar lejos.',
+      tips: 'Zona comodísima para cenar la primera noche cerca del hotel sin caminar lejos.',
       mapPlaceId: 'forvm'
     },
     {
       dayKey: 'liubliana',
       num: '3.',
-      ribbon: 'día 2 · liubliana',
+      ribbon: 'Día 2 · Liubliana',
       city: 'Puente Triple y Río Ljubljanica',
-      kicker: 'UN CASCO HISTÓRICO LIBRE DE COCHES',
-      title: 'Tres puentes en abanico y fachadas barrocas color pastel',
-      desc: 'El Puente Triple une la Plaza Prešeren (con su inconfundible iglesia rosa franciscana) con las callejuelas medievales al pie de la colina. Todo el centro es peatonal, llano y lleno de vida.',
+      kicker: 'Un casco histórico libre de coches',
+      title: 'Tres puentes en abanico y fachadas color pastel',
+      desc: 'El Puente Triple une la Plaza Prešeren (con su iglesia rosa franciscana) con las callejuelas medievales al pie de la colina. Todo el centro es peatonal, llano y lleno de vida.',
       sticker: 'A 5 min de Occidental Ljubljana',
       image: 'assets/liubliana-river.jpg',
       walkTime: '5 min andando desde vuestro hotel',
@@ -84,9 +169,9 @@ const TRIP_DATA = {
     {
       dayKey: 'liubliana',
       num: '4.',
-      ribbon: 'día 2 · dragones',
+      ribbon: 'Día 2 · Dragones',
       city: 'Puente de los Dragones y Castillo',
-      kicker: 'EL EMBLEMA DE LA CAPITAL ESLOVENA',
+      kicker: 'El emblema de la capital eslovena',
       title: 'Cuatro dragones modernistas y un funicular panorámico',
       desc: 'Cuatro esculturas de cobre verde vigilan desde 1901 el puente más famoso de Liubliana, junto a las columnatas del Mercado Central y la estación del funicular acristalado que sube al Castillo.',
       sticker: 'Funicular al Castillo en 60 seg',
@@ -94,44 +179,44 @@ const TRIP_DATA = {
       walkTime: '10 min andando desde el hotel',
       bestMoment: 'A mediodía, para subir al Castillo con buena luz sobre las montañas.',
       audioguide: 'Cuenta la leyenda que el héroe griego Jasón venció a un dragón en las marismas de Liubliana, y por eso el dragón es el protector de la ciudad. A dos minutos de este puente tenéis el funicular de cristal en la plaza Krekov, que os deja dentro del Castillo sin subir una sola cuesta.',
-      tips: 'En el Mercado Central (justo entre ambos puentes) hay puestos de artesanía local, miel eslovena y quesos alpinos.',
+      tips: 'En el Mercado Central (entre ambos puentes) hay puestos de artesanía local, miel eslovena y quesos alpinos.',
       mapPlaceId: 'dragon'
     },
     {
       dayKey: 'bled',
       num: '5.',
-      ribbon: 'día 3 · lago bled',
+      ribbon: 'Día 3 · Lago Bled',
       city: 'Isla de Bled y Castillo Alpino',
-      kicker: 'LA JOYA DE LOS ALPES JULIANOS',
-      title: 'Una isla de cuento en aguas esmeralda rodeada de cumbres nevadas',
-      desc: 'El tercer día hacéis una escapada facilísima desde Liubliana (50 min) al Lago Bled. Podéis pasear en llano por la orilla, cruzar a la isla en una barca tradicional techada ("Pletna") y admirar el castillo colgado en la roca.',
+      kicker: 'La joya de los Alpes Julianos',
+      title: 'Una isla de cuento en aguas esmeralda y cumbres nevadas',
+      desc: 'El tercer día hacéis una escapada facilísima desde Liubliana (50 min) al Lago Bled. Podéis pasear en llano por la orilla, cruzar a la isla en una barca tradicional techada ("Pletna") y admirar el castillo en la roca.',
       sticker: 'Excursión estrella del Día 3',
       image: 'assets/lago-bled.jpg',
       walkTime: '50 min desde Liubliana (bus directo o tour)',
       bestMoment: 'De 10:00 a 16:00 para aprovechar toda la luz invernal sobre los Alpes.',
-      audioguide: 'Bienvenidos al Lago Bled, el paisaje más fotografiado de Eslovenia. Sus barcas de madera llamadas Pletna son conducidas de pie por remeros cuyo oficio pasa de padres a hijos desde el siglo dieciocho. En la isla hay una iglesia barroca con una campana de los deseos que tradición manda hacer sonar.',
-      tips: 'Justo frente al paseo del lago está Kavarna Park, donde en 1953 se creó la auténtica tarta Kremšnita de Bled: parada obligatoria antes de volver a Liubliana.',
+      audioguide: 'Bienvenidos al Lago Bled, el paisaje más fotografiado de Eslovenia. Sus barcas de madera llamadas Pletna son conducidas de pie por remeros cuyo oficio pasa de padres a hijos desde el siglo dieciocho. En la isla hay una iglesia barroca con una campana de los deseos que la tradición manda hacer sonar.',
+      tips: 'Justo frente al paseo del lago está Kavarna Park, donde en 1953 se creó la auténtica tarta Kremšnita de Bled.',
       mapPlaceId: 'bled'
     },
     {
       dayKey: 'venecia',
       num: '6.',
-      ribbon: 'día 4 · venecia',
+      ribbon: 'Día 4 · Venecia',
       city: 'Gran Canal, Rialto y San Marcos',
-      kicker: 'BROCHE DE ORO ANTES DE VOLAR',
+      kicker: 'Broche de oro antes de volar',
       title: 'Un día en Venecia sin multitudes y tapeo de "cicchetti"',
-      desc: 'En enero Venecia recupera su encanto tranquilo. Al llegar desde Liubliana a Piazzale Roma, dejáis el equipaje en consigna, tomáis el Vaporetto nº 1 por todo el Gran Canal bajo el Puente de Rialto hasta San Marcos y tapeáis en un bacaro.',
+      desc: 'En enero Venecia recupera su encanto tranquilo. Al llegar a Piazzale Roma, dejáis el equipaje en consigna, disfrutáis del Homenaje a Rosa en Tonolo y subís al Vaporetto nº 1 por el Gran Canal.',
       sticker: 'Bus directo a Treviso en 45 min',
       image: 'assets/venecia-canal.jpg',
       walkTime: 'Consigna en Piazzale Roma + Vaporetto Línea 1',
-      bestMoment: 'Mediodía por Rialto y San Marcos; sobre las 17:30 bus hacia Treviso (TSF).',
+      bestMoment: 'Mediodía por Tonolo, Rialto y San Marcos; a las 17:30 volver a Piazzale Roma.',
       audioguide: 'Terminar el viaje paseando por Venecia en enero es un privilegio: sin calor y con mucha menos gente. La mejor forma de disfrutarla sin cansarse es subir al barco Vaporetto línea uno en Piazzale Roma, que recorre despacio todo el Gran Canal como un crucero frente a decenas de palacios góticos hasta San Marcos.',
-      tips: 'Desde Piazzale Roma (donde recogéis las maletas) salen los autobuses directos ATVO cada poco tiempo hacia el Aeropuerto de Treviso (TSF) sincronizados con los vuelos Ryanair.',
+      tips: 'Desde Piazzale Roma salen los autobuses directos ATVO cada 30–40 minutos hacia el Aeropuerto de Treviso (TSF).',
       mapPlaceId: 'venecia'
     }
   ],
 
-  // ESPECIAL PARA MAMÁ: BARES, CAFETERÍAS Y RESTAURANTES CON MEJORES RESEÑAS Y ENLACES DIRECTOS
+  // BARES, CAFETERÍAS Y RESTAURANTES CON MEJORES RESEÑAS
   gastronomy: [
     // --- DÍA 1: TRIESTE ---
     {
@@ -141,9 +226,9 @@ const TRIP_DATA = {
       name: 'Caffè San Marco',
       rating: '★ 4.6',
       reviewsCount: '+5.400 reseñas',
-      distance: 'A 7 min en llano de vuestro hotel',
+      distance: 'A 7 min en llano del hotel',
       mustOrder: 'Un "Capo in B" (cortado en vasito) y strudel de manzana templado.',
-      whyMomLovesIt: 'Techos altísimos, mesas de mármol, madera noble, librería integrada y camareros clásicos muy amables. Uno de los cafés históricos más bonitos de toda Europa.',
+      whyMomLovesIt: 'Techos altísimos, mesas de mármol, librería integrada y camareros clásicos muy amables. Uno de los cafés históricos más bonitos de Europa.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Caffe+San+Marco+Via+Cesare+Battisti+18+Trieste'
     },
     {
@@ -155,7 +240,7 @@ const TRIP_DATA = {
       reviewsCount: '+4.900 reseñas',
       distance: 'En plena Piazza Unità d’Italia',
       mustOrder: 'Chocolate caliente espeso o café vienés con tarta Sacher.',
-      whyMomLovesIt: 'Abierto desde 1839 en el edificio más señorial de Piazza Unità. Sentarse dentro o en su terraza viendo el mar Adriático es toda una experiencia.',
+      whyMomLovesIt: 'Abierto desde 1839 en el edificio más señorial de Piazza Unità. Sentarse viendo el mar Adriático es toda una experiencia.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Caffe+degli+Specchi+Piazza+Unita+d+Italia+Trieste'
     },
     {
@@ -167,7 +252,7 @@ const TRIP_DATA = {
       reviewsCount: '+4.700 reseñas',
       distance: 'A 6 min andando del hotel',
       mustOrder: 'Asados tiernos estilo austrohúngaro con chucrut suave y mostaza dulce.',
-      whyMomLovesIt: 'Toda una institución familiar triestina con miles de reseñas excelentes: raciones tiernas, servicio rapidísimo y ambiente súper auténtico.',
+      whyMomLovesIt: 'Institución familiar triestina con miles de reseñas excelentes: raciones tiernas, servicio rápido y ambiente auténtico.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Buffet+da+Pepi+Trieste'
     },
     {
@@ -190,7 +275,7 @@ const TRIP_DATA = {
       rating: '★ 4.6',
       reviewsCount: '+2.100 reseñas',
       distance: 'En Piazza Hortis (centro llano)',
-      mustOrder: 'Sopa caliente Jota, gnocchi caseros de ciruela o platos de cuchara.',
+      mustOrder: 'Sopa caliente Jota, gnocchi caseros o platos de cuchara.',
       whyMomLovesIt: 'Comida casera de toda la vida donde comen las familias de Trieste; reseñas altísimas por calidad y trato cercano.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Buffet+da+Siora+Rosa+Trieste'
     },
@@ -203,9 +288,9 @@ const TRIP_DATA = {
       name: 'Slovenska Hiša - Figovec',
       rating: '★ 4.6',
       reviewsCount: '+3.900 reseñas',
-      distance: '¡A solo 2 min andando de vuestro hotel Occidental!',
+      distance: '¡A solo 2 min andando del hotel Occidental!',
       mustOrder: 'Sopa caliente alpina, estofado tierno y postre Štruklji de nueces o requesón.',
-      whyMomLovesIt: 'Al lado mismo del hotel (ideal si llegáis cansados o hace frío), comedor precioso en madera clara y reseñas brillantes sobre su cocina tradicional cuidada.',
+      whyMomLovesIt: 'Al lado mismo del hotel (ideal si llegáis cansados o hace frío), comedor precioso en madera clara y cocina tradicional cuidada.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Slovenska+Hisa+Figovec+Ljubljana'
     },
     {
@@ -217,7 +302,7 @@ const TRIP_DATA = {
       reviewsCount: '+3.800 reseñas',
       distance: 'En la calle peatonal Stari trg 9',
       mustOrder: 'Risotto cremoso de setas boletus, pasta casera o trucha.',
-      whyMomLovesIt: 'Es uno de los restaurantes favoritos en las reseñas de Liubliana: decoración romántica estilo bistró antiguo, servicio impecable y platos deliciosos.',
+      whyMomLovesIt: 'Uno de los restaurantes favoritos en las reseñas de Liubliana: decoración romántica estilo bistró antiguo y servicio impecable.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Julija+Restaurant+Stari+trg+9+Ljubljana'
     },
     {
@@ -229,7 +314,7 @@ const TRIP_DATA = {
       reviewsCount: '+5.100 reseñas',
       distance: 'A 1 min del Puente Triple',
       mustOrder: 'Sus famosas tartas artesanas, chocolate caliente o té de invierno.',
-      whyMomLovesIt: 'Vitrinas llenas de tartas espectaculares, salón interior cálido y terraza acristalada con estufas mirando a la iglesia rosa y al río.',
+      whyMomLovesIt: 'Vitrinas llenas de tartas espectaculares, salón interior cálido y terraza acristalada con estufas mirando a la iglesia rosa.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Cacao+Petkovskovo+nabrezje+3+Ljubljana'
     },
     {
@@ -241,7 +326,7 @@ const TRIP_DATA = {
       reviewsCount: '+5.200 reseñas',
       distance: 'Junto al Ayuntamiento en el centro peatonal',
       mustOrder: 'Sopa cremosa de setas del bosque servida dentro de una hogaza de pan caliente.',
-      whyMomLovesIt: 'Local pintoresco de madera con camareros vestidos con traje regional y platos súper reconfortantes para enero.',
+      whyMomLovesIt: 'Local pintoresco de madera con camareros vestidos con traje regional y platos reconfortantes para enero.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Gostilna+Sokol+Ljubljana'
     },
 
@@ -267,7 +352,7 @@ const TRIP_DATA = {
       reviewsCount: '+3.100 reseñas',
       distance: 'A 2 min andando del paseo del lago',
       mustOrder: 'Trucha fresca alpina a la plancha, sopa casera o pastas.',
-      whyMomLovesIt: 'Las reseñas destacan siempre lo mismo: trato familiar encantador, comedor súper acogedor y pescado y pastas buenísimos.',
+      whyMomLovesIt: 'Las reseñas destacan siempre lo mismo: trato familiar encantador, comedor acogedor y pescado y pastas buenísimos.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Ostarija+Peglezn+Bled'
     },
     {
@@ -287,14 +372,15 @@ const TRIP_DATA = {
     {
       city: 'venecia',
       dayLabel: 'Día 4 · Venecia',
-      type: 'La Pastelería Mejor Valorada de Venecia',
+      type: 'Homenaje a Rosa · Pastelería 1886',
       name: 'Pasticceria Tonolo',
       rating: '★ 4.8',
       reviewsCount: '+4.900 reseñas',
-      distance: 'A 10 min agradables de Piazzale Roma (Dorsoduro)',
-      mustOrder: 'Un espresso con fritole venecianas, milhojas de crema o bignè.',
-      whyMomLovesIt: 'Un impresionante 4.8★ con casi 5.000 reseñas: es donde desayunan y meriendan los propios venecianos desde hace décadas.',
-      reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Pasticceria+Tonolo+Venezia'
+      distance: 'Calle S. Pantalon 3764 · A 10 min de Piazzale Roma',
+      mustOrder: 'Espresso o cappuccino con fritole venecianas, milhojas de crema o bignè.',
+      whyMomLovesIt: 'La pastelería mejor valorada de toda Venecia (4.8★): merece parada propia a las 12:20 nada más dejar las maletas o a las 16:30 de merienda.',
+      reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Pasticceria+Tonolo+Calle+San+Pantalon+3764+Venezia',
+      isTribute: true
     },
     {
       city: 'venecia',
@@ -305,7 +391,7 @@ const TRIP_DATA = {
       reviewsCount: '+4.100 reseñas',
       distance: 'A 2 min del Puente de Rialto',
       mustOrder: 'Variedad de "cicchetti" (tostas de bacalao mantecado, mozzarella crujiente y calamares).',
-      whyMomLovesIt: 'Auténtico, histórico y divertidísimo para probar varias tapitas venecianas recién hechas sin caer en restaurantes turísticos.',
+      whyMomLovesIt: 'Auténtico, histórico y divertidísimo para probar tapitas venecianas recién hechas sin caer en restaurantes turísticos.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Cantina+Do+Spade+Venezia'
     },
     {
@@ -317,7 +403,7 @@ const TRIP_DATA = {
       reviewsCount: '+3.800 reseñas',
       distance: 'Frente al Squero di San Trovaso (Dorsoduro)',
       mustOrder: 'Crostini de bacalao mantecado, salmón o gorgonzola con una copa de vino o refresco.',
-      whyMomLovesIt: 'Tomas el aperitivo mirando por la ventana o desde el muelle el taller histórico de madera donde siguen construyendo las góndolas a mano.',
+      whyMomLovesIt: 'Tomas el aperitivo mirando el taller histórico de madera donde siguen construyendo las góndolas a mano.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Osteria+Al+Squero+Venezia'
     },
     {
@@ -329,7 +415,7 @@ const TRIP_DATA = {
       reviewsCount: '+4.600 reseñas',
       distance: 'A mitad de camino entre Rialto y San Marcos',
       mustOrder: 'Spaghetti caseros, risotto marinero o fritura suave del Adriático.',
-      whyMomLovesIt: 'Si preferís comer sentados con mantel y calefacción en pleno centro, sus más de 4.600 reseñas destacan la simpatía de los camareros y su cocina honesta.',
+      whyMomLovesIt: 'Si preferís comer sentados con mantel y calefacción en pleno centro, destaca por la simpatía de los camareros y su cocina honesta.',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Trattoria+Al+Gazzettino+Venezia'
     },
     {
@@ -348,152 +434,139 @@ const TRIP_DATA = {
 
   // DICCIONARIO INTERACTIVO DEL CAFÉ DE TRIESTE
   coffeeGuide: [
-    { want: 'Quiero un café solo (espresso)', say: 'Un nero, per favore', phon: 'un ne-ro, per fa-vo-re', note: 'En Trieste nunca dicen "un espresso"; dicen "un nero".' },
-    { want: 'Quiero un cortado en vasito de cristal', say: 'Un capo in B, per favore', phon: 'un ka-po in bi, per fa-vo-re', note: '¡El clásico local! "In B" significa "in bicchiere" (en vaso).' },
-    { want: 'Quiero un cortado en taza de porcelana', say: 'Un capo, per favore', phon: 'un ka-po, per fa-vo-re', note: 'Equivale al macchiato del resto de Italia.' },
-    { want: 'Quiero un café con leche grande', say: 'Un caffellatte, per favore', phon: 'un kaf-fe-lat-te, per fa-vo-re', note: 'Ideal para mojar un brioche recién horneado por la mañana.' }
+    { want: 'Café solo (espresso)', say: 'Un nero, per favore', phon: 'un ne-ro, per fa-vo-re', note: 'En Trieste nunca dicen "un espresso"; dicen "un nero".' },
+    { want: 'Cortado en vasito de cristal', say: 'Un capo in B, per favore', phon: 'un ka-po in bi, per fa-vo-re', note: '¡El clásico local! "In B" significa "in bicchiere" (en vaso).' },
+    { want: 'Cortado en taza de porcelana', say: 'Un capo, per favore', phon: 'un ka-po, per fa-vo-re', note: 'Equivale al macchiato del resto de Italia.' },
+    { want: 'Café con leche grande', say: 'Un caffellatte, per favore', phon: 'un kaf-fe-lat-te, per fa-vo-re', note: 'Ideal para mojar un brioche recién horneado por la mañana.' }
   ],
 
-  // MALETA INTERACTIVA DE INVIERNO
-  packingList: [
-    { id: 'p1', icon: '🧥', label: 'Abrigo térmico y bufanda (0°C – 6°C)' },
-    { id: 'p2', icon: '🧤', label: 'Guantes y gorro (especialmente para el Lago Bled)' },
-    { id: 'p3', icon: '🥾', label: 'Calzado cómodo que aísle del frío/humedad' },
-    { id: 'p4', icon: '🪪', label: 'DNI o Pasaporte en vigor de ambos' },
-    { id: 'p5', icon: '🏥', label: 'Tarjeta Sanitaria Europea (TSE) física' },
-    { id: 'p6', icon: '💳', label: 'Tarjeta bancaria física (necesaria en hoteles)' }
-  ],
-
-  // VUELOS (CERO PRECIOS / EDICIÓN REGALO)
+  // VUELOS (PRIVACIDAD PROTEGIDA: SIN LOCALIZADORES NI ASIENTOS PÚBLICOS)
   flights: [
     {
       id: 'ida',
-      badge: 'IDA · LUNES 11 ENERO 2027',
+      badge: 'Ida · Lunes 11 enero 2027',
       fromCode: 'VLC',
       fromCity: 'Valencia · 09:20',
       toCode: 'TRS',
       toCity: 'Trieste · 11:35',
       flightNumber: 'FR 617 · Ryanair',
-      bookingRef: 'IVL2GL',
-      passengers: [
-        'Francisco Javier Roig Panach — Asiento 23E',
-        'Rosa María López Saez — Asiento 23F'
-      ],
+      statusText: 'Reserva confirmada (2 plazas juntas)',
+      privacyNote: 'Por seguridad, los localizadores y números de asiento van en vuestra carpeta privada / papel.',
       baggage: 'Embarque Prioritario + 2 piezas de mano por persona',
       warning: null
     },
     {
       id: 'vuelta',
-      badge: 'REGRESO · JUEVES 14 ENERO 2027',
+      badge: 'Regreso · Jueves 14 enero 2027',
       fromCode: 'TSF',
       fromCity: 'Venecia-Treviso · 21:15',
       toCode: 'VLC',
       toCity: 'Valencia · 23:25',
-      flightNumber: 'FR7267 · Ryanair',
-      bookingRef: 'TZM3GI',
-      passengers: [
-        'Francisco Javier Roig López — Asiento 23E ⚠️',
-        'Rosa María Lopez Saez — Asiento 23F'
-      ],
+      flightNumber: 'FR 7267 · Ryanair',
+      statusText: 'Reserva confirmada (2 plazas juntas)',
+      privacyNote: 'Por seguridad, los localizadores y números de asiento van en vuestra carpeta privada / papel.',
       baggage: 'Embarque Prioritario + 2 piezas de mano por persona',
-      warning: 'Nota en el billete de papá: aparece "Francisco Javier Roig López" (error en el segundo apellido en lugar de Roig Panach). Tenedlo presente en el aeropuerto de Treviso.'
+      warning: 'Aviso para la vuelta en Treviso: revisad el segundo apellido de Javier en la tarjeta de embarque impresa antes de viajar (hay una pequeña errata en ese billete).'
     }
   ],
 
-  // ALOJAMIENTOS AMPLIADOS CON RESUMEN DE RESEÑAS Y ENLACES PARA MAMÁ (CERO PRECIOS)
+  // ALOJAMIENTOS (PRIVACIDAD PROTEGIDA: SIN LOCALIZADORES NI PIN PÚBLICOS)
   hotels: [
     {
       id: 'trieste',
-      badge: 'NOCHE 1 · TRIESTE (LUN 11 → MAR 12 ENE)',
+      badge: 'Noche 1 · Trieste (Lun 11 → Mar 12 ene)',
       name: 'FORVM bijoux ROOMS',
-      ratingBadge: '★ 4.6 Google · 8.9 Fabuloso en Booking',
-      aboutPlace: 'Boutique rooms elegantes dentro de un edificio clásico triestino en el barrio llano del Borgo Teresiano, a solo 5 minutos a pie de la estación central, a 3 minutos del Canal Grande y a 10 minutos de Piazza Unità d’Italia.',
-      whatReviewsSay: 'Las reseñas elogian su limpieza impecable, la tranquilidad para dormir, la amplitud de la cama doble, el baño moderno con ducha y poder ir andando en llano a todos los monumentos y cafés históricos.',
+      ratingBadge: '★ 4.6 Google · 8.9 en Booking',
+      aboutPlace: 'Boutique rooms elegantes dentro de un edificio clásico triestino en el barrio llano del Borgo Teresiano, a 5 min a pie de la estación central, 3 min del Canal Grande y 10 min de Piazza Unità.',
+      whatReviewsSay: 'Las reseñas elogian su limpieza impecable, la tranquilidad para dormir, la amplitud de la cama doble, el baño moderno con ducha y poder ir andando en llano a todas partes.',
       address: '30 Via Valdirivo, 34132 Trieste, Italia',
       phone: '+39 040 372 0893',
-      bookingRef: '6387190112 (Booking · PIN en correo)',
+      statusText: 'Reserva confirmada (localizador y PIN en carpeta privada)',
       checkin: '14:00 – 21:00 (aviso automático hasta las 23:00)',
       checkout: '07:00 – 11:00',
-      room: 'Habitación Doble Superior (1 cama doble grande confirmada y ducha, sin desayuno)',
+      room: 'Habitación Doble Superior (cama doble grande y ducha, sin desayuno)',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=FORVM+bijoux+ROOMS+Via+Valdirivo+30+Trieste',
       hotelWebUrl: 'https://www.booking.com/hotel/it/forvm-bijoux-rooms.es.html',
       notes: [
         'Cómo abrir el portal: pulsad el botón de desbloqueo del portero exterior junto al nombre del hotel.',
         'Accesibilidad: hay 7 escalones antes de llegar al ascensor.',
-        'Registro municipal en recepción: no aceptan efectivo, llevad tarjeta a mano.'
+        'Tasa turística en recepción: no aceptan efectivo, llevad tarjeta a mano.'
       ]
     },
     {
       id: 'liubliana',
-      badge: 'NOCHES 2 Y 3 · LIUBLIANA (MAR 12 → JUE 14 ENE)',
+      badge: 'Noches 2 y 3 · Liubliana (Mar 12 → Jue 14 ene)',
       name: 'Occidental Ljubljana ★★★★ (Barceló)',
-      ratingBadge: '★ 4.6 Google · 9.0 Fantástico (+1.600 reseñas)',
-      aboutPlace: 'Hotel moderno de 4 estrellas de la cadena española Barceló situado en pleno corazón de Liubliana, a solo 5 minutos andando del Puente Triple, la Plaza Prešeren y el río, y muy cerca de la estación de autobuses para ir al Lago Bled.',
-      whatReviewsSay: 'Los huéspedes destacan que es moderno, silencioso, con camas comodísimas, calefacción perfecta en invierno, personal muy amable (cadena española) y una ubicación de 10 para recorrer el centro a pie.',
+      ratingBadge: '★ 4.6 Google · 9.0 (+1.600 reseñas)',
+      aboutPlace: 'Hotel moderno de 4 estrellas de la cadena española Barceló en pleno corazón de Liubliana, a 5 min andando del Puente Triple, la Plaza Prešeren y el río, y cerca de la estación de autobuses al Lago Bled.',
+      whatReviewsSay: 'Los huéspedes destacan que es moderno, silencioso, con camas comodísimas, calefacción perfecta en invierno, personal muy amable y una ubicación de 10.',
       address: 'Slovenska cesta 16, 1000 Liubliana, Eslovenia',
       phone: 'Recepción Occidental / App Barceló',
-      bookingRef: 'Revisar localizador en app de Barceló u otra cuenta de correo',
-      checkin: 'Tarde (a partir de las 14:00 / 15:00)',
-      checkout: 'Mañana del jueves 14 (hasta las 12:00)',
+      statusText: 'Reserva confirmada (código en app de Barceló / carpeta privada)',
+      checkin: 'A partir de las 14:00 – 15:00',
+      checkout: 'Hasta las 12:00 del jueves 14',
       room: 'Habitación Doble Moderna (2 noches: base para Liubliana y Lago Bled)',
       reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Occidental+Ljubljana+Slovenska+cesta+16',
       hotelWebUrl: 'https://www.barcelo.com/es-es/occidental-ljubljana/',
       notes: [
-        'En recepción suelen pedir presentar la misma tarjeta física con la que se gestionó la reserva (o autorización previa).',
-        'Revisad la app de Barceló antes del viaje para llevar el código de confirmación guardado.'
+        'En recepción suelen pedir la misma tarjeta física con la que se gestionó la reserva.',
+        'Llevad el código de confirmación en la app de Barceló o impreso en la carpeta privada.'
       ]
     }
   ],
 
-  // ITINERARIO EXACTO DE LOS 4 DÍAS: DÍA 1 TRIESTE · DÍA 2 LIUBLIANA · DÍA 3 LAGO BLED · DÍA 4 VENECIA
+  // ITINERARIO DE LOS 4 DÍAS (CON ESTADO YA PAGADO / PAGAR ALLÍ / LLEVAR EN CADA DÍA)
   mainMissions: [
     {
       id: 'm1',
-      day: 'DÍA 1 · LUNES 11 ENE (MAÑANA)',
-      stampText: 'HOLA TRIESTE',
+      dayKey: 'trieste',
+      day: 'Día 1 · Lunes 11 ene (Mañana)',
+      stampText: 'Hola Trieste',
       title: 'Vuelo a Trieste y llegada al Borgo Teresiano',
-      desc: 'Salida de Valencia a las 09:20 (vuelo FR 617, asientos 23E y 23F) y aterrizaje en Trieste a las 11:35. Tren directo desde la terminal del aeropuerto hasta Trieste Centrale (~30 min) y paseo de 5 min hasta FORVM bijoux ROOMS.',
-      tip: 'Si llegáis un poco antes de las 14:00, podéis comer tranquilamente en Buffet da Pepi o tomar un "Capo in B" en Caffè San Marco.'
+      desc: 'Salida de Valencia a las 09:20 (vuelo FR 617) y aterrizaje en Trieste a las 11:35. Tren directo desde la terminal del aeropuerto hasta Trieste Centrale (~30 min) y paseo de 5 min hasta FORVM bijoux ROOMS.',
+      tip: 'Si llegáis antes de las 14:00, podéis comer en Buffet da Pepi o tomar un "Capo in B" en Caffè San Marco.',
+      showDaySummary: true
     },
     {
       id: 'm2',
-      day: 'DÍA 1 · LUNES 11 ENE (TARDE)',
-      stampText: 'TARDE ADRIÁTICA',
+      dayKey: 'trieste',
+      day: 'Día 1 · Lunes 11 ene (Tarde)',
+      stampText: 'Tarde Adriática',
       title: 'Canal Grande, Piazza Unità d’Italia y Molo Audace',
-      desc: 'Check-in en FORVM bijoux ROOMS (pulsando el botón exterior del portero). Paseo completamente llano por el Canal Grande, estatua de James Joyce, atardecer frente al mar en Piazza Unità y cena en Hostaria Malcanton o Siora Rosa.',
-      tip: 'Llevad tarjeta para el registro municipal del hotel (no aceptan efectivo) y contad con los 7 escalones antes del ascensor.'
+      desc: 'Check-in en FORVM bijoux ROOMS (pulsando el botón exterior del portero). Paseo llano por el Canal Grande, estatua de James Joyce, atardecer frente al mar en Piazza Unità y cena en Hostaria Malcanton o Siora Rosa.',
+      tip: 'Llevad tarjeta para el registro municipal del hotel (no aceptan efectivo) y tened en cuenta los 7 escalones antes del ascensor.',
+      showDaySummary: false
     },
     {
       id: 'm3',
-      day: 'DÍA 2 · MARTES 12 ENE',
-      stampText: 'CAPITAL DEL DRAGÓN',
+      dayKey: 'liubliana',
+      day: 'Día 2 · Martes 12 ene',
+      stampText: 'Capital del Dragón',
       title: 'Salto a Liubliana: Puentes, Dragones y Castillo',
-      desc: 'Desayuno en una cafetería histórica de Trieste, salida antes de las 11:00 y autobús directo a Liubliana (~1h 30m). Check-in en Occidental Ljubljana y paseo peatonal por el Puente Triple, Puente de los Dragones, funicular al Castillo y merienda en Cacao.',
-      tip: 'Para cenar sin alejaros nada del hotel, Slovenska Hiša - Figovec está a solo 2 minutos andando y tiene reseñas estupendas.'
+      desc: 'Desayuno en una cafetería histórica de Trieste, salida antes de las 11:00 y autobús directo a Liubliana (~1 h 30 m). Check-in en Occidental Ljubljana y paseo peatonal por el Puente Triple, Puente de los Dragones, funicular al Castillo y merienda en Cacao.',
+      tip: 'Para cenar sin alejaros nada del hotel, Slovenska Hiša - Figovec está a solo 2 minutos andando.',
+      showDaySummary: true
     },
     {
       id: 'm4',
-      day: 'DÍA 3 · MIÉRCOLES 13 ENE',
-      stampText: 'MAGIA EN LAGO BLED',
-      title: 'Excursión de ensueño al Lago Bled y los Alpes',
-      desc: 'Autobús directo desde la estación central de Liubliana (o excursión guiada) hasta el Lago Bled (~50 min). Paseo junto al agua esmeralda con los Alpes nevados, barca Pletna a la isla, vistas del Castillo y tarta Kremšnita original en Kavarna Park. Regreso a dormir a Liubliana.',
-      tip: 'Para comer junto al lago con reseñas excelentes y trato familiar, apuntad Oštarija Peglez’n o Old Cellar Bled.'
+      dayKey: 'bled',
+      day: 'Día 3 · Miércoles 13 ene',
+      stampText: 'Magia en Lago Bled',
+      title: 'Excursión al Lago Bled y los Alpes',
+      desc: 'Autobús directo desde la estación central de Liubliana (o excursión guiada) hasta el Lago Bled (~50 min). Paseo junto al agua esmeralda, barca Pletna a la isla, vistas del Castillo y tarta Kremšnita original en Kavarna Park. Regreso a dormir a Liubliana.',
+      tip: 'Para comer junto al lago con trato familiar y excelentes reseñas: Oštarija Peglez’n o Old Cellar Bled.',
+      showDaySummary: true
     },
     {
       id: 'm5',
-      day: 'DÍA 4 · JUEVES 14 ENE (DÍA EN VENECIA)',
-      stampText: 'PASEO POR VENECIA',
-      title: 'Rumbo a Venecia: Gran Canal, Rialto y Cicchetti',
-      desc: 'Salida por la mañana de Liubliana hacia Venecia Piazzale Roma (FlixBus / GoOpti ~2h 45m). Dejáis las maletas cómodamente en las consignas de Piazzale Roma y subís al barco Vaporetto nº 1 por todo el Gran Canal hasta Rialto y San Marcos.',
-      tip: 'Probad los dulces de Pasticceria Tonolo (4.8★) y las tapitas venecianas ("cicchetti") en Cantina Do Spade u Osteria Al Squero.'
-    },
-    {
-      id: 'm6',
-      day: 'DÍA 4 · JUEVES 14 ENE (NOCHE)',
-      stampText: 'DULCE REGRESO',
-      title: 'Autobús directo a Treviso (TSF) y vuelo a Valencia',
-      desc: 'Sobre las 17:45 – 18:00 recogéis las maletas en Piazzale Roma y subís al autobús directo ATVO hacia el Aeropuerto de Venecia-Treviso (~45–50 min). Vuelo FR7267 a las 21:15 y llegada a Valencia a las 23:25.',
-      tip: 'Código TZM3GI. Recordad la nota del segundo apellido en el billete de papá (Roig López).'
+      dayKey: 'venecia',
+      day: 'Día 4 · Jueves 14 ene (Día completo)',
+      stampText: 'Venecia y regreso',
+      title: 'Día 4 con reloj: Venecia, Tonolo y vuelta por Treviso',
+      desc: 'Es el día con más conexiones, así que aquí debajo tenéis los horarios paso a paso, el Homenaje a Rosa en Tonolo y un Plan B por si perdéis algún autobús.',
+      tip: 'Seguid el reloj de abajo sin agobios: llegando a Piazzale Roma a las 17:30 tendréis margen de sobra para recoger maletas y subir al bus de las 18:00.',
+      showDaySummary: true,
+      isDay4Special: true
     }
   ],
 
@@ -503,8 +576,9 @@ const TRIP_DATA = {
     { id: 'occidental', name: 'Día 2 · Hotel Liubliana', address: 'Slovenska cesta 16, 1000 Ljubljana, Eslovenia', lat: 46.0504, lon: 14.5042, query: 'Occidental+Ljubljana+Slovenska+cesta+16' },
     { id: 'dragon', name: 'Día 2 · Puente Dragones', address: 'Zmajski most, 1000 Ljubljana, Eslovenia', lat: 46.0521, lon: 14.5105, query: 'Dragon+Bridge+Ljubljana' },
     { id: 'bled', name: 'Día 3 · Lago Bled', address: 'Cesta svobode 15, 4260 Bled, Eslovenia', lat: 46.3636, lon: 14.1086, query: 'Lake+Bled+Slovenia' },
-    { id: 'venecia', name: 'Día 4 · Venecia (Rialto)', address: 'Ponte di Rialto, 30125 Venezia, Italia', lat: 45.4380, lon: 12.3359, query: 'Ponte+di+Rialto+Venezia' },
     { id: 'piazzale', name: 'Día 4 · Piazzale Roma (Maletas/Bus)', address: 'Piazzale Roma, 30135 Venezia, Italia', lat: 45.4385, lon: 12.3185, query: 'Piazzale+Roma+Venezia' },
+    { id: 'tonolo', name: 'Día 4 · Pasticceria Tonolo', address: 'Calle S. Pantalon 3764, Dorsoduro, 30123 Venezia, Italia', lat: 45.4366, lon: 12.3248, query: 'Pasticceria+Tonolo+Venezia' },
+    { id: 'venecia', name: 'Día 4 · Venecia (Rialto)', address: 'Ponte di Rialto, 30125 Venezia, Italia', lat: 45.4380, lon: 12.3359, query: 'Ponte+di+Rialto+Venezia' },
     { id: 'tsf', name: 'Día 4 · Aeropuerto Treviso (TSF)', address: 'Via Noalese 63E, 31100 Treviso, Italia', lat: 45.6509, lon: 12.1978, query: 'Treviso+Airport+TSF' }
   ],
 
@@ -532,18 +606,18 @@ const TRIP_DATA = {
   },
 
   civitatis: [
-    { city: 'día 1 · trieste', title: 'Free Tour y Visitas en Trieste', desc: 'Historia austrohúngara, Piazza Unità d’Italia, el Teatro Romano y el Canal Grande en español.', url: 'https://www.civitatis.com/es/trieste/' },
-    { city: 'día 2 · liubliana', title: 'Free Tour por Liubliana en Español', desc: 'Paseo llano y ameno por el Puente Triple, el Mercado Central y el Puente de los Dragones.', url: 'https://www.civitatis.com/es/liubliana/' },
-    { city: 'día 3 · lago bled', title: 'Excursión al Lago Bled desde Liubliana', desc: 'Ideal para el Día 3 si preferís que os lleven y os traigan en español sin mirar horarios de autobús.', url: 'https://www.civitatis.com/es/liubliana/excursion-lago-bled/' },
-    { city: 'día 4 · venecia', title: 'Paseos y Actividades en Venecia', desc: 'Tours por San Marcos y Rialto, paseo en góndola o traslado directo al aeropuerto de Treviso.', url: 'https://www.civitatis.com/es/venecia/' }
+    { city: 'Día 1 · Trieste', title: 'Free Tour y Visitas en Trieste', desc: 'Historia austrohúngara, Piazza Unità d’Italia, el Teatro Romano y el Canal Grande en español.', url: 'https://www.civitatis.com/es/trieste/' },
+    { city: 'Día 2 · Liubliana', title: 'Free Tour por Liubliana en Español', desc: 'Paseo llano y ameno por el Puente Triple, el Mercado Central y el Puente de los Dragones.', url: 'https://www.civitatis.com/es/liubliana/' },
+    { city: 'Día 3 · Lago Bled', title: 'Excursión al Lago Bled desde Liubliana', desc: 'Ideal para el Día 3 si preferís que os lleven y os traigan en español sin mirar horarios de autobús.', url: 'https://www.civitatis.com/es/liubliana/excursion-lago-bled/' },
+    { city: 'Día 4 · Venecia', title: 'Paseos y Actividades en Venecia', desc: 'Tours por San Marcos y Rialto, paseo en góndola o traslado directo al aeropuerto de Treviso.', url: 'https://www.civitatis.com/es/venecia/' }
   ],
 
   emergencies: [
-    { ribbon: 'urgencias 112', number: '112', title: 'Emergencias Unión Europea', desc: 'Teléfono único gratuito para ambulancia, policía o bomberos en Italia y Eslovenia.', tel: '112' },
-    { ribbon: 'hotel trieste', number: '+39 040 372 0893', title: 'Recepción FORVM bijoux ROOMS', desc: 'Contacto directo del alojamiento del Día 1 en Trieste (Via Valdirivo 30).', tel: '+390403720893' },
-    { ribbon: 'consulado italia', number: '+39 06 684 0401', title: 'Embajada de España en Italia', desc: 'Asistencia consular en Trieste (Día 1) y Venecia / Treviso (Día 4).', tel: '+39066840401' },
-    { ribbon: 'embajada eslovenia', number: '+386 1 420 2330', title: 'Embajada de España en Liubliana', desc: 'Trnovski pristan 24, Liubliana. Asistencia consular para los Días 2 y 3.', tel: '+38614202330' },
-    { ribbon: 'asistencia médica', number: 'TSE + Seguro', title: 'Tarjeta Sanitaria Europea', desc: 'Llevad la TSE física en la cartera para atención médica pública inmediata en ambos países.', tel: '' },
-    { ribbon: 'consigna venecia', number: 'Piazzale Roma', title: 'Guardar Maletas el Día 4', desc: 'En Piazzale Roma (donde os deja el bus de Liubliana y de donde sale el bus ATVO a Treviso) hay consignas vigiladas (Kipoint / Stow Your Bags).', tel: '' }
+    { ribbon: 'Urgencias 112', number: '112', title: 'Emergencias Unión Europea', desc: 'Teléfono único gratuito para ambulancia, policía o bomberos en Italia y Eslovenia.', tel: '112' },
+    { ribbon: 'Hotel Trieste', number: '+39 040 372 0893', title: 'Recepción FORVM bijoux ROOMS', desc: 'Contacto directo del alojamiento del Día 1 en Trieste (Via Valdirivo 30).', tel: '+390403720893' },
+    { ribbon: 'Consulado Italia', number: '+39 06 684 0401', title: 'Embajada de España en Italia', desc: 'Asistencia consular en Trieste (Día 1) y Venecia / Treviso (Día 4).', tel: '+39066840401' },
+    { ribbon: 'Embajada Eslovenia', number: '+386 1 420 2330', title: 'Embajada de España en Liubliana', desc: 'Trnovski pristan 24, Liubliana. Asistencia consular para los Días 2 y 3.', tel: '+38614202330' },
+    { ribbon: 'Asistencia médica', number: 'TSE física', title: 'Tarjeta Sanitaria Europea', desc: 'Llevad la TSE física en la cartera para atención médica pública inmediata en ambos países.', tel: '' },
+    { ribbon: 'Consigna Venecia', number: 'Piazzale Roma', title: 'Guardar maletas el Día 4', desc: 'En Piazzale Roma (donde os deja el bus de Liubliana y de donde sale el bus ATVO a Treviso) hay consignas vigiladas (Kipoint / Stow Your Bags).', tel: '' }
   ]
 };
