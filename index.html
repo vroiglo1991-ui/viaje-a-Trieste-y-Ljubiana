@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     try {
@@ -657,18 +657,42 @@
     </button>
   </nav>
 
-  <!-- ENTRADILLA NAVIDEÑA MINIMALISTA -->
+  <!-- ENTRADILLA NAVIDEÑA EDITORIAL CON NIEVE INTERACTIVA -->
   <div id="xmasSplashGate" class="xmas-splash" role="dialog" aria-modal="true" aria-labelledby="xmasSplashTitle">
+    <canvas id="xmasSnowCanvas" class="xmas-snow-canvas" aria-hidden="true"></canvas>
+    <div class="xmas-warm-glow" aria-hidden="true"></div>
+
     <div class="xmas-splash-frame">
+      <div class="xmas-star-emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+          <path d="M24 2L27.2 20.8L46 24L27.2 27.2L24 46L20.8 27.2L2 24L20.8 20.8L24 2Z" fill="#E8C170"/>
+        </svg>
+      </div>
+
       <span class="xmas-subgreeting">Feliz Navidad, papás</span>
 
       <h2 class="xmas-message" id="xmasSplashTitle">
-        Os deseamos una feliz navidad, espero que lo disfruteis de parte de PAPA NOEL
+        Papá Noel ha dejado algo muy especial para vosotros.
       </h2>
 
-      <button type="button" class="xmas-seal-btn" id="xmasOpenBtn" aria-label="Abrir regalo">
-        <span class="xmas-seal-ring" aria-hidden="true">🎁</span>
-      </button>
+      <p class="xmas-subcopy">
+        Ojalá lo disfrutéis tanto como nosotros al prepararlo.
+      </p>
+
+      <div class="xmas-seal-wrap">
+        <span class="xmas-seal-halo" aria-hidden="true"></span>
+        <button type="button" class="xmas-seal-btn" id="xmasOpenBtn" aria-label="Abrir regalo de Navidad">
+          <span class="xmas-seal-ring" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="#F8E2A8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="15" width="24" height="15" rx="2.5"/>
+              <rect x="4.5" y="10.5" width="27" height="4.8" rx="1.6"/>
+              <line x1="18" y1="10.5" x2="18" y2="30"/>
+              <path d="M18 10.5C15.5 6.2 10.2 5.2 9.8 8.4C9.5 10.2 13 10.5 18 10.5Z"/>
+              <path d="M18 10.5C20.5 6.2 25.8 5.2 26.2 8.4C26.5 10.2 23 10.5 18 10.5Z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
   </div>
 

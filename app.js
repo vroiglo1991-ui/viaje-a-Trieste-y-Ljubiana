@@ -1551,12 +1551,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================
-  // ENTRADILLA NAVIDEÑA INTERACTIVA (CON sessionStorage Y TECLADO)
+  // ENTRADILLA NAVIDEÑA EDITORIAL CON NIEVE INTERACTIVA EN CANVAS
   // =========================================================
   function initChristmasSplash() {
     const SPLASH_KEY = 'viaje_xmas_splash_opened_v1';
     const splashEl = document.getElementById('xmasSplashGate');
     const openBtn = document.getElementById('xmasOpenBtn');
+    const canvas = document.getElementById('xmasSnowCanvas');
     if (!splashEl || !openBtn) return;
 
     let alreadyOpened = false;
@@ -1573,6 +1574,188 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('splash-open');
     requestAnimationFrame(() => openBtn.focus());
 
+    // --- Motor interactivo de copos de nieve + chispas doradas ---
+    let rafId = null;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+    const flakes = [];
+    const sparkles = [];
+    const ctx = canvas ? canvas.getContext('2d') : null;
+
+    function resizeCanvas() {
+      if (!canvas || !ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createFlake(randomY = true) {
+      const layer = Math.random(); // 0 = lejos, 1 = cerca
+      const isGold = Math.random() < 0.16;
+      const isCrystal = !isGold && layer > 0.72 && Math.random() < 0.45;
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -12 - Math.random() * 40,
+        r: isGold ? (1.2 + Math.random() * 1.8) : (1.1 + layer * 3.1),
+        vy: 0.32 + layer * 0.95,
+        vx: (Math.random() - 0.5) * 0.3,
+        driftPhase: Math.random() * Math.PI * 2,
+        driftSpeed: 0.008 + Math.random() * 0.015,
+        driftAmp: 0.35 + layer * 0.65,
+        alpha: isGold ? (0.45 + Math.random() * 0.45) : (0.25 + layer * 0.65),
+        gold: isGold,
+        crystal: isCrystal,
+        rot: Math.random() * Math.PI,
+        rotSpeed: (Math.random() - 0.5) * 0.012
+      };
+    }
+
+    function spawnSparkle(x, y, burst = false) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = burst ? (1.6 + Math.random() * 5.2) : (0.3 + Math.random() * 1.1);
+      sparkles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - (burst ? 0.6 : 0.2),
+        r: burst ? (1.4 + Math.random() * 2.6) : (1.0 + Math.random() * 1.6),
+        life: 1,
+        decay: burst ? (0.016 + Math.random() * 0.014) : (0.024 + Math.random() * 0.02),
+        gold: Math.random() < 0.72
+      });
+    }
+
+    function drawCrystal(c, x, y, r, rot, alpha) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(rot);
+      c.strokeStyle = `rgba(255, 252, 245, ${alpha.toFixed(3)})`;
+      c.lineWidth = 1;
+      for (let i = 0; i < 6; i++) {
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.lineTo(0, -r * 1.75);
+        c.stroke();
+        c.rotate(Math.PI / 3);
+      }
+      c.restore();
+    }
+
+    function renderFrame(staticOnly = false) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+
+      const windBias = pointer.active ? ((pointer.x / Math.max(width, 1)) - 0.5) * 0.9 : 0;
+
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        if (!staticOnly) {
+          f.driftPhase += f.driftSpeed;
+          f.rot += f.rotSpeed;
+          f.x += f.vx + Math.sin(f.driftPhase) * f.driftAmp + windBias * (f.r * 0.28);
+          f.y += f.vy;
+
+          // Interacción suave con el dedo / cursor (brisa radial)
+          if (pointer.active) {
+            const dx = f.x - pointer.x;
+            const dy = f.y - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            const radius = 125;
+            if (distSq < radius * radius && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              const force = (1 - dist / radius) * 2.4;
+              f.x += (dx / dist) * force + pointer.vx * 0.08;
+              f.y += (dy / dist) * force + pointer.vy * 0.06;
+            }
+          }
+
+          if (f.y > height + 18) {
+            f.y = -12;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 18) f.x = -12;
+          if (f.x < -18) f.x = width + 12;
+        }
+
+        if (f.crystal) {
+          drawCrystal(ctx, f.x, f.y, f.r, f.rot, f.alpha);
+        } else {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.gold
+            ? `rgba(232, 193, 112, ${f.alpha.toFixed(3)})`
+            : `rgba(255, 252, 246, ${f.alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+
+      // Dibujar chispas doradas del cursor y la explosión al abrir el sello
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const s = sparkles[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.98;
+        s.vy = s.vy * 0.98 + 0.03;
+        s.life -= s.decay;
+        if (s.life <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+        ctx.fillStyle = s.gold
+          ? `rgba(244, 206, 122, ${s.life.toFixed(3)})`
+          : `rgba(255, 253, 248, ${(s.life * 0.9).toFixed(3)})`;
+        ctx.fill();
+      }
+
+      pointer.vx *= 0.85;
+      pointer.vy *= 0.85;
+
+      if (!staticOnly) {
+        rafId = requestAnimationFrame(() => renderFrame(false));
+      }
+    }
+
+    function onPointerMove(e) {
+      const cx = e.clientX;
+      const cy = e.clientY;
+      if (pointer.active) {
+        pointer.vx = Math.max(-24, Math.min(24, cx - pointer.x));
+        pointer.vy = Math.max(-24, Math.min(24, cy - pointer.y));
+      }
+      pointer.x = cx;
+      pointer.y = cy;
+      pointer.active = true;
+      if (!reducedMotionQuery.matches && sparkles.length < 70 && Math.random() < 0.45) {
+        spawnSparkle(cx, cy, false);
+      }
+    }
+
+    function onPointerLeave() {
+      pointer.active = false;
+    }
+
+    if (canvas && ctx) {
+      resizeCanvas();
+      const count = width < 600 ? 64 : 105;
+      for (let i = 0; i < count; i++) flakes.push(createFlake(true));
+
+      if (reducedMotionQuery.matches) {
+        renderFrame(true);
+      } else {
+        window.addEventListener('resize', resizeCanvas);
+        splashEl.addEventListener('pointermove', onPointerMove, { passive: true });
+        splashEl.addEventListener('pointerdown', onPointerMove, { passive: true });
+        splashEl.addEventListener('pointerleave', onPointerLeave, { passive: true });
+        renderFrame(false);
+      }
+    }
+
     let closing = false;
     function openSplash() {
       if (closing) return;
@@ -1580,27 +1763,39 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         sessionStorage.setItem(SPLASH_KEY, '1');
       } catch (_) {}
-      document.documentElement.classList.add('splash-dismissed-pending');
       SoundFX.unlock();
       SoundFX.stamp();
 
-      splashEl.classList.add('is-opening');
+      // Destello dorado radial desde el centro del sello al abrir
+      if (!reducedMotionQuery.matches && canvas && ctx) {
+        const rect = openBtn.getBoundingClientRect();
+        const bx = rect.left + rect.width / 2;
+        const by = rect.top + rect.height / 2;
+        for (let i = 0; i < 42; i++) spawnSparkle(bx, by, true);
+      }
+
       document.removeEventListener('keydown', onSplashKeydown);
 
-      const waitMs = reducedMotionQuery.matches ? 160 : 660;
-      const cleanup = () => {
-        if (!splashEl.isConnected) return;
-        splashEl.remove();
-        document.documentElement.classList.add('splash-dismissed');
-        document.body.classList.remove('splash-open');
-        const mainEl = document.getElementById('mainContent');
-        if (mainEl) mainEl.focus({ preventScroll: true });
+      const startFade = () => {
+        splashEl.classList.add('is-opening');
+        const waitMs = reducedMotionQuery.matches ? 180 : 880;
+        const cleanup = () => {
+          if (!splashEl.isConnected) return;
+          if (rafId) cancelAnimationFrame(rafId);
+          window.removeEventListener('resize', resizeCanvas);
+          splashEl.remove();
+          document.documentElement.classList.add('splash-dismissed');
+          document.body.classList.remove('splash-open');
+          const mainEl = document.getElementById('mainContent');
+          if (mainEl) mainEl.focus({ preventScroll: true });
+        };
+        splashEl.addEventListener('transitionend', (e) => {
+          if (e.target === splashEl) cleanup();
+        }, { once: true });
+        setTimeout(cleanup, waitMs + 90);
       };
 
-      splashEl.addEventListener('transitionend', (e) => {
-        if (e.target === splashEl) cleanup();
-      }, { once: true });
-      setTimeout(cleanup, waitMs + 80);
+      setTimeout(startFade, reducedMotionQuery.matches ? 0 : 160);
     }
 
     function onSplashKeydown(e) {
@@ -1608,7 +1803,6 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         openSplash();
       } else if (e.key === 'Tab') {
-        // Mantener el foco dentro del diálogo mientras está abierto
         e.preventDefault();
         openBtn.focus();
       }

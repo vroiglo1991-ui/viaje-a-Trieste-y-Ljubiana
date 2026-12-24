@@ -2050,7 +2050,7 @@ html.large-text .hs-nav-btn {
 }
 
 /* =========================================================
-   ENTRADILLA NAVIDEÑA MINIMALISTA (SIN TEXTO EXTRA NI ETIQUETAS)
+   ENTRADILLA NAVIDEÑA EDITORIAL CON NIEVE INTERACTIVA
    ========================================================= */
 html.splash-dismissed #xmasSplashGate {
   display: none !important;
@@ -2069,118 +2069,202 @@ body.splash-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background: radial-gradient(circle at 50% 35%, #FFFDF9 0%, #FAF2E4 65%, #EFE2CC 100%);
-  color: #241916;
+  padding: 28px 22px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 28%, #1C2D47 0%, #101B2E 52%, #070C15 100%);
+  color: #FAF4E8;
   opacity: 1;
   transform: scale(1);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  filter: blur(0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
 }
 .xmas-splash.is-opening {
   opacity: 0;
   transform: scale(1.06);
+  filter: blur(6px);
   pointer-events: none;
 }
 
-.xmas-splash-frame {
+.xmas-snow-canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: 620px;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.xmas-warm-glow {
+  position: absolute;
+  width: min(680px, 110vw);
+  height: min(680px, 110vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 193, 112, 0.16) 0%, rgba(185, 58, 64, 0.06) 42%, transparent 70%);
+  pointer-events: none;
+  animation: xmasGlowBreathe 6s ease-in-out infinite;
+}
+@keyframes xmasGlowBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+.xmas-splash-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 640px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: clamp(18px, 3.5vw, 28px);
+  gap: clamp(16px, 3vw, 24px);
+  animation: xmasEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes xmasEntrance {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.xmas-star-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 14px rgba(232, 193, 112, 0.65));
+  animation: xmasStarTwinkle 3.8s ease-in-out infinite;
+}
+@keyframes xmasStarTwinkle {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.1); opacity: 1; }
 }
 
 .xmas-subgreeting {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #8B2627;
+  color: #E8C170;
 }
 
 .xmas-message {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.35rem, 3.6vw, 2.05rem);
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: #241916;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 5.4vw, 3.35rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: #FFFDF8;
   margin: 0;
-  max-width: 26ch;
+  max-width: 19ch;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.4);
 }
 
-/* Sello minimalista solo con la caja de regalo */
+.xmas-subcopy {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.18rem, 2.4vw, 1.5rem);
+  line-height: 1.4;
+  color: rgba(250, 244, 232, 0.84);
+  margin: -4px 0 6px;
+  max-width: 34ch;
+}
+
+/* Sello de lacre carmesí y oro con halo de respiración */
+.xmas-seal-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+}
+.xmas-seal-halo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 193, 112, 0.42);
+  pointer-events: none;
+  animation: xmasHaloPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes xmasHaloPulse {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  70% { transform: scale(1.26); opacity: 0; }
+  100% { transform: scale(1.26); opacity: 0; }
+}
+
 .xmas-seal-btn {
+  position: relative;
   appearance: none;
   border: none;
-  background: radial-gradient(circle at 32% 28%, #C43B3C 0%, #9E2425 65%, #7D191B 100%);
-  width: 96px;
-  height: 96px;
+  background: radial-gradient(circle at 32% 26%, #C1333B 0%, #8E1B24 58%, #5D0E16 100%);
+  width: 102px;
+  height: 102px;
   border-radius: 50%;
-  padding: 8px;
+  padding: 9px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-shadow:
-    0 14px 28px rgba(125, 25, 27, 0.28),
-    inset 0 2px 5px rgba(255, 232, 194, 0.35);
-  transition: transform 0.22s cubic-bezier(0.22, 1.2, 0.36, 1), box-shadow 0.22s ease;
+    0 18px 42px rgba(0, 0, 0, 0.48),
+    0 0 28px rgba(232, 193, 112, 0.22),
+    inset 0 2px 6px rgba(255, 224, 172, 0.36),
+    inset 0 -4px 10px rgba(45, 5, 10, 0.55);
+  transition: transform 0.28s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.28s ease;
 }
 .xmas-seal-btn:hover {
-  transform: scale(1.08);
+  transform: scale(1.09);
   box-shadow:
-    0 18px 34px rgba(125, 25, 27, 0.36),
-    inset 0 2px 8px rgba(255, 232, 194, 0.45);
+    0 22px 48px rgba(0, 0, 0, 0.55),
+    0 0 42px rgba(232, 193, 112, 0.4),
+    inset 0 2px 8px rgba(255, 232, 186, 0.45);
 }
 .xmas-seal-btn:active {
   transform: scale(0.95);
 }
 .xmas-seal-btn:focus-visible {
-  outline: 3px solid #241916;
-  outline-offset: 5px;
+  outline: 3px solid #E8C170;
+  outline-offset: 6px;
 }
 .xmas-splash.is-opening .xmas-seal-btn {
-  transform: scale(1.18);
+  transform: scale(1.22);
 }
 
 .xmas-seal-ring {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 1.5px dashed rgba(246, 214, 146, 0.8);
+  border: 1.5px solid rgba(232, 193, 112, 0.72);
+  box-shadow: inset 0 0 0 3px rgba(93, 14, 22, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.2rem;
-  line-height: 1;
 }
 
 @media (max-width: 560px) {
-  .xmas-cast-lineup .fam-svg {
-    width: 46px;
-    height: 56px;
-  }
-  .xmas-cast-lineup .xmas-santa-center .fam-svg {
-    width: 64px;
-    height: 78px;
-  }
   .xmas-seal-btn {
-    width: 88px;
-    height: 88px;
+    width: 94px;
+    height: 94px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .xmas-splash {
-    transition: opacity 0.15s ease;
+    transition: opacity 0.18s ease;
     transform: none !important;
+    filter: none !important;
   }
   .xmas-splash.is-opening {
     transform: none !important;
+    filter: none !important;
+  }
+  .xmas-warm-glow,
+  .xmas-splash-frame,
+  .xmas-star-emblem,
+  .xmas-seal-halo {
+    animation: none !important;
   }
 }
