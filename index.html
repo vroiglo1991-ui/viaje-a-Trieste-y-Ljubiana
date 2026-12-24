@@ -13,6 +13,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    try {
+      if (sessionStorage.getItem('viaje_xmas_splash_opened_v1') === '1') {
+        document.documentElement.classList.add('splash-dismissed');
+      }
+    } catch (_) {}
+  </script>
 </head>
 <body>
   <!-- CABECERA LIMPIA (SIN DUPLICAR EL MENÚ DE ABAJO) -->
@@ -86,7 +93,7 @@
     </div>
   </header>
 
-  <main class="hs-container">
+  <main class="hs-container" id="mainContent" tabindex="-1">
 
     <!-- =========================================================
          TAB 1: INICIO (FASE 1 + FASE 2 HOY/AHORA + FASE 5 ÁNIMO Y FAMILIA)
@@ -649,6 +656,37 @@
       <span>Ayuda</span>
     </button>
   </nav>
+
+  <!-- ENTRADILLA NAVIDEÑA INTERACTIVA (AL FINAL DEL DOM PARA NO BLOQUEAR SEO) -->
+  <div id="xmasSplashGate" class="xmas-splash" role="dialog" aria-modal="true" aria-labelledby="xmasSplashTitle" aria-describedby="xmasSplashHint">
+    <div class="xmas-splash-frame">
+      <div class="xmas-star-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+          <path d="M32 4L36.5 23.5L56 28L36.5 32.5L32 52L27.5 32.5L8 28L27.5 23.5L32 4Z" fill="#C9973E"/>
+          <circle cx="32" cy="28" r="4" fill="#FAF4E8"/>
+        </svg>
+      </div>
+
+      <span class="xmas-eyebrow">Feliz Navidad · Para Rosa y Javier</span>
+
+      <h2 class="xmas-message" id="xmasSplashTitle">
+        Os deseamos una feliz navidad, espero que lo disfruteis de parte de PAPA NOEL
+      </h2>
+
+      <div class="xmas-divider" aria-hidden="true">
+        <span></span><i>❄</i><span></span>
+      </div>
+
+      <button type="button" class="xmas-seal-btn" id="xmasOpenBtn" aria-label="Abrir regalo navideño y entrar a la guía del viaje">
+        <span class="xmas-seal-ring">
+          <span class="xmas-seal-icon" aria-hidden="true">🎁</span>
+          <span class="xmas-seal-label">Abrir regalo</span>
+        </span>
+      </button>
+
+      <p class="xmas-hint" id="xmasSplashHint">Tocad el sello o pulsad Intro para descubrir vuestro viaje</p>
+    </div>
+  </div>
 
   <script src="audio.js"></script>
   <script src="characters.js"></script>

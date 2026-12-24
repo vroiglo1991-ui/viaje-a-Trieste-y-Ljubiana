@@ -1550,7 +1550,76 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // =========================================================
+  // ENTRADILLA NAVIDEÑA INTERACTIVA (CON sessionStorage Y TECLADO)
+  // =========================================================
+  function initChristmasSplash() {
+    const SPLASH_KEY = 'viaje_xmas_splash_opened_v1';
+    const splashEl = document.getElementById('xmasSplashGate');
+    const openBtn = document.getElementById('xmasOpenBtn');
+    if (!splashEl || !openBtn) return;
+
+    let alreadyOpened = false;
+    try {
+      alreadyOpened = sessionStorage.getItem(SPLASH_KEY) === '1';
+    } catch (_) {}
+
+    if (alreadyOpened) {
+      splashEl.remove();
+      document.body.classList.remove('splash-open');
+      return;
+    }
+
+    document.body.classList.add('splash-open');
+    requestAnimationFrame(() => openBtn.focus());
+
+    let closing = false;
+    function openSplash() {
+      if (closing) return;
+      closing = true;
+      try {
+        sessionStorage.setItem(SPLASH_KEY, '1');
+      } catch (_) {}
+      document.documentElement.classList.add('splash-dismissed-pending');
+      SoundFX.unlock();
+      SoundFX.stamp();
+
+      splashEl.classList.add('is-opening');
+      document.removeEventListener('keydown', onSplashKeydown);
+
+      const waitMs = reducedMotionQuery.matches ? 160 : 660;
+      const cleanup = () => {
+        if (!splashEl.isConnected) return;
+        splashEl.remove();
+        document.documentElement.classList.add('splash-dismissed');
+        document.body.classList.remove('splash-open');
+        const mainEl = document.getElementById('mainContent');
+        if (mainEl) mainEl.focus({ preventScroll: true });
+      };
+
+      splashEl.addEventListener('transitionend', (e) => {
+        if (e.target === splashEl) cleanup();
+      }, { once: true });
+      setTimeout(cleanup, waitMs + 80);
+    }
+
+    function onSplashKeydown(e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        openSplash();
+      } else if (e.key === 'Tab') {
+        // Mantener el foco dentro del diálogo mientras está abierto
+        e.preventDefault();
+        openBtn.focus();
+      }
+    }
+
+    openBtn.addEventListener('click', openSplash);
+    document.addEventListener('keydown', onSplashKeydown);
+  }
+
   // --- INIT ---
+  initChristmasSplash();
   mountCharacters();
   renderHoyAhora();
   renderDaysOverview();
