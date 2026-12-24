@@ -1,4 +1,4 @@
-const CACHE_NAME = 'viaje-rosa-javier-v4';
+const CACHE_NAME = 'viaje-rosa-javier-v5';
 
 const PRECACHE_ASSETS = [
   './',
@@ -43,13 +43,11 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-
-  // Solo cachear peticiones del mismo origen (la web completa, textos, datos, fotos e iconos)
   if (url.origin !== self.location.origin) {
     return;
   }
 
-  // Navegación offline: devuelve index.html cacheado si no hay red
+  // Navegación: network-first para ver cambios al instante, con fallback offline a index.html
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
@@ -63,7 +61,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first con refresco en segundo plano para recursos propios
+  // Código (HTML/CSS/JS/manifest): network-first para que GitHub Pages actualice al primer intento; offline usa caché
+  const isCodeAsset = /\.(html|css|js|webmanifest)$/i.test(url.pathname);
+  if (isCodeAsset) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Imágenes e iconos: cache-first con refresco en segundo plano
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req).then((res) => {
