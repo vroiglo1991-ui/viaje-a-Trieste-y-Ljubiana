@@ -540,14 +540,17 @@ input:focus-visible,
 .blob-stage-full {
   margin: 4px auto 0;
   width: 100%;
-  max-width: 210px;
+  height: 196px;
   display: flex;
   justify-content: center;
+  align-items: flex-end;
 }
 .blob-stage-full .fam-svg {
-  width: 100%;
-  max-width: 200px;
-  height: auto;
+  width: 160px;
+  height: 196px;
+  max-width: 160px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .pupil-track { transition: transform 0.12s ease-out; }
@@ -631,15 +634,17 @@ input:focus-visible,
 }
 .fam-body-stage {
   width: 100%;
+  height: 196px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
   padding-top: 4px;
 }
 .fam-body-stage .fam-svg {
-  width: 100%;
-  max-width: 165px;
-  height: auto;
+  width: 160px;
+  height: 196px;
+  max-width: 160px;
+  flex-shrink: 0;
   display: block;
 }
 .fam-voice-hint {
@@ -744,7 +749,7 @@ input:focus-visible,
   transition: transform 0.2s ease;
 }
 .p-peek-character:hover, .host-duo-clickable:hover { transform: scale(1.06); }
-.p-peek-character .fam-svg { width: 100px; }
+.p-peek-character .fam-svg { width: 92px; height: 112px; flex-shrink: 0; }
 
 /* LOS 4 DÍAS DE UN VISTAZO */
 .headspace-4days-grid {
@@ -995,7 +1000,9 @@ input:focus-visible,
   gap: 16px;
 }
 .host-duo-clickable .fam-svg {
-  width: 78px;
+  width: 72px;
+  height: 88px;
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.28);
   border-radius: 18px;
   padding: 4px;
@@ -1879,7 +1886,7 @@ input:focus-visible,
 }
 .chorus-member:hover { transform: translateY(-6px) scale(1.05); }
 .chorus-member span { font-size: 0.8rem; font-weight: 800; color: var(--yellow); margin-bottom: 4px; }
-.chorus-member .fam-svg { max-width: 88px; }
+.chorus-member .fam-svg { width: 72px; height: 88px; flex-shrink: 0; }
 
 /* MODAL */
 .hs-modal-backdrop {
@@ -2027,6 +2034,9 @@ html.large-text .hs-nav-btn {
   .hs-block { padding: 22px 16px; }
   .hero-trip-card { padding: 24px 18px; }
   .family-cast-grid { grid-template-columns: 1fr; }
+  .blob-stage-full, .fam-body-stage { height: 184px; }
+  .blob-stage-full .fam-svg, .fam-body-stage .fam-svg { width: 150px; height: 184px; max-width: 150px; }
+  .chorus-member .fam-svg { width: 64px; height: 78px; }
   .parallax-band { flex-direction: column; padding: 28px 18px; }
   .parents-logo-svg { width: 78px; height: 39px; }
   .hs-header-right { width: 100%; justify-content: space-between; }
